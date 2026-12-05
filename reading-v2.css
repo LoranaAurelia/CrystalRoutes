@@ -1,0 +1,131 @@
+/* Keep the reading controls independent of cached versions of the main theme. */
+.shell.top,.shell:is(main,footer){max-width:850px}
+.reading{
+  display:grid;grid-template-columns:1fr 1fr;align-items:stretch;
+  gap:5px;padding:5px;margin:0 auto 16px;
+  border:1px solid var(--line);border-radius:15px;background:var(--panel);
+}
+.reading a{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  min-height:46px;padding:8px 4px;border-radius:10px;
+  font-size:15px;line-height:1.35;font-weight:600;color:var(--muted);
+  text-decoration:none;transition:background-color .15s,color .15s;
+}
+.reading svg{width:19px;height:19px;flex:none}
+.reading a:not([aria-current]):hover{background:var(--soft);color:var(--ink)}
+.reading a[aria-current=page]{
+  background:linear-gradient(108deg,#f7b6d7,#d2b8ff);color:#25152f;
+  box-shadow:inset 0 1px 0 #ffffff55,0 2px 8px #100b211f;
+}
+.paper{--pad:clamp(24px,5vw,48px);padding:var(--pad);padding-top:0}
+.paper .cover{
+  margin:0 calc(-1 * var(--pad)) 24px;padding:34px var(--pad);
+  background:linear-gradient(90deg,#191523 10%,#191523f7 38%,#19152344 74%,transparent),url(assets/cavern.png) center 52%/cover;
+  color:#fff2fc;border-bottom:1px solid var(--line);
+}
+.paper .cover .eyebrow{font:12px/1.5 var(--mono);letter-spacing:.11em;color:#efbadc}
+.paper .cover h1{font-size:clamp(26px,4vw,35px);line-height:1.3;margin:9px 0 0;text-wrap:balance}
+.paper .contents{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.paper .contents a{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:7px 13px;min-height:38px;border:1px solid var(--line);
+  border-radius:20px;background:var(--bar);color:var(--ink);font-size:14px;
+  line-height:1.35;text-decoration:none;
+}
+.paper .contents a::after{
+  content:'';width:6px;height:6px;border-right:1.5px solid var(--pink);
+  border-bottom:1.5px solid var(--pink);transform:translateY(-2px) rotate(45deg);
+}
+.paper .contents a:hover,.paper .contents a:focus-visible{border-color:var(--pink);background:var(--soft)}
+.paper h2{margin-top:30px;padding-top:23px}
+.paper h2:target{color:var(--pink)}
+.paper .formula{line-height:1.9;border:1px solid var(--line)}
+.paper .proof{padding:4px 18px;border-radius:5px 10px 10px 5px}
+@media(max-width:630px){
+  .reading{margin-bottom:12px;padding:4px;border-radius:13px}
+  .reading a{min-height:44px;gap:7px;font-size:14px;border-radius:9px}
+  .reading svg{width:17px;height:17px}
+  .paper{--pad:19px;font-size:15px}
+  .paper .cover{
+    padding-block:25px;margin-bottom:17px;
+    background-image:linear-gradient(90deg,#191523 0%,#191523f5 34%,#191523b0 62%,#19152312 95%),url(assets/cavern.png);
+  }
+  .paper .cover .eyebrow{font-size:10px;letter-spacing:.055em}
+  .paper .cover h1{font-size:clamp(21px,5.9vw,26px);text-shadow:0 1px 5px #100e17}
+  .paper .contents{margin-top:15px;gap:8px}
+  .paper .contents a{font-size:13px;min-height:38px;padding:7px 11px;gap:7px}
+  .paper h2{font-size:20px;line-height:1.45;margin-top:23px;padding-top:20px;text-wrap:balance}
+  .paper h3{font-size:17px}
+  .paper .formula{font-size:14px;padding:10px 12px}
+  .paper .proof{padding:3px 13px}
+}
+
+.paper .sample{margin:22px 0;padding:18px 20px;background:var(--bar);border:1px solid var(--line);border-radius:14px}
+.paper .sample>a{font-weight:650}
+.figures{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.figures span{font-size:13px;color:var(--muted)}
+.figures b{display:block;font-size:clamp(17px,3vw,26px);color:var(--ink);line-height:1.4;font-variant-numeric:tabular-nums}
+.paper .sample p{margin-bottom:0}
+.paper .jump{float:right;font-weight:400;font-size:13px;line-height:2.5;padding-left:10px}
+.paper details{border:1px solid var(--line);border-radius:10px;background:var(--bar);margin:9px 0}
+.paper summary{padding:12px 15px;cursor:pointer;overflow-wrap:anywhere;color:var(--ink)}
+.paper summary::marker{color:var(--pink)}
+.paper pre{background:var(--bg);padding:16px;overflow:auto;max-height:65vh;border-radius:8px;font:13px/1.7 var(--mono);tab-size:4}
+.paper details pre{margin:0 7px 7px}
+.paper p,.paper li,.paper .formula{overflow-wrap:anywhere}
+.paper .scroll{overflow-x:auto}
+.paper .bars{display:flex;align-items:end;gap:3px;height:108px;border-bottom:1px solid var(--line)}
+.bars i{flex:1;background:linear-gradient(#f8afcd,#9873c3);border-radius:3px 3px 0 0}
+.bars i.low{background:#41ad99}
+.paper .caption{font-size:13px}
+.paper .toc{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin:20px 0}
+.paper .toc a{display:flex;align-items:center;justify-content:space-between;gap:5px;color:var(--ink);font-size:14px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.paper .toc a:after{content:'↓';color:var(--pink)}
+.paper .toc a:hover{color:var(--pink)}
+@media(max-width:560px){.paper .sample{padding:14px}.figures{gap:4px}.figures span{font-size:11px}.paper .toc{grid-template-columns:1fr;gap:0}.paper .jump{font-size:12px}.paper pre{font-size:12px}}
+@media print{.paper pre{max-height:none;white-space:pre-wrap;overflow-wrap:anywhere}.jump{display:none}}
+
+
+/* Reading pages share the route library's square terminal controls. */
+.paper .shortcuts{display:flex;align-items:stretch;gap:7px;margin:18px 0 24px;flex-wrap:wrap}
+.paper .shortcuts a{font-size:14px;line-height:1.45;padding:10px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.paper .shortcuts a:first-child{color:var(--pink);border-color:#835772}
+.paper .shortcuts a:hover{border-color:var(--pink);background:var(--soft)}
+.paper .lead p{color:var(--ink);margin:10px 0}
+.paper .toc,.paper h2,.paper [id]{scroll-margin-top:14px}
+.paper .toc a{font-size:14px;min-height:42px}
+.paper .formula{margin:15px 0;padding:14px 16px;border-left:3px solid var(--pink);background:#120f18;color:var(--ink);font:15px/1.95 var(--mono);white-space:normal;font-variant-numeric:tabular-nums}
+.paper .scroll{margin:17px 0;max-width:100%;overscroll-behavior-inline:contain}
+.paper .scroll table{min-width:100%;margin:0;font-size:14px;line-height:1.7;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.paper .scroll :is(td,th){text-align:left;white-space:normal;min-width:94px;vertical-align:top;overflow-wrap:anywhere;padding:10px 12px}
+.paper .scroll th{color:var(--green);background:#201c29;font-weight:600}
+.paper .scroll td:first-child{color:var(--ink)}
+.paper .scroll tbody tr:hover{background:#251f31}
+.paper .jump{white-space:nowrap}
+.paper details summary{line-height:1.6}
+.paper .terminalBar{margin-bottom:0}
+.paper .terminalBar+.cover{margin-top:0}
+.paper :is(.scroll,pre){scrollbar-color:#675474 #14101b}
+footer.shell{flex-wrap:wrap;gap:12px}
+@media(max-width:600px){
+ .paper .formula{font-size:13px;padding:10px 11px}
+ .paper .scroll :is(td,th){min-width:75px;padding:8px;font-size:13px}
+ .paper .terminalBar em{display:none}
+ .paper .terminalBar{padding:0 10px;gap:7px}
+ .paper .shortcuts a{font-size:13px}
+ .paper .toc{gap:0}
+ .paper h2{line-height:1.55}
+}
+
+
+.paper .terminalBar{margin-inline:calc(-1 * var(--pad));border:0;border-bottom:1px solid var(--line)}
+.paper .shortcuts a{display:flex;align-items:center;justify-content:center}
+.paper .lead a,.paper .jump{color:var(--pink)}
+.paper .scroll th{overflow-wrap:normal}
+@media(max-width:560px){
+ .paper .shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+ .paper .shortcuts a{font-size:13px;padding:9px 4px;min-height:40px}
+ .paper .shortcuts a:last-child:nth-child(odd){grid-column:1/-1}
+ .paper .toc a{min-height:45px}
+ .paper .scroll{border-right:1px solid var(--line)}
+}

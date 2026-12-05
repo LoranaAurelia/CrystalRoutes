@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100e17">
+<title>同厅选线 · CrystalRoutes</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css?v=repo1">
+
+<script defer src="routes.js?v=curated1"></script>
+<script defer src="pairs.js?v=curated1"></script>
+<script defer src="lobby.js?v=bazaar1"></script>
+<script src="cards.js?v=bazaar1"></script><link rel="stylesheet" href="duo.css?v=1"><script src="duo-data.js?v=1"></script><script src="duo.js?v=1"></script></head>
+<body>
+<header class="shell top">
+ <a class="brand" href="index.html"><span>✳</span>桃枝矿路台</a>
+ <nav><a href="index.html">返回选线</a><a href="math.html#risk">计算方法</a><a class="repoLink" href="https://github.com/LoranaAurelia/CrystalRoutes" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看 CrystalRoutes 仓库" title="查看 GitHub 仓库"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="4" cy="3" r="1.75"/><circle cx="4" cy="13" r="1.75"/><circle cx="12" cy="3" r="1.75"/><path d="M4 5v6m8-6v1c0 4-8 1-8 5"/></svg>GitHub <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main class="shell lobby">
+ <div class="terminalBar"><i aria-hidden="true"></i><b>guest@crystal</b><span>~/lobby</span><em>SKYBLOCK / CH</em></div><h1>同厅选线</h1>
+ <p>先选一条已经有人使用的路线。查看哪些路线会抢矿，或切到「可同挖」给队友找线。多人组队时，把选好的路线加入大厅继续筛选。</p>
+ <section class="lobbyTop">
+  <div class="lobbyControls">
+   <label for="baseKey">用路线码定位第一位玩家</label><div class="duoRow"><input id="baseKey" maxlength="6" placeholder="六位宝石路线码"><button class="link" id="findKey">定位</button></div><small id="keyNote" role="status"></small><div id="avoidBox"></div><label for="base">第一位玩家的路线</label><select id="base"></select>
+   <div id="members"></div>
+   <label class="check"><input type="checkbox" id="cool"> 同时检查双方可选散热台</label>
+   <button class="outline action" id="share">复制大厅选线链接</button>
+  </div>
+  <figure><canvas id="world" width="640" height="640" aria-label="水晶矿洞路线俯视位置，北朝上"></canvas>
+   <figcaption><button class="link" id="zoom">放大路线</button> · 北朝上，粉色为厅内路线，青色为对照路线，金色标记共享矿格的水平投影。</figcaption>
+   <small id="mapName"></small>
+  </figure>
+ </section>
+ <div class="tabs" aria-label="对照范围">
+  <button data-tab="overlap">共享矿格</button><button data-tab="safe">可同挖</button><button data-tab="all">全部路线</button>
+  <select id="gem" aria-label="筛选队友宝石"><option value="">全部宝石</option></select>
+ </div>
+ <p id="summary" aria-live="polite"></p>
+ <p class="explain">「可同挖」要求与厅内每条路线都没有共享矿格、共用主平台或已知挡线。混矿按实际矿格与所有单矿、混矿路线对照。双方占比各用自己的整圈矿量计算。实际结构与玩家走位需现场确认。</p>
+ <div id="matches"></div>
+</main>
+<footer class="shell"><span>CrystalRoutes · 同厅对照</span><a href="math.html#risk">区域和冲突怎么算？ ↗</a></footer>
+</body></html>

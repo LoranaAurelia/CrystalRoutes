@@ -1,0 +1,1151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100e17">
+<title>矿路库是怎样生成的？ · CrystalRoutes</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css?v=repo1">
+<link rel="stylesheet" href="reading-v2.css?v=docsLive1">
+
+</head>
+<body>
+<header class="shell top">
+  <a class="brand" href="index.html"><span>✳</span>桃枝矿路台</a>
+  <nav><a href="index.html">← 返回选线</a><a class="repoLink" href="https://github.com/LoranaAurelia/CrystalRoutes" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看 CrystalRoutes 仓库" title="查看 GitHub 仓库"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="4" cy="3" r="1.75"/><circle cx="4" cy="13" r="1.75"/><circle cx="12" cy="3" r="1.75"/><path d="M4 5v6m8-6v1c0 4-8 1-8 5"/></svg>GitHub <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main class="shell">
+<nav class="reading" aria-label="说明版本">
+  <a href="algorithm.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 6 3.5 2 4.5v14c4-1 7-.5 10 1.5 3-2 6-2.5 10-1.5v-14C18 3.5 15 4 12 6Zm0 0v14"/></svg>普通说明</a>
+  <a href="math.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4H5l8 8-8 8h14v-3"/></svg>数学推导与证明</a>
+</nav>
+<article class="paper">
+<div class="terminalBar"><i aria-hidden="true"></i><b>guest@crystal</b><span>~/construction</span><em>SKYBLOCK / CH</em></div><header class="cover"><div class="eyebrow">CRYSTAL ROUTES　 /　 RESEARCH ARCHIVE</div><h1>矿路库是怎样生成的？</h1></header><div class="lead"><div class="sample"><strong>建库研究存档</strong><p>这页记录现有坐标从何而来。窗口、配额、退火代价和短名单分数只解释生成批次。玩家当前要挖多少格、两条线怎样排名，请使用<a href="math.html">在线选线模型</a>。</p></div></div><nav class="shortcuts"><a href="math.html#refresh">回到现行公式</a><a href="construction-kit.zip">下载建库摘录 ↓</a></nav><nav class="toc" id="chapters" aria-label="章节目录"><a href="#model">01　地图上的优化问题</a><a href="#map">02　底图解码与区域</a><a href="#mixed">03　建库时使用的配额</a><a href="#reach">04　候选矿的可见性</a><a href="#warp">05　有向传送检查</a><a href="#windows">06　整脉选窗与候选池</a><a href="#ring">07　Blend 生成候选环</a><a href="#rank">08　局部修补、单环规划与几何终验</a><a href="#m20">09　路线批次及发布取舍</a><a href="#bound">10　原搜索域内的下界</a><a href="#source">11　源代码摘录</a></nav>
+<h2 id="model"><a class="jump" href="#chapters">目录 ↑</a>01　地图上的优化问题</h2>
+
+<p>从一张三维矿图里选出若干站，把它们排成能反复走的有向环。每站能挖的格子可以重叠，新增垫脚又会挡住原有视线。准确的模型是带空间冲突和分色覆盖配额的有向单环优化。固定地图也不能先独立求最密的站集，再保证一定能连成环。</p>
+<p>设路线 π=(p₁,…,pₖ)，下标循环，K 为不同主平台数，也是一圈传送次数。Fᵢ(π) 是放回全部平台后，本站能按顺序独立清掉的矿。U=∪Fᵢ，Q=|U|，Q_g 是其中颜色 g 的格数。重复覆盖只计一次。B 是 Jade、Amber、Sapphire、Amethyst 四色之和，本文的 BP7 占比统一取 B/Q，Ruby 不进分子。</p>
+<p>可行性、找解、选线分别回答三个问题。先证明这条环在模型内能走，再用廉价近似寻找更多环，最后以玩家矿速与技能覆盖算同条件下的偏好。优化实验应比较终验后的结果。退火分随搜索参数变化，不能跨批直接比较。</p>
+<p class="formula">输入 → 整脉窗口 → 候选站与有向边 → 增删换站 / 局部单环规划 → 全平台几何重算 → 容量与历史复核 → 接触计数 → 玩家筛选与排序</p>
+<p>本批路线库有 52 条单矿（50 R4、2 R3）、190 条全 MF 混矿（150 MX、40 M20，共 24 种组合）。另有 12 条独立秘银。这里记录的混矿扩展使用 M20 约束和 Blend 搜索。现存路线来自不同搜索批次，共用展示口径。没有证据表明任一启发式结果是全图最优。</p>
+
+<h2 id="map"><a class="jump" href="#chapters">目录 ↑</a>02　底图解码与区域</h2>
+
+<p><a href="https://github.com/Campionnn/CleanCH/tree/1.20.1">Campionnn / CleanCH · 1.20.1 底图 ↗</a> 提供共同的基础矿位。大厅结构可能覆盖矿和通道。复现实验应锁定提交、四个 region 文件的哈希和历史网格版本，仅记录分支名不足以固定输入。</p>
+<p>读 r.0.0、r.0.1、r.1.0、r.1.1，按区块坐标 12…51 和 Y=16…223 解码 section 调色板。每字容纳 floor(64/bits) 项，bits 至少 4，余位跳过，线性顺序由快到慢为 X、Z、Y。内部数组为 XYZ 顺序的 640×224×640，世界坐标减 (192,0,192)。先裁边界，防止负索引绕回。</p>
+<p>空气和可清地形记 0，保留障碍记 1。Ruby、Topaz、Jade、Amber、Sapphire、Amethyst 依次用 2/3 至 12/13 编码，偶数整块，奇数板。其他玻璃、海晶石、基岩及材料表指定的羊毛、陶瓦等保留。假设普通地形已经清理。</p>
+<p>为减少已知遮挡漏判，从底图出发逐份合入三张历史图。历史非空且与当前目标颜色不符的格转为障碍。同色保留底图形状，历史为空仍可能在底图计矿。后面另算同色保留。合并图同时容纳互斥大厅的障碍，可能过严，也不能保证没见过的结构安全。</p>
+<p>MF 按脚部 Y≤64 判定。平台坐标比脚低一格。Ruby、Topaz 的搜索平台 Y=31…63，目标 Y=31…64。跨界 BP7 单矿平台 Y=59…63，向上挖 Y=65…69 的矿。非 MF 单色 BP7 搜索平台 Y=64…187，目标 Y=65…194。混矿合并允许的站层，逐色限制目标，所有主站仍在 MF。平台、脚和头三格需要净空。每站独占垫脚，散热支点不进入主环。</p>
+
+<h2 id="mixed"><a class="jump" href="#chapters">目录 ↑</a>03　建库时使用的配额</h2>
+
+<p>以下仅解释存量路线如何生成。实时选线请看<a href="math.html#refresh">平均回访判据</a>。建库时单色按对应路线的目标 G 检查 Q≥G。Ruby 和 Topaz 只做 MF。四色 BP7 的跨界单色只到 T4，非 MF 单色另分档。混矿允许 Ruby、Topaz 中至少一种，再加零至两种 BP7，总计二至四色。这样有 1+3×(4+6)=31 种理论组合。实际收录只覆盖其中一部分。混矿跨界开放全档，新增高占比搜索集中在最后两档。</p>
+<div class="scroll"><table><tr><td>档位</td><td>Ruby</td><td>Topaz</td><td>BP7每色</td></tr><tr><td>T0</td><td>825</td><td>625</td><td>750</td></tr><tr><td>T1–3</td><td>925</td><td>750</td><td>825</td></tr><tr><td>T4</td><td>925</td><td>775</td><td>875</td></tr><tr><td>T5–6</td><td>1050</td><td>850</td><td>925</td></tr><tr><td>T7</td><td>1150</td><td>900</td><td>1000</td></tr><tr><td>T8–9</td><td>1150</td><td>925</td><td>1050</td></tr><tr><td>极限</td><td>1250</td><td>1000</td><td>1050</td></tr></table></div>
+<p>上表只给混矿折算分母 G_g。设 M 为所选分母的最小公倍数，所有颜色都要有实际贡献。</p>
+<p class="formula">C = Σ Q_g / G_g ≥ 1　⇔　Σ (M / G_g) Q_g ≥ M</p>
+<p>每色 Q_g ≥ 60 且 25 Q_g ≥ 2Q</p>
+<p>M20 另需 5B ≥ Q</p>
+<p>若每格消耗同一个刷新周期的 1/G_g，线性相加就得到 C。这是装备表的插值假设。技能跨颜色切换、掉落和停顿会破坏该假设。C 与实算回访时间分别报告。整数式用于局部规划，浮点筛选在等号附近宜用有理数复查。</p>
+<p>两成针对四种 BP7 合计。纯 Ruby 加 Topaz 仍可作为 MX，不能通过 M20。网页可以主动筛两成。保留的 MX 只承诺原分色门槛。M20 的占比在底图验算，历史复核另外标注。</p>
+
+<h2 id="reach"><a class="jump" href="#chapters">目录 ↑</a>04　候选矿的可见性</h2>
+
+<p>平台 p 是整数格的下角。居中潜行时 E=p+(0.5,2.27,0.5)。全程以眼位量 4.49 格。板瞄中心，整块可瞄露出的面。二者每格等权。障碍占据闭单位盒，板的遮挡按整格保守处理。</p>
+<p>对整块 [q,q+1]，逐轴把 E 截到盒内得最近点 a。若 ‖E−a‖>4.49 则无解，因为平方距离是三个独立凸项之和。通过此测试只证明手长可能够到。最近点被挡时仍要检查其余可见面。</p>
+<p>对朝向眼位的面，令法向深度 d>0。把障碍截到眼位与该面之间，将截后顶点的横向坐标 u 投到 Eᵤ+d(u−Eᵤ)/深度。正深度域内，凸盒投影是这些投影点的凸包，因透视把线段映到线段。用单位面减去全部阴影，逐片找距眼位投影最近的点。手长球在面上的截面半径是 √(4.49²−d²)。保留交集中的可重放瞄点，并重新检验线段。</p>
+<p>沿线段收集穿越整数坐标面的参数，检查事件本身和相邻事件中点。开区间内所触格不变，面、棱、角事件同时计入两侧。除目标外遇保护格即失败。代码使用浮点裁剪、微小内缩和面积阈值，极窄缝可能漏解。实现按 0.03、0.002、10⁻⁶、10⁻⁹、0 的顺序试内缩。可行证据是最终瞄点。没有找到瞄点不能证明连续空间无解。</p>
+<p>每轮只移除当前有合法瞄点的目标，直到无变化，保存层号。固定平台且移除只会减少障碍，故已经可见的剩余矿不会因先挖别格而失去可见性。归纳可知任意合法逐格顺序都包含于穷尽剥离得到的闭包。这个结论假设精确可见判定且剥离期间没有刷新。</p>
+
+<h2 id="warp"><a class="jump" href="#chapters">目录 ↑</a>05　有向传送检查</h2>
+
+<p>从 E 瞄下一平台中心 c 的三轴 ±0.30 盒。本站保守要求最远角距离 √Σ(|cₐ−Eₐ|+0.30)² ≤55。55 是建库验收值。<a href="https://hypixelskyblock.minecraft.wiki/w/Etherwarp_Conduit">Etherwarp 的物品距离</a>还取决于装备。只允许移除本站 Fᵢ，其他站按全部刷新处理。即使重复覆盖不加产量，离站前仍应清掉已刷回的本站挡路矿。</p>
+<p>令 l=c−0.30，u=c+0.30。固定线段参数 t∈[0,1]，所有可能射线的位置恰是 [E+t(l−E), E+t(u−E)]。障碍 [q,q+1] 与射线束相交，当且仅当存在同一个 t 使每轴同时满足</p>
+<p class="formula">t(lₐ−Eₐ) ≤ qₐ+1−Eₐ　且　t(Eₐ−uₐ) ≤ Eₐ−qₐ</p>
+<p>将六个半区间与 [0,1] 相交。正系数给上界，负系数给下界，零系数且右端负则无解。端点相等仍相交。证明充分性只需在相交盒内逐轴选点，t>0 时反解目标点即可。目的垫脚允许命中。只测中心和八角可能漏掉中间遮挡。容差只作用于目标，未覆盖站偏、网络和鼠标角误差。</p>
+<p>预计算可跳位 Vᵢⱼ 和会挡此跳的平台位集 Xᵢⱼ。选站掩码为 Z 时要求 Vᵢⱼ=1 且 Xᵢⱼ∩Z 为空。反向眼位和清空集都变了，不能借用正向结果。位集加速试环，最终还要放回平台重算采掘和每条边，包括末站回起点。</p>
+
+<h2 id="windows"><a class="jump" href="#chapters">目录 ↑</a>06　整脉选窗与候选池</h2>
+
+<p>把同色整块和板按原图 26 邻接做洪泛，得到完整矿脉。U 只含可挖格。用于外包尺寸的集合另取 U 碰到的全部整脉和主平台，各轴长度均为最大值减最小值再加一。记水平面积 A=ΔX·ΔZ，高度 H=ΔY，体积 AH。这样会惩罚只碰到远伸矿脉边缘的站。</p>
+<p>窗口预筛以整脉为单位。在可计高度内数该脉的候选格 n，逐份历史图累计同色缺格次数 d，赋权 n−0.26d。同一格三次缺失只剩 0.22 权重。预筛的 BP7 高度取 65…69。此时没有做手长与连通验算。</p>
+<p>若整脉横跨 [a,b]，宽 w 的窗口完整容纳它等价于原点 x∈[b−w+1,a]。Z 同理。把原点限制到步长 2 的网格后，每脉只需在这个矩形的四角写入 +、−、−、+，再做两轴前缀和。单个尺寸耗时从逐窗逐脉降到 O(脉数+网格数)，按颜色分别累积。</p>
+<p>本次含 Ruby 扩展枚举 Ruby 或 Ruby 加 Topaz，再配一至两种 BP7，共 20 组。宽深各取 32、40、48、56、64、72、84、100、120、148、184、220，面积限 1800…27000。令 r、t、b 是窗内 Ruby、Topaz、BP7 加权量，f 是最少的一种 BP7 的量，未选 Topaz 时 t=0。截断函数 u(x)=min(x,1)。</p>
+<p class="formula">c = r/1150 + t/925 + min(b,450)/1050</p>
+<p class="formula">J = 3u(c/a) + 0.7u(b/(275a)) + 0.6u(f/(105a)) + 0.35u(r/520) − 0.85 ln(面积/3000) + 0.15 min(c,2)</p>
+<p>分别试 a=1.13、1.38。要求 c≥1.03、f≥88、r≥110、b≥203，选 Topaz 时还要 t≥103。每个尺寸和 a 取两个局部峰，抑制邻近原点，跨尺寸按中心距离去重，每组合最多四窗。这里故意偏向有余量的小窗。该评分针对含 Ruby 扩展，纯 Topaz 基底另建窗，不能把 r 的门槛照搬过去。所有窗口截断都可能漏解。</p>
+<p>对只含 Topaz 与 BP7 的组合，可复用已建池再跑本页退火。要从零建池，现有 Topaz 窗口入口用 c=t/925+min(b,310)/1050，要求 t≥630、f≥88、c≥1.03。取 a=1.12、1.43，J 中删去 Ruby 奖励，将 275 换成 220、面积系数换成 0.78。窗口的加权量仍需经过逐站验证。新实验应统一用本页退火和最终均衡分比较。</p>
+<p>建新站池向四边各扩 5 格。把所有可能触矿的整数偏移反向作用到矿格，累加各色可达潜力。对种子水平各轴 ±4、竖直 ±3 内的平台，按潜力和减 0.45 倍位移排序，种子同色潜力乘 1.15。检查前 37 个，剥离后少于 4 格的丢弃。贪心选至多 9 个，偏好矿多且与已选点有间隔。旧池也可作起点。建图时把矿坐标压成整数 ID，把挡平台集合打包成 64 位字。稠密图的冲突位集最坏占 O(N³/64) 个字，扩大窗口前应先测内存。</p>
+
+<h2 id="ring"><a class="jump" href="#chapters">目录 ↑</a>07　Blend 生成候选环</h2>
+
+<p>种子来自已有环及新生长的环。对每种颜色从该色矿量前 35 站中无放回抽 6 个，随机源为 410+组合编号。围绕每个起点尝试插站，保留至少 14 站的起始环。插入 j 替换 i→k 时要测 i→j、j→k 和 j 对所有保留边的干扰。覆盖增量只算此前未覆盖的格。</p>
+<p>设 L 为含回跳的总距离，dᵤ 是去重矿在三图的累计缺失次数，dₛ 按各站相加，重叠可能重复。记 [x]₊=max(0,x)。从已有候选中挑退火起点时，按下面的代价从小到大轮取前六，使用每次返回的候选更新池。</p>
+<p class="formula">J₀ = 48 ln(A/3000)+14 ln(H/40)+1.6K+0.012L+0.13dᵤ+1.6[0.202Q−B]₊−0.022(Q−950)+0.018[30K−Q]₊ +1500[1−C]₊+2Σ[max(60,0.08Q)−Q_g]₊</p>
+<p>退火固定 11,000 MS。按 Ruby、Topaz、BP7 分别用 7、10、8 tick。每跳损失等于挖四格平均矿的时间，回跳也算。令 T=7Qᵣ+10Qₜ+8B，bₑ 为无效边数加被所选平台挡住的边数，同一边可能贡献两次。搜索最大化下式，全部 log 取自然对数。</p>
+<p class="formula">v = (Q+0.12B) / max(6009, T(1+4K/Q))</p>
+<p class="formula">D = 1550[1.003−C]₊ + 2.4Σ[max(61,0.081Q)−Q_g]₊</p>
+<p class="formula">J = −D −39 ln(A/3096) −15 ln(H/33) +87 ln(11.17v) +16 ln(Q/(34K)) −0.008L −46bₑ −λdₛ −1.35[ρQ−B]₊</p>
+<p>0.12 来自 2.8/2.5−1。11.17 只平移分数。6009 是搜索用的固定周期下限，单位为 tick。D 鼓励略超门槛。λ 按轮次循环 0.18、0.43、0.09，ρ 循环 0.202、0.26、0.31、0.36。ρ 引导探索不同配比，保存最佳环仍只需满足底图两成、容量、每色下限和 bₑ=0。保存之后还需终验。</p>
+<p>每次均匀抽两个位置及 u∈[0,1)。通常按 0.09、0.17、0.62、0.74、0.82 分段做删站、插站、换站、反转、交换、搬移。删站要求 K>12，插站要求 K&lt;96，边界按代码继续判断。换站时 u&lt;0.46 从最近 14 站抽，否则全池抽。重复平台拒绝。有向反转要逐弧检查。</p>
+<p>用每格覆盖次数维护 Q_g，仅在 0↔1 时增减。试探后重算边、包围盒和代价。差值 Δ≥0 接受，否则按 exp(Δ/θ) 接受，拒绝时回滚掩码和计数。可暂经不可行环。该批次展开后的温度 θ=4 exp(−4.6·步号/总步数)，因为各轮 ρ 均为正。随机种子 83913+轮号+100×档索引，高档索引为 5、6。常规每轮 165000 步，缩窗分支 220000 步。旧池入口通常 4 轮，新窗入口 7 轮。有限步退火不提供最优性保证。</p>
+
+<h2 id="rank"><a class="jump" href="#chapters">目录 ↑</a>08　局部修补、单环规划与几何终验</h2>
+
+<p>不同候选按瓶颈选分支。缩窗限制可用平台，局部抛光在现有平台附近补站，弱站修补尝试绕过、重插和旋转起点。旋转不改变并集，却会改变首次记账的分布。历史容量临界时再尝试补矿。比较实验要固定入口、候选池、轮数和随机种子。</p>
+<p>局部 CP-SAT 只保留整脉与平台都落入指定盒的站。每站保留最近 12 条可行出边，并补回原站集内部的可行连接。令 xᵢ 表示选站，eᵢⱼ 表示选弧。未选站走自环 1−xᵢ。AddCircuit 约束其余节点只构成一个非空有向环。仅要求入度和出度各一会允许多个互不连通的小环。正容量排除全自环。</p>
+<p>同列高度差≤2 的平台互斥。若 k 挡 i→j，加入 eᵢⱼ+xₖ≤1。将颜色、历史缺失次数和覆盖站集合完全相同的格合为一组，布尔覆盖量 y=max{xᵢ | i 覆盖该组}。组大小乘 y 计入 Q_g。只写 y≤Σx 会允许漏记某色以虚增其他色占比。加入整数容量与分色条件后最小化</p>
+<p class="formula">230K + Σ round(距离ᵢⱼ)eᵢⱼ + stable·Σ(组大小×缺失次数×y) − 2Q</p>
+<p>stable 是该次求解的历史惩罚系数。原环作提示。限时求得可行解只更新上界，最优状态也只覆盖这张截弧图和静态采集集合。新增平台可能遮住原矿，必须重新执行以下终验。</p>
+<ol><li>检查平台互异、脚层、头部净空与回跳。放回全部平台，逐站重新剥离，记录层、坐标、形状和瞄点。</li><li>固定站集后，终验入口还尝试在允许弧上以 0.6 秒预算缩短环长，按百分之一格取整，并旋转到最高平台开局。重排必须先于最终逐站记录。以实际 Fᵢ 重查每束传送。沿站序首次计入每格。若某站没有任何首次贡献则拒绝。重算 Q_g、C、B/Q、每站增量和整脉范围。失败就淘汰。</li><li>逐份历史图按同坐标同色计数，另算保留后的容量和占比。板块互换仍算同色。历史图参与了建池，不能当独立测试集。</li><li>计算真实接触集合，导出有序主站、逐矿证据和预览。可选散热位不增加 K 或 Q。</li></ol>
+<p>短名单也有近似。rank.utility 缺实测接触时用 (A/3096)^0.7 和 (AH/102168)^0.65，价值周期下限固定 300.5 秒。hard.score 是另一道候选比较代价。二者的实现见附录。网页排序见<a href="math.html#balance">当前选线模型</a>。</p>
+
+<h2 id="m20"><a class="jump" href="#chapters">目录 ↑</a>09　路线批次及发布取舍</h2>
+
+<p>40 条 M20 中有 19 条来自含 Ruby 扩展。这 19 条在三份历史图按同色重算均满足两成和折算容量。其余路线逐条查看样本，不能把此结论外推到每条 M20。样本不包含完整的逐厅传送重验。</p>
+<p>保留 MX 时，依次撤下整脉水平面积超过 15000 的 38 条、最差历史同色保留不足 85% 的 9 条，再撤下 5 条有更合适同档替代的线。最后一步允许用更多跳换紧凑度和占比。以上是本次编辑选择，未写入所有搜索的硬约束。</p>
+<p>单色 MF 跨界 BP7 的 T0…T4 分母依次为 750、825、825、825、875。非 MF BP7 的 T0…T9 和极限依次为 750、775、825、825、825、900、925、1000、1000、1025、1050。Ruby、Topaz 单色沿用上表各档分母。</p>
+<p>R3 是保留原站序的两条 Topaz，按实得容量配档。R4 单色与 MX 沿用已发布的站位。复现实验应从路线包读入这些对照组。把 Blend 推广到单色时，需删除 BP7 奖惩和占比约束，替换窗口配额并切换最终评分，不能直接用含 Ruby 的窗筛。</p>
+
+<h2 id="bound"><a class="jump" href="#chapters">目录 ↑</a>10　原搜索域内的下界</h2>
+
+<p><strong>以下下界只针对本页的建库配额。</strong>若要证明当前网页门槛下的结论，请改用<a href="math.html#bound">现行容量剪枝和严格不等式</a>。</p><p>固定候选域，先忽略遮挡和平台冲突，给每站一个真实可采集合的超集。若用快速剥离得到的集合可能漏点，就改用纯手长集合。对每格赋权 1/G_g。按单站总权降序，前 k 项和是任意 k 站并集容量的上界，因为重复项只会高估。若和仍小于 1，则至少需要 k+1 站。逐色和 BP7 可再加必要条件。</p>
+<p>例子取 Topaz 925 加两种 BP7。容量等价于 42Qₜ+37B≥38850。由 B≥0.2Q 得 41Q≥38850，所以 Q≥948，每色至少 76，B≥190。对窗口做排除证明时应使用未扣历史的全部潜力，并枚举每个整数原点。步长 2、经验加权或只取四窗都不足以证明更小窗口不存在。</p>
+<p>对完整候选图，可先分强连通分量。闭环中任意两点能沿两个方向的环段相互到达，故全环必在同一分量。用于证明的图须包含所有可能边。再按固定盒、容量和站数上界解单环规划。若终验失败，仅排除已证不可能的组合。只有在放松模型无解，且放松覆盖整个声明域时，才能证明该域无解。</p>
+<p>建议先做三组等预算实验。第一组用稀疏锚点计数缓存替代面积代理，插删站只改覆盖次数跨零的锚点，观察是否找到更低 X。第二组保留相同站集的不同弧序，避免按站集去重丢失更好的弱站分配。第三组增加未参与建池的大厅，分别统计断环、容量不足、最弱站和实际等待。每次只改一项。</p>
+<p>比较时固定底图、颜色、档位、矿速、价格、随机种子列表和 CPU 时间。先报告通过终验的比例，再列 A、H、X、Y、Q/K、最低站增量、B/Q、C、历史最差值、P 和均衡分。保留非支配解。只优化某一权重时，说明在何种偏好下胜出。若声称最优，附枚举范围、未截断证明或求解器上下界与停止原因。</p>
+
+<h2 id="source"><a class="jump" href="#chapters">目录 ↑</a>11　源代码摘录</h2>
+<p>这里保留生成候选时用过的函数。完整重跑还需要原始地图、历史样本、候选池和依赖模块。摘录包供查阅。</p><details><summary>底图与合并障碍</summary><pre><code>def material(tag):
+    n=str(tag[&#x27;Name&#x27;]).split(&#x27;:&#x27;)[-1]
+    color=n.split(&#x27;_stained_glass&#x27;)[0]
+    if color in colors and &#x27;_stained_glass&#x27; in n:
+        return 2+2*colors.index(color)+int(n.endswith(&#x27;_pane&#x27;))
+    return int(&#x27;glass&#x27; in n or &#x27;prismarine&#x27; in n or n in (&#x27;bedrock&#x27;,&#x27;cyan_terracotta&#x27;,&#x27;gray_wool&#x27;,&#x27;light_blue_wool&#x27;))
+
+def extract():
+    grid=np.zeros((640,224,640),np.uint8)
+    index=np.arange(4096,dtype=np.uint64)
+    for rx,rz in itertools.product(range(2),repeat=2):
+        region=(root/f&#x27;r.{rx}.{rz}.mca&#x27;).read_bytes()
+        for slot in range(1024):
+            cx,cz=32*rx+slot%32,32*rz+slot//32
+            if not (12&lt;=cx&lt;=51 and 12&lt;=cz&lt;=51):continue
+            off=int.from_bytes(region[4*slot:4*slot+3],&#x27;big&#x27;)*4096
+            assert off and region[off+4]==2
+            size=int.from_bytes(region[off:off+4],&#x27;big&#x27;)
+            chunk=nbtlib.File.parse(io.BytesIO(zlib.decompress(region[off+5:off+4+size])))
+            assert (cx,cz)==(chunk[&#x27;xPos&#x27;],chunk[&#x27;zPos&#x27;])
+            for sec in chunk[&#x27;sections&#x27;]:
+                y=int(sec[&#x27;Y&#x27;])*16
+                if not 16&lt;=y&lt;224:continue
+                st=sec.get(&#x27;block_states&#x27;,{})
+                pal=np.array([material(p) for p in st.get(&#x27;palette&#x27;,[])])
+                if not pal.any():continue
+                bits=max(4,(len(pal)-1).bit_length())
+                per=64//bits
+                raw=np.asarray(st.get(&#x27;data&#x27;,[]),dtype=np.uint64)
+                codes=(raw[index//per]&gt;&gt;((index%per)*bits))&amp;((1&lt;&lt;bits)-1) if len(raw) else np.zeros(4096,int)
+                x,z=16*cx-192,16*cz-192
+                grid[x:x+16,y:y+16,z:z+16]=pal[codes].reshape(16,16,16).transpose(2,0,1)
+    with (work/&#x27;grid.npy&#x27;).open(&#x27;xb&#x27;) as f:np.save(f,grid)
+
+def offsets():
+    d=np.indices((11,12,11)).reshape(3,-1).T-[5,4,5]
+    delta=np.abs(d-[0,1.77,0])
+    full=(np.maximum(delta-.5,0)**2).sum(1)&lt;=4.49**2
+    pane=(delta**2).sum(1)&lt;=4.49**2
+    return np.column_stack((d,pane.astype(int)))[full]
+
+def params(tag):
+    region,name=tag.split(&#x27;_&#x27;)
+    code=2+2*names.index(name)
+    if region==&#x27;CH&#x27;:return code,64,187,65,194
+    if name in (&#x27;Ruby&#x27;,&#x27;Topaz&#x27;):return code,31,63,31,64
+    return code,59,63,65,69
+def merge():
+    grid=np.load(work/&#x27;grid.npy&#x27;)
+    for j in range(3):
+        old=np.load(work/f&#x27;world{j}.npy&#x27;,mmap_mode=&#x27;r&#x27;)
+        for x in range(0,640,16):
+            g=grid[x:x+16]
+            w=old[x:x+16]
+            g[(w&gt;0)&amp;((g&lt;2)|(g//2!=w//2))]=1
+    with (work/&#x27;union.npy&#x27;).open(&#x27;xb&#x27;) as f:np.save(f,grid)</code></pre></details><details><summary>整脉、历史与窗口扫描</summary><pre><code>def component(q,code,known):
+    if q in known:return known[q]
+    body={q}
+    todo=[q]
+    while todo:
+        x,y,z=todo.pop()
+        for dx,dy,dz in adjacent:
+            t=x+dx,y+dy,z+dz
+            if t not in body and original[t[0]-192,t[1],t[2]-192] in (code,code+1):
+                body.add(t)
+                todo.append(t)
+    for t in body:known[t]=body
+    return body
+
+def history(cells,code):
+    idx=tuple((np.array(list(cells))-origin).T)
+    return [int(np.isin(world[idx],[code,code+1]).sum()) for world in worlds]
+from search20 import *
+def bodies():
+ result=[]
+ for k in range(6):
+  y0,y1=(31,65) if k&lt;2 else (65,70)
+  pts=np.argwhere(grid[:,y0:y1,:]//2==k+1)+[0,y0,0]
+  seen=set()
+  for p in pts:
+   if tuple(p) in seen:continue
+   body=component(tuple(p+origin),2*k+2,{})
+   q=np.array(list(body))-origin;seen.update(map(tuple,q))
+   v=q[(q[:,1]&gt;=y0)&amp;(q[:,1]&lt;y1)]
+   v=v[grid[tuple(v.T)]//2==k+1]
+   risk=sum(np.count_nonzero(w[tuple(v.T)]//2!=k+1) for w in worlds)
+   result.append([k,min(q[:,0]),max(q[:,0]),min(q[:,2]),max(q[:,2]),len(v)-risk*.26])
+  print(k,len(result),flush=True)
+ return np.array(result)
+
+from engine import *
+b=np.load(&quot;MF20/body.npy&quot;);choices={i:[] for i in [*range(1,11),*range(21,31)]}
+for w in [32,40,48,56,64,72,84,100,120,148,184,220]:
+ for h in [32,40,48,56,64,72,84,100,120,148,184,220]:
+  if w*h&lt;1800 or w*h&gt;27000:continue
+  a=np.zeros((6,322,322))
+  k,l,r,u,v=b[:,:5].astype(int).T
+  x=np.maximum(4,(r-w+2)//2);z=np.maximum(4,(v-h+2)//2)
+  X=np.minimum((632-w)//2,l//2)+1;Z=np.minimum((632-h)//2,u//2)+1
+  ok=(X&gt;x)&amp;(Z&gt;z)
+  for xx,zz,sig in [(x,z,1),(X,Z,1),(x,Z,-1),(X,z,-1)]:
+   np.add.at(a,(k[ok],xx[ok],zz[ok]),sig*b[ok,5])
+  a=a.cumsum(1).cumsum(2)
+  for i in choices:
+   c=combos[i];main=a[c[0]];others=a[[k for k in c if k&gt;=2]];bp=others.sum(0);few=others.min(0)
+   for target in (1.13,1.38):
+    cap=main/1150+(a[1]/925 if 1 in c else 0)+np.minimum(bp,450)/1050
+    merit=np.minimum(cap/target,1)*3+np.minimum(bp/(275*target),1)*.7+np.minimum(few/(105*target),1)*.6+.35*np.minimum(main/520,1)-.85*np.log(w*h/3000)+.15*np.minimum(cap,2)
+    merit[(few&lt;88)|(cap&lt;1.03)|(main&lt;110)|(bp&lt;203)|((a[1]&lt;103) if 1 in c else False)]=-99
+    for _ in range(2):
+     x,z=np.unravel_index(merit.argmax(),merit.shape)
+     if merit[x,z]&lt;-90:break
+     choices[i].append([float(merit[x,z]),int(2*x),int(2*z),w,h,int(main[x,z]),int(bp[x,z])])
+     merit[max(0,x-w//5):x+w//5,max(0,z-h//5):z+h//5]=-99
+for i,opts in choices.items():
+ selected=[]
+ for r in sorted(opts,reverse=True):
+  _,x,z,w,h,*_=r
+  if any(abs(x+w/2-u-a/2)&lt;.26*w and abs(z+h/2-v-b/2)&lt;.26*h for _,u,v,a,b,*_ in selected):continue
+  selected.append(r)
+ choices[i]=selected[:4];print(i,selected[:1],flush=True)
+(out/&#x27;windows.json&#x27;).write_text(json.dumps(choices))
+
+</code></pre></details><details><summary>候选池与新窗入口</summary><pre><code>def eligible(q,t,combo):
+    kind=t.astype(int)//2-1
+    return np.isin(kind,combo)&amp;np.where(kind&lt;2,(q[:,1]&gt;=31)&amp;(q[:,1]&lt;=64),q[:,1]&gt;=65)
+
+def score(k):
+    return np.load(work/f&#x27;MF_{names[k]}-score.npy&#x27;,mmap_mode=&#x27;r&#x27;)
+
+def build(i,j):
+    combo=combos[i]
+    x,z,w,h,_=json.loads((dest/&#x27;windows.json&#x27;).read_text())[i][j]
+    seeds=np.load(dest/&#x27;seeds.npy&#x27;)
+    seeds=seeds[np.isin(seeds[:,3],combo)&amp;(seeds[:,0]&gt;=x)&amp;(seeds[:,0]&lt;x+w)&amp;(seeds[:,2]&gt;=z)&amp;(seeds[:,2]&lt;z+h)]
+    # Give sparse boundary colours first choice of candidate slots.
+    priority=seeds[:,4].copy()
+    for k in combo:
+        ix=np.flatnonzero(seeds[:,3]==k)
+        priority[ix[np.argsort(-priority[ix])[:14]]]+=100
+    seeds=seeds[np.argsort(-priority)[:92]]
+    base=np.maximum(0,[x-11,25,z-11])
+    raw=grid[base[0]:x+w+12,25:73,base[2]:z+h+12]
+    solid=set(map(tuple,np.argwhere(raw&gt;0)+base))
+    gems={q:(0,int(grid[q])%2) for q in solid}
+    shifts=np.indices((9,7,9)).reshape(3,-1).T-[4,3,4]
+    sites={}
+    tested={}
+    for seed in seeds:
+        p=seed[:3].astype(int)
+        options=p+shifts
+        options=options[np.all((options&gt;=[10,31,10])&amp;(options&lt;=[631,63,631]),1)]
+        rank=-.45*np.linalg.norm(options-p,axis=1)
+        for k in combo:
+            low=59 if k&gt;=2 else 31
+            ok=options[:,1]&gt;=low
+            a,b,c=options[ok].T
+            rank[ok]+=np.maximum(0,score(k)[a,b-low,c])*(1.15 if k==seed[3] else 1)
+        choices=[]
+        for ix in np.argsort(-rank)[:22]:
+            point=tuple(options[ix])
+            if point in sites or any(tuple(options[ix]+[0,y,0]) in solid for y in range(3)):continue
+            if point not in tested:
+                q=options[ix]+delta[:,:3]
+                t=grid[tuple(q.T)]
+                keep=eligible(q,t,combo)&amp;((t%2==0)|(delta[:,3]&gt;0))
+                tested[point]=peel(point,list(map(tuple,q[keep])),solid,gems)
+            if len(tested[point])&gt;=4:choices.append(point)
+        chosen=[]
+        for _ in range(min(6,len(choices))):
+            point=max(choices,key=lambda q:len(tested[q])+1.4*min([4]+[np.linalg.norm(np.subtract(q,b)) for b in chosen]))
+            sites[point]=tested[point]
+            chosen.append(point)
+            choices.remove(point)
+    P=np.array(list(sites))
+    G=list(sites.values())
+    ids={q:k for k,q in enumerate(sorted(set().union(*G)))}
+    terrain=np.where(raw,-1,0).astype(np.int32)
+    where=np.full(raw.shape,-1,np.int32)
+    remove=np.zeros((len(P),len(ids)),bool)
+    for q,k in ids.items():terrain[tuple(q-base)]=k+1
+    for k,p in enumerate(P):
+        where[tuple(p-base)]=k
+        remove[k,[ids[q] for q in G[k]]]=True
+    dist,valid,cross=graph(P-base,terrain,where,remove)
+    with (dest/f&#x27;p{i}-{j}.pkl&#x27;).open(&#x27;xb&#x27;) as f:
+        pickle.dump(dict(P=P,G=G,dist=dist,valid=valid,cross=cross),f)
+    print(&#x27;pool&#x27;,i,j,len(P),len(ids),flush=True)
+from engine import *
+import mixed_pool as mp
+wins=json.loads((out/&#x27;windows.json&#x27;).read_text())
+def window(i,j):
+ _,x,z,w,h,*_=wins[str(i)][j];return x-5,z-5,w+10,h+10,0
+t=inspect.getsource(mp.build).replace(&quot;json.loads((dest/&#x27;windows.json&#x27;).read_text())[i][j]&quot;,&quot;window(i,j)&quot;).replace(&quot;dest/&#x27;seeds.npy&#x27;&quot;,&quot;old/&#x27;seeds.npy&#x27;&quot;).replace(&#x27;[:22]&#x27;,&#x27;[:37]&#x27;).replace(&#x27;min(6,len(choices))&#x27;,&#x27;min(9,len(choices))&#x27;).replace(&quot;raw=grid&quot;,&quot;raw=grid&quot;)
+env=dict(vars(mp),dest=out,old=dest,window=window)
+exec(t,env)
+for arg in sys.argv[3:]:
+ i,j=map(int,arg.split(&#x27;-&#x27;))
+ pool=out/f&#x27;p{i}-{j}.pkl&#x27;
+ if not pool.exists():env[&#x27;build&#x27;](i,j)
+ run(i,pool,[],7)
+
+</code></pre></details><details><summary>快速剥离与有向图</summary><pre><code>def rays(delta,pane):
+    q = np.array(delta)
+    target = q+.5 if pane else np.clip(EYE,q+.0001,q+.9999)
+    direct = supercover(tuple(EYE),tuple(target))-{delta} if np.linalg.norm(target-EYE)&lt;=REACH else None
+    lo = np.floor(np.minimum(EYE,q)-1e-8).astype(int)
+    hi = np.floor(np.maximum(EYE,q+1)+1e-8).astype(int)
+    region = tuple(itertools.product(*(range(a,b+1) for a,b in zip(lo,hi))))
+    return direct,region
+
+def face_visible(delta, blockers):
+    return touch(EYE,delta,False,set(blockers),REACH) is not None
+
+def peel(p, candidates, solid, gems):
+    # Local relative coordinates keep the face-shadow cache independent of world position.
+    x,y,z = p
+    pending = {(a-x,b-y,c-z):(a,b,c) for a,b,c in candidates}
+    removed = set()
+    while pending:
+        progress = False
+        for delta,q in list(pending.items()):
+            pane = gems[q][1]
+            direct,region = rays(delta,pane)
+            def blocked(d):
+                return d not in removed and (d==(0,0,0) or (x+d[0],y+d[1],z+d[2]) in solid)
+            clear = direct is not None and not any(map(blocked,direct))
+            if not clear and not pane:
+                clear = face_visible(delta,tuple(filter(blocked,region)))
+            if clear:
+                removed.add(delta)
+                del pending[delta]
+                progress = True
+        if not progress:
+            break
+    return frozenset(candidates)-set(pending.values())
+def graph(P,terrain,where,remove):
+    n=len(P);dist=np.zeros((n,n));valid=np.ones((n,n),np.uint8)
+    cross=np.zeros((n,n,(n+63)//64),np.uint64)
+    for i in range(n):
+        for j in range(n):
+            A=P[i];B=P[j];e=A+np.array([.5,2.27,.5]);d=B+.5-e
+            dist[i,j]=np.sqrt(np.sum((A-B)**2))
+            if i==j or max(np.sum((np.abs(d)+.30)**2),np.sum((np.abs(d-np.array([0,.27,0]))+.30)**2))&gt;55**2:
+                valid[i,j]=0;continue
+            steps=max(1,int(np.max(np.abs(d)))+1)
+            for k in range(steps):
+                if not valid[i,j]:break
+                t0=k/steps;t1=(k+1)/steps
+                lo=e+np.minimum(t0*(d-.30),t1*(d-.30))
+                h0=np.array([0,.27,0]);hi=e+h0+np.maximum(t0*(d+.30-h0),t1*(d+.30-h0))
+                aa=np.ceil(lo-1-1.e-9).astype(np.int64);bb=np.floor(hi+1.e-9).astype(np.int64)
+                for x in range(aa[0],bb[0]+1):
+                    for y in range(aa[1],bb[1]+1):
+                        for z in range(aa[2],bb[2]+1):
+                            if x==B[0] and y==B[1] and z==B[2]:continue
+                            ore=terrain[x,y,z];p=where[x,y,z]
+                            if ore==0 and p&lt;0:continue
+                            tmin=t0;tmax=t1
+                            for ax,c in enumerate((x,y,z)):
+                                for a,b in ((d[ax]-.30,c+1-e[ax]),(h0[ax]-d[ax]-.30,e[ax]+h0[ax]-c)):
+                                    if a&gt;0:tmax=min(tmax,b/a)
+                                    elif a&lt;0:tmin=max(tmin,b/a)
+                                    elif b&lt;0:tmin=2.
+                            if tmin&gt;tmax+1e-10:continue
+                            if ore==-1 or (ore&gt;0 and not remove[i,ore-1]):valid[i,j]=0
+                            if p&gt;=0:cross[i,j,p//64]|=np.uint64(1)&lt;&lt;np.uint64(p%64)
+    return dist,valid,cross</code></pre></details><details><summary>生长与边冲突计数</summary><pre><code>def grow(start,cells,dist,valid,cross,seed,penalty):
+    np.random.seed(seed)
+    path=np.empty(90,np.int64)
+    path[0]=start
+    used=np.zeros(len(cells),np.bool_)
+    mask=np.zeros(cross.shape[2],np.uint64)
+    seen=np.zeros(cells.max()+1,np.bool_)
+    added=start
+    for n in range(1,90):
+        used[added]=True
+        mask[added//64]|=np.uint64(1)&lt;&lt;np.uint64(added%64)
+        for q in cells[added]:
+            if q&lt;0:break
+            seen[q]=True
+        best=-1e9
+        candidate=-1
+        slot=-1
+        for j in range(len(cells)):
+            if used[j]:continue
+            gain=0
+            for q in cells[j]:
+                if q&lt;0:break
+                if not seen[q]:gain+=1
+            if gain&lt;3:continue
+            blocked=0
+            for k in range(n):
+                if cross[path[(k-1)%n],path[k],j//64] &amp; (np.uint64(1)&lt;&lt;np.uint64(j%64)):blocked+=1
+            value=gain+np.random.random()*5
+            for k in range(n):
+                a,b=path[(k-1)%n],path[k]
+                if not valid[a,j] or not valid[j,b]:continue
+                if blocked&gt;int(bool(cross[a,b,j//64] &amp; (np.uint64(1)&lt;&lt;np.uint64(j%64)))):continue
+                score=value-penalty*(dist[a,j]+dist[j,b]-dist[a,b])
+                if score&lt;=best:continue
+                ok=True
+                for word in range(len(mask)):
+                    if (cross[a,j,word]|cross[j,b,word])&amp;mask[word]:
+                        ok=False
+                        break
+                if ok:best,candidate,slot=score,j,k
+        if candidate&lt;0:return path[:n].copy()
+        for k in range(n,slot,-1):path[k]=path[k-1]
+        path[slot]=candidate
+        added=candidate
+    return path
+def measure(path, bounds, distance, valid, cross, mask):
+    left, right, low, high = 9999, 0, 9999, 0
+    length = 0.
+    bad = 0
+    for k in range(len(path)):
+        i, j = path[k-1], path[k]
+        left = min(left,bounds[i,0])
+        right = max(right,bounds[i,1])
+        low = min(low,bounds[i,2])
+        high = max(high,bounds[i,3])
+        length += distance[i,j]
+        bad += 1-valid[i,j]
+        for word in range(len(mask)):
+            if cross[i,j,word] &amp; mask[word]:
+                bad += 1
+                break
+    return (right-left+1)*(high-low+1),length,bad</code></pre></details><details><summary>展开后的退火内循环</summary><pre><code>def change(counts,totals,cells,kind,sign):
+    for q in cells:
+        if q&lt;0:break
+        counts[q]+=sign
+        if counts[q]==(1 if sign==1 else 0):totals[kind[q]]+=sign
+def all_min(t,c,q):
+ for k in c:
+  if t[k]&lt;60 or 25*t[k]&lt;2*q:return False
+ return True
+def refine(initial,cells,kind,combo,limits,bounds,dist,valid,cross,near,seed,steps,scale,cold):
+    np.random.seed(seed)
+    path=initial.copy()
+    mask=np.zeros(cross.shape[2],np.uint64)
+    counts=np.zeros(len(kind),np.int32)
+    totals=np.zeros(6,np.int32)
+    for i in path:
+        mask[i//64]|=np.uint64(1)&lt;&lt;np.uint64(i%64)
+        change(counts,totals,cells[i],kind,1)
+    best=-1e12
+    score=-1e12
+    winner=path.copy()
+    for step in range(steps):
+        temp=(4 if cold else 10)*np.exp(-4.6*step/steps)
+        n=len(path)
+        a=np.random.randint(n)
+        b=np.random.randint(n)
+        move=np.random.random()
+        old=-1
+        new=-1
+        if move&lt;.09 and n&gt;12:
+            old=path[a]
+            trial=np.delete(path,a)
+        elif move&lt;.17 and n&lt;96:
+            new=np.random.randint(len(cells))
+            trial=np.empty(n+1,np.int64)
+            trial[:a]=path[:a]
+            trial[a]=new
+            trial[a+1:]=path[a:]
+        elif move&lt;.62:
+            old=path[a]
+            new=near[old,np.random.randint(14)] if move&lt;.46 else np.random.randint(len(cells))
+            trial=path.copy()
+            trial[a]=new
+        else:
+            trial=path.copy()
+            lo,hi=min(a,b),max(a,b)
+            if move&lt;.74:trial[lo:hi+1]=path[lo:hi+1][::-1]
+            elif move&lt;.82:trial[a],trial[b]=path[b],path[a]
+            else:
+                if a&lt;b:trial[a:b]=path[a+1:b+1]
+                if a&gt;b:trial[b+1:a+1]=path[b:a]
+                trial[b]=path[a]
+        if new&gt;=0 and mask[new//64]&amp;(np.uint64(1)&lt;&lt;np.uint64(new%64)):continue
+        for i in (old,new):
+            if i&gt;=0:mask[i//64]^=np.uint64(1)&lt;&lt;np.uint64(i%64)
+        if old&gt;=0:change(counts,totals,cells[old],kind,-1)
+        if new&gt;=0:change(counts,totals,cells[new],kind,1)
+        area,length,bad=measure(trial,bounds,dist,valid,cross,mask)
+
+        q=totals.sum()
+        bp=q-totals[0]-totals[1]
+        cap=0.;missing=0.
+        for k in combo:
+            cap+=totals[k]/limits[k]
+            missing+=max(0.,max(61,.081*q)-totals[k])
+        h=bounds[trial,5].max()-bounds[trial,4].min()+1
+        risk=0.
+        for j in trial:risk+=bounds[j,6]
+        loss=max(0.,1.003-cap)*1550+missing*2.4
+        K=len(trial)
+        ticks=totals[0]*7+totals[1]*10+bp*8
+        rate=(q+.12*bp)/max(6009.,ticks*(1+4.*K/q))
+        value=-loss-39*np.log(area/3096)-15*np.log(h/33)+87*np.log(rate*11.17)+16*np.log(q/(34.*K))
+        value-=length*.008+bad*46+risk*scale+max(0.,cold*q-bp)*1.35
+        if not bad and bp*5&gt;=q and cap&gt;=1 and all_min(totals,combo,q) and value&gt;best:
+            best=value
+            winner=trial.copy()
+        if value&gt;=score or np.random.random()&lt;np.exp((value-score)/temp):
+            score=value
+            path=trial
+        else:
+            for i in (old,new):
+                if i&gt;=0:mask[i//64]^=np.uint64(1)&lt;&lt;np.uint64(i%64)
+            if old&gt;=0:change(counts,totals,cells[old],kind,1)
+            if new&gt;=0:change(counts,totals,cells[new],kind,-1)
+    return winner</code></pre></details><details><summary>种子、轮次与候选保存</summary><pre><code>known={}
+def run(i,pool,paths,repcount,tiers=(5,6)):
+ c=np.array(combos[i]);d=pickle.loads(pool.read_bytes());P,G,D,V,X=[d[k] for k in (&#x27;P&#x27;,&#x27;G&#x27;,&#x27;dist&#x27;,&#x27;valid&#x27;,&#x27;cross&#x27;)]
+ for j in range(len(P)):V[j,(X[j,:,j//64]&amp;(np.uint64(1)&lt;&lt;np.uint64(j%64)))!=0]=0
+ ids={q:j for j,q in enumerate(sorted(set().union(*G)))}
+ xyz=np.array(list(ids));kind=grid[tuple(xyz.T)].astype(int)//2-1
+ risk=sum((w[tuple(xyz.T)]//2!=kind+1).astype(int) for w in worlds)
+ ext={}
+ for q,k in zip(ids,kind):
+  b=component(tuple(q+origin),2+2*k,known)
+  if id(b) not in ext:ext[id(b)]=np.array([np.min(list(b),0),np.max(list(b),0)])-origin
+ cells=np.full((len(P),max(map(len,G))),-1,np.int32);bounds=[]
+ for j,g in enumerate(G):
+  ix=[ids[q] for q in g];cells[j,:len(ix)]=ix
+  a=np.vstack([P[j]]+[ext[id(known[tuple(q+origin)])] for q in g]);l=a.min(0);h=a.max(0)
+  bounds.append([l[0],h[0],l[2],h[2],l[1],h[1],risk[ix].sum()])
+ B=np.array(bounds);near=np.argsort(D,axis=1)[:,1:15].copy()
+ def info(p,tier):
+  u=np.unique(cells[p]);u=u[u&gt;=0];m=np.bincount(kind[u],minlength=6);q=len(u);bp=q-m[0]-m[1]
+  b=B[p];x,y,z=[int(b[:,k+1].max()-b[:,k].min()+1) for k in (0,4,2)]
+  L=D[p,np.roll(p,-1)].sum();K=len(p);cap=(m/floors[tier]).sum()
+  deficit=max(0,1-cap)*1500+sum(max(0,60-m[k],.08*q-m[k])*2 for k in c)
+  score=48*math.log(x*z/3000)+14*math.log(y/40)+K*1.6+L*.012+risk[u].sum()*.13+max(0,.202*q-bp)*1.6-.022*(q-950)+max(0,30*K-q)*.018
+  return dict(i=i,tier=tier,pool=str(pool.resolve().with_suffix(&#x27;&#x27;)),path=p.tolist(),n=K,goal=1,tag=&#x27;MF_&#x27;+&#x27;+&#x27;.join(names[k] for k in c),score=round(score+deficit,3),ok=bool(qualifies(m,c,tier)),span=[x,y,z],amounts=m.tolist(),length=L)
+ rng=np.random.default_rng(410+i)
+ for k in c:
+  val=np.array([sum(kind[ids[q]]==k for q in g) for g in G])
+  for j in rng.choice(np.argsort(-val)[:35],6,replace=False):
+   p=grow(j,cells,D,V,X,int(j),.14)
+   if len(p)&gt;=14:paths.append(p)
+ if not paths:return
+ with (out/&#x27;multi.jsonl&#x27;).open(&#x27;a&#x27;) as f:
+  for tier in tiers:
+   ranked=sorted([info(p,tier) for p in paths],key=lambda r:r[&#x27;score&#x27;])
+   seen=set()
+   def save(r):
+    key=tuple(sorted(r[&#x27;path&#x27;]))
+    if r[&#x27;ok&#x27;] and sum(r[&#x27;amounts&#x27;][2:])*5&gt;=sum(r[&#x27;amounts&#x27;]) and key not in seen:
+     seen.add(key);f.write(json.dumps(r)+&#x27;\n&#x27;)
+   for r in ranked:save(r)
+   for rep in range(repcount):
+    p=np.array(ranked[rep%min(6,len(ranked))][&#x27;path&#x27;])
+    trial=refine(p,cells,kind,c,floors[tier],B,D,V,X,near,83913+rep+100*tier,165000,[.18,.43,.09][rep%3],[.202,.26,.31,.36][rep%4])
+    r=info(trial,tier);save(r);paths.append(trial)
+    ranked.append(r);ranked.sort(key=lambda a:a[&#x27;score&#x27;])
+   print(i,pool.stem,tier,len(seen),ranked[0][&#x27;span&#x27;],ranked[0][&#x27;amounts&#x27;],ranked[0][&#x27;n&#x27;],flush=True)
+if __name__==&#x27;__main__&#x27;:
+ for i in map(int,sys.argv[3:]):
+  for pool in sorted(dest.glob(f&#x27;p{i}-*.pkl&#x27;)):
+   f=pool.with_name(&#x27;r&#x27;+pool.stem[1:]+&#x27;.jsonl&#x27;)
+   paths=[np.array(json.loads(l)[&#x27;path&#x27;]) for l in f.read_text().splitlines()] if f.exists() else []
+   run(i,pool,paths,4)
+
+
+</code></pre></details><details><summary>缩窗与重新搜索</summary><pre><code>from engine import *
+import engine as ss
+# Focus the neighbourhood on one compact rectangle at a time.
+src=inspect.getsource(run).replace(&#x27;p=&#x27;,&#x27;p=&#x27;).replace(&#x27;pool.read_bytes()&#x27;,&#x27;pool.read_bytes()&#x27;).replace(&#x27; c=np.array(combos[i]);d=pickle.loads(pool.read_bytes())&#x27;,&#x27; c=np.array(combos[i]);d=restricted&#x27;).replace(&quot;p.tolist()&quot;,&quot;orig[p].tolist()&quot;).replace(&quot;p=np.array(ranked[rep%min(6,len(ranked))][&#x27;path&#x27;])&quot;,&quot;p=inv[ranked[rep%min(6,len(ranked))][&#x27;path&#x27;]]&quot;).replace(&#x27;195000&#x27;,&#x27;310000&#x27;).replace(&#x27;[1.5,2.6,1.1]&#x27;,&#x27;[2.7,3.4,1.9]&#x27;).replace(&#x27;[.20,.09,.36,.18]&#x27;,&#x27;[.95,1.4,.65,1.1]&#x27;).replace(&#x27;trials.jsonl&#x27;,&#x27;tight.jsonl&#x27;).replace(&#x27;if r[\&#x27;ok\&#x27;] and&#x27;,&#x27;if r[\&#x27;ok\&#x27;] and sum(r[&quot;amounts&quot;][2:])*5&gt;=sum(r[&quot;amounts&quot;]) and&#x27;).replace(&#x27;for j in range(len(P)):V&#x27;,&#x27;for j in range(len(P)):V&#x27;)
+exec(src.replace(&quot;multi.jsonl&quot;,&quot;extra.jsonl&quot;).replace(&quot;165000&quot;,&quot;220000&quot;))
+def boxes(d,i,t):
+ c=combos[i];P=d[&#x27;P&#x27;];G=d[&#x27;G&#x27;];ids={q:j for j,q in enumerate(set().union(*G))}
+ xyz=np.array(list(ids));kind=grid[tuple(xyz.T)]//2-1
+ risk=sum((w[tuple(xyz.T)]//2!=kind+1).astype(int) for w in worlds)
+ ext={}
+ for q,k in zip(ids,kind):
+  b=component(tuple(q+origin),2*int(k)+2,known)
+  if id(b) not in ext:ext[id(b)]=np.array([np.min(list(b),0),np.max(list(b),0)])-origin
+ B=[];bits=[]
+ for p,g in zip(P,G):
+  a=np.vstack([p]+[ext[id(known[tuple(q+origin)])] for q in g]);l=a.min(0);h=a.max(0)
+  B.append([l[0],-h[0],l[2],-h[2]])
+  bits.append(sum(1&lt;&lt;ids[q] for q in g))
+ B=np.array(B);bp=sum(1&lt;&lt;int(j) for j in np.flatnonzero(kind&gt;=2));stable=sum(1&lt;&lt;int(j) for j in np.flatnonzero(risk==0))
+ masks={k:sum(1&lt;&lt;int(j) for j in np.flatnonzero(kind==k)) for k in c}
+ seen=set();level=[np.arange(len(P))];found=[]
+ while level:
+  nxt=[]
+  for group in level:
+   lo=B[group].min(0)
+   for j in range(4):
+    sub=group[B[group,j]&gt;lo[j]]
+    if len(sub)&lt;22:continue
+    l=B[sub].min(0);key=tuple(l)
+    if key in seen:continue
+    seen.add(key);bitsum=0
+    for k in sub:bitsum|=bits[k]
+    b=(bitsum&amp;bp).bit_count();a=bitsum.bit_count()-b
+    nums={k:(bitsum&amp;masks[k]).bit_count() for k in c}
+    if min(nums.values())&lt;83:continue
+    cap=sum(n/floors[t,k] for k,n in nums.items())
+    if cap&lt;1.035 or b&lt;200 or a&lt;410:continue
+    area=(1-l[0]-l[1])*(1-l[2]-l[3])
+    safe=(bitsum&amp;stable).bit_count()/bitsum.bit_count()
+    cost=area/(min(1.19,cap)**1.7*min(1,b/243)**.7*(.65+.35*safe))
+    nxt.append((cost,sub));found.append((cost,area,sub))
+  level=[v for _,v in sorted(nxt,key=lambda a:a[0])[:24]]
+ return sorted(found,key=lambda a:a[0])
+def main(i,t):
+ global orig,inv,restricted
+ ranked=[]
+ for pool in [*dest.glob(f&#x27;p{i}-*.pkl&#x27;),*out.glob(f&#x27;p{i}-*.pkl&#x27;)]:
+  d=pickle.loads(pool.read_bytes())
+  for cost,A,sub in boxes(d,i,t)[:60]:ranked.append((cost,A,pool,sub,d[&#x27;P&#x27;][sub].mean(0)))
+ taken=[]
+ for cost,A,pool,sub,center in sorted(ranked,key=lambda a:a[0]):
+  if any(np.linalg.norm(center-v)&lt;9 and abs(A-a)&lt;.14*a for v,a in taken):continue
+  taken.append((center,A))
+  d=pickle.loads(pool.read_bytes());orig=sub;inv=np.full(len(d[&#x27;P&#x27;]),-1);inv[sub]=np.arange(len(sub))
+  X=d[&#x27;cross&#x27;][np.ix_(sub,sub)];bits=np.unpackbits(X.view(&#x27;u1&#x27;),axis=2,bitorder=&#x27;little&#x27;)[:,:,sub]
+  bits=np.pad(bits,((0,0),(0,0),(0,(-len(sub))%64)))
+  restricted=dict(P=d[&#x27;P&#x27;][sub],G=[d[&#x27;G&#x27;][k] for k in sub],valid=d[&#x27;valid&#x27;][np.ix_(sub,sub)],dist=d[&#x27;dist&#x27;][np.ix_(sub,sub)],cross=np.packbits(bits,axis=2,bitorder=&#x27;little&#x27;).view(np.uint64))
+  print(&#x27;box&#x27;,A,pool.name,len(sub),flush=True)
+  run(i,pool,[],6,[t])
+  if len(taken)&gt;=3:break
+if __name__==&#x27;__main__&#x27;:
+ for t in [5,6]:
+  for i in map(int,sys.argv[3:]):main(i,t)
+
+</code></pre></details><details><summary>局部换站与弱站修补</summary><pre><code>from engine import *
+from mixed_pool import peel,graph,eligible,delta
+import engine,hashlib
+# Extend each chosen platform neighbourhood with high marginal coverage alternatives.
+def build_local(key):
+ v=json.loads(next((out/&#x27;verified&#x27;).glob(key+&#x27;*.json&#x27;)).read_text())
+ i=v[&#x27;i&#x27;];c=combos[i];view=v[&#x27;view&#x27;];stats=view[&#x27;stats&#x27;][&#x27;M&#x27;]
+ P=np.array(list(view[&#x27;pads&#x27;].values()))-origin
+ lo=np.maximum(0,P.min(0)-12);hi=P.max(0)+13
+ raw=grid[tuple(slice(a,b) for a,b in zip(lo,hi))]
+ solid=set(map(tuple,np.argwhere(raw&gt;0)+lo));gems={q:(0,int(grid[q])%2) for q in solid}
+ groups=[{tuple(q-origin) for q in group} for group in view[&#x27;access&#x27;].values()]
+ cnt=Counter(q for group in groups for q in group)
+ sites=dict(zip(map(tuple,P),groups));tested={};ext={}
+ ds=np.indices((7,7,7)).reshape(3,-1).T-3
+ for p,group in zip(P,groups):
+  others={q for q,n in cnt.items() if n&gt;int(q in group)}
+  choices=[]
+  for offset in ds:
+   pos=p+offset;point=tuple(pos)
+   if min(pos[0],pos[2])&lt;8 or point in sites or not 31&lt;=pos[1]&lt;=63 or any(tuple(pos+[0,h,0]) in solid for h in range(3)):continue
+   q=pos+delta[:,:3];t=grid[tuple(q.T)];keep=eligible(q,t,c)&amp;((t%2==0)|(delta[:,3]&gt;0))
+   potential=set(map(tuple,q[keep]));gain=potential-others
+   if len(gain)&lt;5:continue
+   ix=tuple(np.array(list(gain)).T);k=grid[ix]//2
+   risk=sum(np.count_nonzero(w[ix]//2!=k) for w in worlds)
+   value=len(gain)+.12*len(potential)-.8*risk+.22*np.count_nonzero(k&gt;=3)-.15*np.linalg.norm(offset)
+   choices.append((value,point,potential))
+  candidates=[]
+  for _,point,potential in sorted(choices,reverse=True)[:28]:
+   if point not in tested:tested[point]=peel(point,list(potential),solid,gems)
+   got=tested[point];gain=got-others
+   if not gain:continue
+   ix=tuple(np.array(list(gain)).T);k=grid[ix]//2
+   risk=sum(np.count_nonzero(w[ix]//2!=k) for w in worlds)
+   candidates.append((len(gain)-risk*.8+.17*len(got)+.22*np.count_nonzero(k&gt;=3),point))
+  chosen=[p]
+  for _ in range(min(9,len(candidates))):
+   entry=max(candidates,key=lambda a:a[0]+1.9*min(np.linalg.norm(q-a[1]) for q in chosen))
+   point=entry[1];sites[point]=tested[point];chosen.append(np.array(point));candidates.remove(entry)
+ P=np.array(list(sites));G=list(sites.values());ids={q:j for j,q in enumerate(set().union(*G))}
+ terrain=np.where(raw,-1,0).astype(np.int32);where=np.full(raw.shape,-1,np.int32);rem=np.zeros((len(P),len(ids)),bool)
+ for q,j in ids.items():terrain[tuple(q-lo)]=j+1
+ for j,p in enumerate(P):where[tuple(p-lo)]=j;rem[j,[ids[q] for q in G[j]]]=True
+ D,V,X=graph(P-lo,terrain,where,rem)
+ pool=out/f&#x27;local{key}.pkl&#x27;
+ with pool.open(&#x27;xb&#x27;) as f:pickle.dump(dict(P=P,G=G,dist=D,valid=V,cross=X),f)
+ return i,pool,np.arange(len(groups))
+if __name__==&#x27;__main__&#x27;:
+ for key in sys.argv[3:]:
+  i,pool,path=build_local(key)
+  run(i,pool,[path],14)
+
+
+
+from rank import *
+import tier_verify as tv
+from warp_window import touched_voxels,farthest
+def repair(r):
+ d=pickle.loads(Path(r[&#x27;pool&#x27;]+&#x27;.pkl&#x27;).read_bytes());P=d[&#x27;P&#x27;][r[&#x27;path&#x27;]]+origin
+ c=combos[r[&#x27;i&#x27;]];tier=r[&#x27;tier&#x27;]
+ try:
+  F=[set(tv.station(r[&#x27;tag&#x27;],tuple(p),tuple(sorted(map(tuple,P[np.max(abs(P-p),axis=1)&lt;=8]))))[0]) for p in P]
+ except AssertionError:return
+ if min(map(len,F))==0:return
+ cnt=Counter(q for f in F for q in f)
+ types={p:int(grid[tuple(p-origin)])//2-1 for p in cnt}
+ def ok(q):
+  m=np.bincount([types[t] for t in q],minlength=6)
+  return qualifies(m,c,tier) and 5*m[2:].sum()&gt;=m.sum()
+ if not ok(cnt):return
+ supports=set(map(tuple,P));cache={}
+ def legal(a,b):
+  if (a,b) not in cache:
+   if farthest(P[a],P[b],.30)&gt;55:cache[a,b]=False
+   else:
+    cells=touched_voxels(P[a],P[b],.30)
+    cache[a,b]=not (((tv.protected(cells)|supports)&amp;cells)-{tuple(P[b])}-F[a])
+  return cache[a,b]
+ path=list(range(len(P)))
+ # Bypass invalid or low marginal stations. All surviving arcs checked again below.
+ while True:
+  bad={j for j,b in enumerate(path) if not legal(path[j-1],b)}
+  opts=[]
+  for j,b in enumerate(path):
+   u,v=path[j-1],path[(j+1)%len(path)]
+   lost={q for q in F[b] if cnt[q]==1}
+   if len(lost)&gt;len(cnt)-940 or not ok(cnt.keys()-lost) or not legal(u,v):continue
+   opts.append((len(lost)-1000*((j in bad)+((j+1)%len(path) in bad)),j,lost))
+  if not opts:break
+  _,j,lost=min(opts)
+  for q in F[path.pop(j)]:cnt[q]-=1
+  for q in lost:del cnt[q]
+ if bad:return
+ # Shorten using directed single relocations.
+ D=np.linalg.norm(P[:,None,:]-P[None,:,:],axis=2)
+ for _ in range(45):
+  opts=[]
+  for j,b in enumerate(path):
+   rest=path[:j]+path[j+1:];u,v=path[j-1],path[(j+1)%len(path)]
+   saving=D[u,b]+D[b,v]-D[u,v]
+   if saving&lt;1 or not legal(u,v):continue
+   for m,y in enumerate(rest):
+    x=rest[m-1];gain=saving+D[x,y]-D[x,b]-D[b,y]
+    if gain&gt;.2 and legal(x,b) and legal(b,y):opts.append((gain,rest[:m]+[b]+rest[m:]))
+  if not opts:break
+  path=max(opts)[1]
+ def gains(order):
+  seen=set();values=[]
+  for j in order:values.append(len(F[j]-seen));seen.update(F[j])
+  return sorted(values)[:5]
+ path=max((path[j:]+path[:j] for j in range(len(path))),key=gains)
+ if min(gains(path))==0:return
+ r=dict(r,pool=r[&#x27;pool&#x27;]+&#x27;-direct&#x27;,path=[r[&#x27;path&#x27;][j] for j in path],n=len(path))
+ tv.reorder=lambda row:P[path]
+ try:return check(r)
+ finally:tv.reorder=original_order
+original_order=tv.reorder
+if __name__==&#x27;__main__&#x27;:
+ groups=defaultdict(list)
+ for name in [&#x27;multi&#x27;,&#x27;extra&#x27;]:
+  for l in (out/(name+&#x27;.jsonl&#x27;)).read_text().splitlines():
+   try:r=json.loads(l)
+   except:continue
+   if r[&#x27;i&#x27;] in map(int,sys.argv[3:]) and r[&#x27;n&#x27;]&lt;57:groups[r[&#x27;i&#x27;],r[&#x27;tier&#x27;]].append(r)
+ existing={(r[&#x27;key&#x27;],r[&#x27;tier&#x27;]) for r in map(json.loads,(out/&#x27;final.jsonl&#x27;).read_text().splitlines())}
+ with (out/&#x27;final.jsonl&#x27;).open(&#x27;a&#x27;) as f:
+  for (i,t),rs in sorted(groups.items(),key=lambda a:a[0][1]):
+   for r in sorted(rs,key=lambda r:-utility(r[&#x27;amounts&#x27;],r[&#x27;n&#x27;],r[&#x27;span&#x27;]))[:12]:
+    row=repair(r)
+    if row and (row[&#x27;key&#x27;],t) not in existing:
+     existing.add((row[&#x27;key&#x27;],t));f.write(json.dumps(final(row))+&#x27;\n&#x27;);f.flush()
+   print(i,t,flush=True)
+
+
+</code></pre></details><details><summary>局部单环整数规划</summary><pre><code>from rank import *
+from ortools.sat.python import cp_model
+def solve(key,tier,stable,seconds):
+ v=json.loads(next((out/&#x27;verified&#x27;).glob(key+&#x27;*.json&#x27;)).read_text())
+ i=v[&#x27;i&#x27;];c=combos[i];s=v[&#x27;view&#x27;][&#x27;stats&#x27;][&#x27;M&#x27;];n=len(s[&#x27;steps&#x27;])
+ pool=out/f&#x27;local{key}.pkl&#x27;;d=pickle.loads(pool.read_bytes());P,G,D,V,X=[d[k] for k in (&#x27;P&#x27;,&#x27;G&#x27;,&#x27;dist&#x27;,&#x27;valid&#x27;,&#x27;cross&#x27;)]
+ lo=np.array(s[&#x27;lo&#x27;]);hi=np.array(s[&#x27;hi&#x27;])
+ keep=[];risk={};col={}
+ for j,g in enumerate(G):
+  body=set()
+  for q in g:
+   col[q]=int(grid[q]//2)-1
+   risk[q]=sum(int(w[q]//2!=col[q]+1) for w in worlds)
+   body.update(component(tuple(q+origin),2*col[q]+2,known))
+  pts=np.vstack([P[j]+origin,list(body)])
+  if np.all(pts&gt;=lo) and np.all(pts&lt;=hi):keep.append(j)
+ assert set(range(n))&lt;=set(keep)
+ model=cp_model.CpModel();x={j:model.new_bool_var(&#x27;&#x27;) for j in keep}
+ arcs=[(j,j,x[j].Not()) for j in keep];edge={};source=defaultdict(list)
+ for a in keep:
+  model.add_hint(x[a],int(a&lt;n))
+  for q in G[a]:source[q].append(a)
+  for b in keep:
+   if a&lt;b and P[a,0]==P[b,0] and P[a,2]==P[b,2] and abs(P[a,1]-P[b,1])&lt;=2:model.add(x[a]+x[b]&lt;=1)
+  targets=sorted([b for b in keep if V[a,b]],key=lambda b:D[a,b])
+  for b in set(targets[:12]+([b for b in targets if b&lt;n] if a&lt;n else [])):
+   e=model.new_bool_var(&#x27;&#x27;);edge[a,b]=e;arcs.append((a,b,e))
+   model.add_hint(e,int(a&lt;n and b==(a+1)%n))
+   for k in np.flatnonzero(np.unpackbits(X[a,b].view(&#x27;u1&#x27;),bitorder=&#x27;little&#x27;)):
+    if k in x:model.add(e+x[k]&lt;=1)
+ model.add_circuit(arcs)
+ groups=defaultdict(list);loss=[]
+ for (k,r,src),num in Counter((col[q],risk[q],tuple(a)) for q,a in source.items()).items():
+  y=model.new_bool_var(&#x27;&#x27;);model.add_max_equality(y,[x[a] for a in src])
+  model.add_hint(y,int(min(src)&lt;n));groups[k].append(y*num);loss.append(y*num*r)
+ m={k:sum(groups[k]) for k in c};Q=sum(m.values());B=sum(m[k] for k in c if k&gt;=2)
+ model.add(5*B&gt;=Q)
+ for k in c:model.add(25*m[k]&gt;=2*Q);model.add(m[k]&gt;=60)
+ den=math.lcm(*map(int,floors[tier,list(c)]))
+ model.add(sum(m[k]*(den//int(floors[tier,k])) for k in c)&gt;=den)
+ model.minimize(230*sum(x.values())+sum(round(D[e])*a for e,a in edge.items())+stable*sum(loss)-2*Q)
+ solver=cp_model.CpSolver();solver.parameters.num_search_workers=1;solver.parameters.max_time_in_seconds=seconds;solver.parameters.linearization_level=1
+ status=solver.solve(model)
+ if status not in (cp_model.OPTIMAL,cp_model.FEASIBLE):print(key,tier,&#x27;none&#x27;,flush=True);return
+ nxt={a:b for (a,b),e in edge.items() if solver.value(e)};path=[min(nxt)]
+ while nxt[path[-1]]!=path[0]:path.append(nxt[path[-1]])
+ r=dict(i=i,tier=tier,pool=str(pool.resolve().with_suffix(&#x27;&#x27;)),path=path,n=len(path),goal=1,tag=&#x27;MF_&#x27;+&#x27;+&#x27;.join(names[k] for k in c))
+ 
+ row=check(r);print(key,tier,row,flush=True)
+ if row:
+  with (out/&#x27;final.jsonl&#x27;).open(&#x27;a&#x27;) as f:f.write(json.dumps(final(row))+&#x27;\n&#x27;)
+if __name__==&#x27;__main__&#x27;:
+ for arg in sys.argv[3:]:
+  k,t,r,sec=arg.split(&#x27;-&#x27;);solve(k,int(t),int(r),float(sec))
+
+
+</code></pre></details><details><summary>连续面瞄点与射线遍历</summary><pre><code>def supercover(start,end):
+    a=np.array(start);b=np.array(end);d=b-a
+    crossings={0.,1.}
+    for k in range(3):
+        if d[k]:
+            for j in range(int(np.ceil(min(a[k],b[k]))),int(np.floor(max(a[k],b[k])))+1):crossings.add((j-a[k])/d[k])
+    t=sorted(crossings);cells=set()
+    for u in t+[(x+y)*.5 for x,y in zip(t,t[1:])]:
+        s=a+u*d;lo=np.floor(s-1e-9).astype(int);hi=np.floor(s+1e-9).astype(int)
+        cells.update(itertools.product(*(range(i,j+1) for i,j in zip(lo,hi))))
+    return cells
+def touch(eye,cell,pane,occupied,radius):
+    q=np.array(cell,dtype=float)
+    if pane:
+        target=q+.5
+        if np.linalg.norm(target-eye)&gt;radius+1e-10:return
+        if (supercover(tuple(eye),tuple(target))-{cell}).isdisjoint(occupied):return target
+        return
+    if np.linalg.norm(np.clip(eye,q,q+1)-eye)&gt;radius+1e-10:return
+    low=np.floor(np.minimum(eye,q)-1e-8).astype(int);high=np.floor(np.maximum(eye,q+1)+1e-8).astype(int)
+    blockers=[np.array(v) for v in itertools.product(*(range(a,b+1) for a,b in zip(low,high))) if v!=cell and v in occupied]
+    for axis in range(3):
+        if q[axis]&lt;=eye[axis]&lt;=q[axis]+1:continue
+        face=q[axis]+int(eye[axis]&gt;q[axis]+1);direction=np.sign(face-eye[axis]);depth=abs(face-eye[axis])
+        uv=[j for j in range(3) if j!=axis];origin=eye[uv];rect=box(*q[uv],*(q[uv]+1))
+        for b in blockers:
+            ds=sorted([(b[axis]-eye[axis])*direction,(b[axis]+1-eye[axis])*direction])
+            front=max(ds[0],1e-7);back=min(ds[1],depth)
+            if back&lt;front or ds[0]&gt;=depth-1e-12:continue
+            corners=np.array([b[uv]+v-origin for v in ((0,0),(1,0),(0,1),(1,1))])
+            shadow=MultiPoint(np.vstack([origin+corners*(depth/d) for d in (front,back)])).convex_hull
+            rect=rect.difference(shadow)
+            if rect.is_empty:break
+        if rect.is_empty or rect.area&lt;1e-16:continue
+        # Distance to the exact polygon is the continuous sphere/plane test.
+        point=Point(origin)
+        if np.hypot(depth,rect.distance(point))&gt;radius+1e-10:continue
+        for margin in (.03,.002,1e-6,1e-9,0.):
+            inner=rect.buffer(-margin) if margin else rect
+            if inner.is_empty:continue
+            z=nearest_points(point,inner)[1]
+            target=q.copy();target[axis]=face;target[uv]=z.coords[0]
+            if np.linalg.norm(target-eye)&gt;radius+1e-10:continue
+            # Stop just before surface so the solid behind the target cannot occlude it.
+            end=target+(eye-target)*1e-8
+            if (supercover(tuple(eye),tuple(end))-{cell}).isdisjoint(occupied):return target
+
+def harvest(p,shapes,solid,foreign,supports,radius):
+    eye=p+[.5,2.27 if CROUCHING else 2.62,.5]
+    candidates={q for q in shapes if np.max(np.abs(np.array(q)-p))&lt;=7 and
+                np.linalg.norm(np.clip(eye,q,np.array(q)+1)-eye)&lt;=radius+1e-10}
+    occupied=solid|supports;out={};layer=0
+    while True:
+        layer+=1;new={}
+        for q in sorted(candidates):
+            target=touch(eye,q,shapes[q]&gt;=0,occupied,radius)
+            if target is not None:new[q]=(layer,target)
+        if not new:return out
+        out.update(new);candidates-=new.keys();occupied=occupied-(new.keys()-foreign)</code></pre></details><details><summary>传送扫掠体</summary><pre><code>def collisions(blocks, pad, target, radius):
+    &quot;&quot;&quot;Intersect each closed voxel with the union of all allowed sightlines.&quot;&quot;&quot;
+    eye_lo = pad + np.array([.5, 2.27, .5])
+    eye_hi = pad + np.array([.5, 2.54, .5])
+    goal = target + .5
+    enter = np.zeros(len(blocks))
+    leave = np.ones(len(blocks))
+    for axis in range(3):
+        # At ray parameter t, the bundle occupies [(1-t)*eye_lo+t*goal_lo,
+        # (1-t)*eye_hi+t*goal_hi]. Both overlap inequalities are affine in t.
+        for slope, rhs in (
+            (goal[axis]-radius-eye_lo[axis], blocks[:,axis]+1-eye_lo[axis]),
+            (eye_hi[axis]-goal[axis]-radius, eye_hi[axis]-blocks[:,axis]),
+        ):
+            if slope&gt;0:
+                leave=np.minimum(leave,rhs/slope)
+            elif slope&lt;0:
+                enter=np.maximum(enter,rhs/slope)
+            else:
+                enter[rhs&lt;0]=2
+    return enter&lt;=leave+1e-10
+
+def farthest(pad, target, radius):
+    center = target + .5
+    return max(np.linalg.norm(np.abs(center-(pad+[.5,1+h,.5]))+radius) for h in (1.27,1.54))
+
+def touched_voxels(pad, target, radius):
+    &quot;&quot;&quot;Independent grid traversal. A swept-box face crossing a grid plane is an event.&quot;&quot;&quot;
+    from itertools import product
+    lo=pad+np.array([.5,2.27,.5])
+    hi=pad+np.array([.5,2.54,.5])
+    lower=target+.5-radius
+    upper=target+.5+radius
+    events={0.,1.}
+    for start,end in zip(np.r_[lo,hi],np.r_[lower,upper]):
+        if end==start:continue
+        for plane in range(int(np.ceil(min(start,end))),int(np.floor(max(start,end)))+1):
+            events.add((plane-start)/(end-start))
+    ts=sorted(events)
+    cells=set()
+    for t in ts+[(a+b)/2 for a,b in zip(ts,ts[1:])]:
+        mn=np.ceil(lo+t*(lower-lo)-1-1e-9).astype(int)
+        mx=np.floor(hi+t*(upper-hi)+1e-9).astype(int)
+        cells.update(product(*(range(x,y+1) for x,y in zip(mn,mx))))
+    return cells</code></pre></details><details><summary>全平台终验</summary><pre><code>def box(p,r):
+    lo=np.maximum(p-origin-r,0)
+    hi=np.minimum(p-origin+r+1,grid.shape)
+    raw=grid[tuple(slice(a,b) for a,b in zip(lo,hi))]
+    return set(map(tuple,np.argwhere(raw&gt;0)+lo+origin))
+
+def protected(points):
+    arr=np.array(list(points),int)
+    if not len(arr):return set()
+    return set(map(tuple,arr[grid[tuple((arr-origin).T)]&gt;0]))
+
+def reorder(row):
+    d=pickle.loads((work/(row[&#x27;pool&#x27;]+&#x27;.pkl&#x27;)).read_bytes())
+    path=row[&#x27;path&#x27;]
+    mask=np.zeros(d[&#x27;cross&#x27;].shape[2],np.uint64)
+    for i in path:mask[i//64]|=np.uint64(1)&lt;&lt;np.uint64(i%64)
+    model=cp_model.CpModel()
+    arcs={(i,j):model.new_bool_var(&#x27;&#x27;) for i in path for j in path if d[&#x27;valid&#x27;][i,j] and not np.any(d[&#x27;cross&#x27;][i,j]&amp;mask)}
+    model.add_circuit([(i,j,a) for (i,j),a in arcs.items()])
+    model.minimize(sum(round(100*d[&#x27;dist&#x27;][e])*a for e,a in arcs.items()))
+    for e in zip(path,path[1:]+path[:1]):
+        if e in arcs:model.add_hint(arcs[e],1)
+    solver=cp_model.CpSolver()
+    solver.parameters.num_search_workers=1
+    solver.parameters.max_time_in_seconds=.6
+    if solver.solve(model) in (cp_model.OPTIMAL,cp_model.FEASIBLE):
+        nxt={i:j for (i,j),a in arcs.items() if solver.value(a)}
+        path=[path[0]]
+        while nxt[path[-1]]!=path[0]:path.append(nxt[path[-1]])
+    assert len(path)==row[&#x27;n&#x27;]
+    pts=d[&#x27;P&#x27;][path]+origin
+    return np.roll(pts,-int(pts[:,1].argmax()),axis=0)
+
+def station(tag,point,near_pads):
+    region,gem=tag.split(&#x27;_&#x27;)
+    rules=[params(region+&#x27;_&#x27;+name) for name in gem.split(&#x27;+&#x27;)]
+    low=min(rule[1] for rule in rules)
+    high=max(rule[2] for rule in rules)
+    p=np.array(point)
+    solid=box(p,8)
+    supports=set(near_pads)
+    assert low&lt;=p[1]&lt;=high and point not in solid
+    assert all(tuple(p+[0,k,0]) not in solid|supports for k in (1,2))
+    shapes={}
+    for q in solid:
+        value=int(grid[q[0]-192,q[1],q[2]-192])
+        if any(first&lt;=q[1]&lt;=last and value in (code,code+1) for code,_,_,first,last in rules):
+            shapes[q]=value%2-1
+    got=harvest(p,shapes,solid,set(),supports,4.49)
+    eye=p+[.5,2.27,.5]
+    rays={tuple(p+[0,k,0]) for k in range(3)}
+    for q,(layer,aim) in got.items():
+        assert np.linalg.norm(aim-eye)&lt;=4.490000001
+        ray=supercover(tuple(eye),tuple(aim+(eye-aim)*1e-8))
+        assert not ray&amp;supports
+        assert all(t==q or (t in got and got[t][0]&lt;layer) for t in ray&amp;solid)
+        rays.update(ray)
+    return got,rays
+
+def cooling(pads,clear):
+    chosen={}
+    extra=set()
+    support=set(map(tuple,pads.values()))
+    pts=np.array(list(pads.values()))
+    labels=list(pads)
+    for anchor in (0,len(labels)//2):
+        def priority(n):
+            gap=abs(labels.index(n)-anchor)
+            return 2*min(gap,len(labels)-gap)+66-pads[n][1]
+        for n in sorted((n for n in labels if n not in chosen),key=priority):
+            p=pads[n]
+            lo=np.maximum(p-[11,0,11],pts.min(0))
+            hi=np.minimum(p+[11,0,11],pts.max(0))
+            options=[(x,66,z) for x in range(lo[0],hi[0]+1) for z in range(lo[2],hi[2]+1)]
+            blocked=box(p, max(13,68-int(p[1])))|support
+            blockers=np.array(list(blocked-{tuple(p)})).reshape(-1,3)
+            for q in sorted(options,key=lambda q:sum((p-q)**2)):
+                head={(q[0],66+k,q[2]) for k in range(3)}
+                if q in clear|extra or head&amp;blocked:continue
+                b=np.array(q)
+                if max(farthest(p,b,.30),farthest(b,p,.30))&gt;55:continue
+                if collisions(blockers,p,b,.30).any() or collisions(blockers,b,p,.30).any():continue
+                go=touched_voxels(p,b,.30)
+                back=touched_voxels(b,p,.30)
+                if (go|back)&amp;(blocked-{tuple(p)}) or tuple(p) in go or q in back:continue
+                chosen[n]=q
+                support.add(q)
+                extra.update(go|back|head)
+                break
+            if n in chosen:break
+    return chosen,extra-clear
+
+def verify(row):
+    tag=row[&#x27;tag&#x27;]
+    goal=row[&#x27;goal&#x27;]
+    pts=reorder(row)
+    pads={f&#x27;M{i:02}&#x27;:p for i,p in enumerate(pts,1)}
+    support=set(map(tuple,pts))
+    assert len(support)==len(pts)
+    clear=set()
+    cells=set()
+    steps=[]
+    mine=[]
+    access={}
+    length=0
+    for a,b in zip(pads,list(pads)[1:]+list(pads)[:1]):
+        p,t=pads[a],pads[b]
+        local=tuple(sorted(map(tuple,pts[np.max(abs(pts-p),axis=1)&lt;=8])))
+        got,rays=station(tag,tuple(p),local)
+        swept=touched_voxels(p,t,.30)
+        far=farthest(p,t,.30)
+        if far&gt;55 or ((protected(swept)|support)&amp;swept)-{tuple(t)}-got.keys():return
+        clear.update(swept|rays)
+        new=got.keys()-cells
+        if not new:return
+        full=sum(int(grid[x-192,y,z-192])%2==0 for x,y,z in new)
+        steps.append([a,*p,len(new),full,len(new)-full,b,round(float(far),4)])
+        access[a]=sorted(got)
+        length+=np.linalg.norm(t-p)
+        for q in sorted(got,key=lambda q:(got[q][0],q)):
+            layer,aim=got[q]
+            mine.append([a,layer,*q,&#x27;block&#x27; if int(grid[q[0]-192,q[1],q[2]-192])%2==0 else &#x27;pane&#x27;,int(q in new),*aim])
+        cells.update(new)
+    if len(cells)&lt;goal:return
+    cool,extra=cooling(pads,clear) if tag.startswith(&#x27;MF&#x27;) else ({},set())
+    bodies=set()
+    known={}
+    for q in cells:
+        if q not in bodies:bodies.update(component(q,int(grid[tuple(q-origin)])//2*2,known))
+    extent=np.vstack([pts,list(bodies)])
+    vox=set(bodies)
+    for p in pts:vox.update(box(p,10))
+    vox.update(protected(clear|extra))
+    items=[[x,y,z,&#x27;ore&#x27; if (x,y,z) in bodies else &#x27;other&#x27;,int(panes[x-192,y,z-192])-1] for x,y,z in sorted(vox)]
+    idx=tuple((np.array(list(cells))-origin).T)
+    retained=[int(np.count_nonzero(world[idx]//2==grid[idx]//2)) for world in worlds]
+    stats=dict(count=len(cells),full=sum(s[5] for s in steps),steps=steps,lo=extent.min(0),hi=extent.max(0),
+               span=np.ptp(extent,axis=0)+1,length=round(float(length),2),history=retained)
+    view=dict(pads=pads,paths={&#x27;M&#x27;:list(pads)},stats={&#x27;M&#x27;:stats},access=access,cool=cool,vox=items)
+    return dict(tag=tag,goal=goal,view=view,mine=mine,clear=sorted(clear-protected(clear)),extra=sorted(extra-protected(extra)))</code></pre></details><details><summary>容量复查与候选短名单</summary><pre><code>def qualifies(amounts,combo,tier):
+    return (amounts/floors[tier]).sum()&gt;=1 and min(amounts[k] for k in combo)&gt;=max(60,.08*amounts.sum())
+from engine import *
+import hashlib
+folder=out/&#x27;verified&#x27;;folder.mkdir(exist_ok=True)
+def score(r):
+ x,y,z=r[&#x27;span&#x27;];A=x*z;Q=sum(r[&#x27;amounts&#x27;]);K=r[&#x27;n&#x27;];p=sum(r[&#x27;amounts&#x27;][2:])/Q
+ return 55*math.log(A/3096)+18*math.log(y/33)+1.55*(K-28)+.011*(r[&#x27;length&#x27;]-438)+max(0,33-Q/K)*1.6+max(0,.2-p)*155+max(0,p-.25)*32-.018*(Q-952)+r.get(&#x27;risk&#x27;,0)*.15
+def check(r):
+ i=r[&#x27;i&#x27;];tier=r[&#x27;tier&#x27;];key=hashlib.sha1((r[&#x27;pool&#x27;]+str(r[&#x27;path&#x27;])).encode()).hexdigest()[:16]
+ f=folder/(key+&#x27;.json&#x27;)
+ if not f.exists():
+  try:v=verify(r)
+  except (AssertionError,ValueError,KeyError):v=None
+  if v:
+   c=np.zeros(6,int)
+   for m in v[&#x27;mine&#x27;]:
+    if m[6]:c[int(grid[tuple(np.array(m[2:5])-origin)])//2-1]+=1
+   s=v[&#x27;view&#x27;][&#x27;stats&#x27;][&#x27;M&#x27;];assert sum(c)==s[&#x27;count&#x27;] and all(p[1]&lt;=63 for p in v[&#x27;view&#x27;][&#x27;pads&#x27;].values())
+   v.update(i=i,amounts=c)
+  f.write_text(json.dumps(v,default=number,separators=(&#x27;,&#x27;,&#x27;:&#x27;)))
+ else:v=json.loads(f.read_text())
+ if not v:return
+ c=np.asarray(v[&#x27;amounts&#x27;]);s=v[&#x27;view&#x27;][&#x27;stats&#x27;][&#x27;M&#x27;]
+ if not qualifies(c,combos[i],tier) or 5*sum(c[2:])&lt;sum(c):return
+ row=dict(key=key,i=i,tier=tier,amounts=c.tolist(),span=list(map(int,s[&#x27;span&#x27;])),n=len(s[&#x27;steps&#x27;]),length=s[&#x27;length&#x27;],risk=int(max(s[&#x27;count&#x27;]-h for h in s[&#x27;history&#x27;])),hist=list(map(int,s[&#x27;history&#x27;])),weak=min(int(q[4]) for q in s[&#x27;steps&#x27;]))
+ row[&#x27;score&#x27;]=round(score(row),2);return row
+
+from hard import *
+import exposure
+ref=np.array([3695,5685,8593,96631,210586,414154])
+def rate(m,k):
+ q=sum(m);b=sum(m[2:]);ticks=7*m[0]+10*m[1]+8*b
+ return (q+.12*b)/max(300.5,ticks/20*(1+4*k/q))
+def utility(m,k,span,risk=0,x=None,y=None):
+ q=sum(m);w,h,z=span;area=w*z
+ if x is None:x=(area/3096)**.7;y=(area*h/102168)**.65
+ return -.13*math.log(area/3096)-.04*math.log(h/33)-.30*math.log(x)-.10*math.log(y)+.16*math.log(q/k/34)+1.5*math.log(1-risk/q)+.9*math.log(rate(m,k)/rate([0,952],28))
+def final(r):
+ v=json.loads((folder/(r[&#x27;key&#x27;]+&#x27;.json&#x27;)).read_text());view=v[&#x27;view&#x27;];m=r[&#x27;amounts&#x27;];k=r[&#x27;n&#x27;]
+ e=exposure.measure(view)/ref;x,y=[float(np.prod(a)**(1/3)) for a in (e[:3],e[3:])]
+ U=np.array(list({tuple(q) for g in view[&#x27;access&#x27;].values() for q in g}))-origin
+ idx=tuple(U.T);types=grid[idx]//2-1;assert np.bincount(types,minlength=6).tolist()==m
+ samples=[]
+ for w in worlds:
+  n=np.bincount(types[w[idx]//2==types+1],minlength=6)
+  samples.append([int(n.sum()),round(float((n/floors[r[&#x27;tier&#x27;]]).sum()*100),3),round(float(n[2:].sum()*100/n.sum()),3)])
+ r.update(hit=list(np.round(e[3:]*100,1)),x=round(x*100,1),y=round(y*100,1),samples=samples,pass3=all(c&gt;=100 and p&gt;=20 for _,c,p in samples),score=round(utility(m,k,r[&#x27;span&#x27;],r[&#x27;risk&#x27;],x,y),5),gain=round(100*(rate(m,k)/rate([0,952],28)-1),2),ruby=round(100*(rate(m,k)/rate([1159,0],32)-1),2))
+ return r
+def screen(groups):
+ existing=set()
+ if (out/&#x27;final.jsonl&#x27;).exists():
+  for l in (out/&#x27;final.jsonl&#x27;).read_text().splitlines():
+   r=json.loads(l);existing.add((r[&#x27;key&#x27;],r[&#x27;tier&#x27;]))
+ with (out/&#x27;final.jsonl&#x27;).open(&#x27;a&#x27;) as f:
+  for (i,t),rs in sorted(groups.items(),key=lambda item:(item[0][1],item[0][0])):
+   shortlist={}
+   for fn,n in [(lambda r:-utility(r[&#x27;amounts&#x27;],r[&#x27;n&#x27;],r[&#x27;span&#x27;]),4),(lambda r:r[&#x27;score&#x27;],3),(lambda r:r[&#x27;span&#x27;][0]*r[&#x27;span&#x27;][2],2),(lambda r:-rate(r[&#x27;amounts&#x27;],r[&#x27;n&#x27;]),1)]:
+    seen=set()
+    for r in sorted(rs,key=fn):
+     key=tuple(r[&#x27;span&#x27;])+(r[&#x27;n&#x27;],)
+     if key in seen:continue
+     seen.add(key);shortlist[key]=r
+     if len(seen)&gt;=n:break
+   for r in shortlist.values():
+    a=check(r)
+    if not a or (a[&#x27;key&#x27;],t) in existing:continue
+    existing.add((a[&#x27;key&#x27;],t));f.write(json.dumps(final(a))+&#x27;\n&#x27;);f.flush()
+   print(i,t,len(rs),flush=True)
+</code></pre></details></article></main><footer class="shell"><a href="index.html">返回选线</a><a href="algorithm.html">普通说明</a><a href="math.html">数学推导与证明</a></footer></body></html>

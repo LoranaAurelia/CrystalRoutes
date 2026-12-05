@@ -1,0 +1,6 @@
+# Preserve byte hashes in the downloadable audit kit on all platforms.
+* -text
+*.zip binary
+*.png binary
+*.webp binary
+

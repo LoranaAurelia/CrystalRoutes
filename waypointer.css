@@ -1,0 +1,25 @@
+.formats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:16px 0 12px}
+.formats button{display:grid;justify-items:center;align-content:center;gap:5px;min-width:0;padding:13px 1px;background:var(--bar);border:1px solid var(--line);border-radius:11px;color:var(--ink);line-height:1.35}
+.formats b{font-size:clamp(12px,3.5vw,15px)}
+.formats span{font-size:12px;color:var(--pink)}
+.formats button:hover,.formats button:focus-visible{background:var(--soft);border-color:var(--pink)}
+dialog.importGuide{width:min(460px,94vw);padding:clamp(18px,5vw,28px);overflow-wrap:anywhere}
+.importGuide .eyebrow{display:block;color:var(--pink);font:11px/2 var(--mono);letter-spacing:.08em}
+.importGuide h2{margin:8px 0 16px}
+.importGuide .notice{background:var(--bar);border-radius:9px;padding:11px 13px;font-size:14px;color:var(--ink);border-left:3px solid var(--pink)}
+.notice[data-kind=ok]{color:var(--green);border-color:var(--green)}
+.notice[data-kind=warn]{color:var(--amber);border-color:var(--amber)}
+.importGuide .filename{display:block;margin:8px 0;font:12px/1.6 var(--mono)}
+.importGuide ol{padding-left:1.45em;color:var(--muted);font-size:15px;line-height:1.8}
+.importGuide li{margin:9px 0}
+.importGuide li::marker{color:var(--pink)}
+.importGuide code,.importGuide strong{color:var(--ink)}
+.importGuide textarea{width:100%;min-height:92px;background:var(--bg);color:var(--ink);padding:10px;font-size:16px;border:1px solid var(--line);border-radius:8px}
+.importCommand,.importFoot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+.importCommand{background:var(--bg);padding:12px;border-radius:9px;justify-content:space-between}
+.importGuide .outline,.importGuide .primary{padding:9px 12px;border-radius:8px}
+.importFoot{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.importFoot a{margin-right:auto}
+@media(max-width:370px){.formats{gap:4px}.formats b,.formats span{font-size:11px}.importFoot{gap:6px}}
+
+.importGuide li code{white-space:nowrap}

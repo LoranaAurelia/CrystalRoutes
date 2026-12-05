@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100e17">
+<meta name="description" content="按矿速选择 Hypixel SkyBlock 水晶矿洞单矿或全 MF 混矿路线。比较矿物密度、每跳矿量，逐站预览并下载路点。">
+<title>桃枝矿路台 · CrystalRoutes</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css?v=repo1">
+<style>
+.fields .gemHead{display:flex;align-items:center;justify-content:flex-start;gap:14px;white-space:nowrap}
+.fields .mixToggle{display:inline-flex;align-items:center;gap:5px;font-size:14px;cursor:pointer}
+
+</style>
+
+<script defer src="exposure.js?v=mfprice2"></script>
+<script defer src="routes.js?v=attrs1"></script>
+<script defer src="app.js?v=party1"></script>
+<script src="cards.js?v=bazaar1"></script><link rel="stylesheet" href="waypointer.css?v=mfprice2"><script src="waypointer.js?v=mfprice2"></script><script defer src="wp-routes.js?v=attrs1"></script><link rel="stylesheet" href="duo.css?v=1"><script src="duo-data.js?v=1"></script><script src="duo.js?v=party1"></script></head>
+<body class="terminal">
+<header class="shell top">
+ <a class="brand" href="index.html"><span>✳</span>桃枝矿路台</a>
+ <nav><a href="mithril.html">纯秘银</a><a href="lobby.html">同厅选线</a><a href="algorithm.html">算法说明</a><button id="guide">使用说明</button><a class="repoLink" href="https://github.com/LoranaAurelia/CrystalRoutes" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看 CrystalRoutes 仓库" title="查看 GitHub 仓库"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="4" cy="3" r="1.75"/><circle cx="4" cy="13" r="1.75"/><circle cx="12" cy="3" r="1.75"/><path d="M4 5v6m8-6v1c0 4-8 1-8 5"/></svg>GitHub <span aria-hidden="true">↗</span></a></nav>
+</header>
+
+<main class="shell console">
+<section class="finder">
+ <div class="terminalBar"><i aria-hidden="true"></i><b>guest@crystal</b><span>~/routes</span><em>SKYBLOCK / CH</em></div>
+ <div class="hero"><div class="eyebrow">XUETAO　 /　 CRYSTAL HOLLOWS</div>
+ <h1><canvas id="wordmark" aria-label="CrystalRoutes">CrystalRoutes</canvas></h1><p>水晶矿洞选线台</p></div>
+ <div class="intro">
+ <div class="planModes" role="group" aria-label="选线方式"><button id="normalMode" aria-pressed="true">按矿种选线</button><button id="bestMode" aria-pressed="false">收益计算</button><button id="teamMode" aria-pressed="false">多人配线</button></div>
+ <div class="fields">
+    <div class="speedField"><label for="speed">Mining Speed <small>不含技能</small>
+     <input id="speed" aria-describedby="promptLine" type="text" inputmode="numeric" autocomplete="off" maxlength="10" enterkeyhint="go" placeholder="例如 11000">
+    </label><p id="tickReadout" role="status" hidden></p></div>
+    <div class="gemField">
+     <div class="gemHead"><strong id="gemLabel">目标宝石</strong><button class="link" id="gemClear" hidden>全部混矿</button>
+      <label class="mixToggle"><input type="checkbox" id="mixedMode" aria-controls="minerals mix">混矿</label>
+     </div>
+     <div id="minerals" role="group" aria-labelledby="gemLabel"></div><select hidden id="gem" aria-label="目标宝石"><option value="">选择一种宝石</option><option>Topaz</option><option>Ruby</option><option>Jade</option><option>Amber</option><option>Sapphire</option><option>Amethyst</option></select>
+     <div id="mixSummary" hidden>全程 MF · 在下方选择多种宝石</div>
+    </div>
+   </div>
+
+ <section id="mix" hidden>
+    <label class="mixPreset">组合<select id="preset">
+<option value="">自选矿种</option><option value="double">Topaz + 一种 BP7</option><option value="triple">Topaz + 两种 BP7（不含 Ruby）</option><option value="noRuby">全部不含 Ruby 的混矿</option><option value="rubyOne">Ruby + 一种 BP7（无 Topaz）</option><option value="rubyTwo">Ruby + 两种 BP7（无 Topaz）</option><option value="bothOne">Topaz + Ruby + 一种 BP7</option><option value="bothTwo">Topaz + Ruby + 两种 BP7</option><option value="withRuby">同时含 Topaz 和 Ruby</option><option value="all">全部混矿</option><option value="new">M20 全部精选</option><option value="rubyBatch">本轮新增 · Ruby 混矿</option></select></label>
+    <div id="manualMix">
+    <label><input type="checkbox" id="flexible"> 允许含其他宝石</label>
+    <p class="tip">勾选时，只要包含所选宝石就会列出。取消后只匹配完全相同的组合。</p></div>
+    <label class="bpToggle"><input id="bp20" type="checkbox">只看 BP7 合计至少 20% 的路线</label>
+    <p class="tip">示例价为黄 2.56、红 2.5、四色 2.8M。按市价比较请切到「收益计算」。<a href="math.html#balance">怎么算？</a> · <a href="algorithm.html#m20">查看本轮取舍 ↗</a></p>
+   </section>
+
+ <section id="planner" hidden>
+ <div class="tools" role="group" aria-label="收益条件"><button aria-controls="marketPanel" data-panel="marketPanel" aria-expanded="false">卖价与排除 <span id="marketTag"></span></button><button aria-controls="pacePanel" data-panel="pacePanel" aria-expanded="false">换站与占地 <span id="paceTag"></span></button><button aria-controls="limitPanel" data-panel="limitPanel" aria-expanded="false">更多限制 <span id="limitTag"></span></button></div>
+ <button id="quickChoice" hidden></button><div id="marketPanel" class="toolPane" hidden><div class="taxControls">
+ <label>结算模式<select id="taxMode"><option value="normal">常规</option><option value="derpy">Derpy · 四倍税</option></select></label>
+ <label>Bazaar Flipper<select id="flipper"><option value="0">未升级</option><option value="1">I 级</option><option value="2">II 级</option></select></label>
+ <output id="taxRate" aria-live="polite"></output></div>
+ <p id="taxHelp">填每颗 Flawless 的税前卖价，2.65 即 265 万。按领取时生效的税率选择模式。留空或税后不如卖店时，自动用 NPC 价。</p>
+ <p id="taxLegacy" hidden></p>
+ <div id="prices"></div>
+ <small>手填行情，仅在本地计算。<a href="https://api.hypixel.net/v2/resources/skyblock/items">NPC 价格来源 ↗</a> · <a href="https://hypixelskyblock.minecraft.wiki/w/Bazaar">税率来源 ↗</a></small></div>
+ <div id="pacePanel" class="toolPane" hidden><div class="sliders">
+  <div><label for="travel">换站用时 <output id="travelOut"></output></label><input id="travel" type="range" min="2" max="8" value="4" step="1"><small id="travelExamples"></small><small>从停挖到下一站开挖用多久？按常态挖一格的时间估算，混矿按矿量加权。只影响收益，容量按零换站时间验算。</small></div>
+  <div><label for="tradeoff">为缩小占地可让出的收益 <output id="tradeOut"></output></label><input id="tradeoff" type="range" min="0" max="15" value="3" step="0.5"><small>能接受大范围就往左调。0% 优先收益，往右更看重紧凑度和历史保留。</small></div>
+ </div>
+</div>
+ <div id="limitPanel" class="toolPane" hidden><div class="limits">
+ <label>路线类型<select id="kind"><option value="all">纯矿和混矿</option><option value="pure">仅纯矿</option><option value="mix">仅混矿</option></select></label>
+ 
+ <label>水平面积上限 (格²)<input data-name="水平面积" id="maxArea" type="number" min="1" placeholder="不限"></label>
+ <label>每圈跳数上限<input data-name="跳数" id="maxHops" type="number" min="1" placeholder="不限"></label>
+ <label>BP7 最低占比 (%)<input data-name="占比" id="minBP" type="number" min="0" max="100" step="any" placeholder="不限"></label>
+ </div><label class="omit"><input type="checkbox" id="relax">也比较容量不足或需要等刷的路线</label>
+</div>
+ <div class="subline"><small id="planLine"></small><button id="resetPlan" class="link">重置收益条件</button><button id="undoPlan" class="link" hidden>撤销重置</button></div>
+ <section class="teamBox">
+ <div class="partyHead"><h3>同厅配线 <small id="partySize">1 / 4</small></h3><a href="algorithm.html#lobby">怎么组队 ↗</a></div>
+ <div class="partySelf"><b>01</b><span><strong id="selfSpeed">本页配置</strong><code id="myCode"></code></span><button id="copyProfile" type="button">复制我的码</button></div>
+ <div id="guests"></div>
+ <div class="partyTools"><button type="button" id="addGuest">＋ 添加玩家</button><small id="partyHint" role="status">队友复制各自的配置码，由一人汇总。最多 4 人。</small></div>
+ <div id="partyPolicy" hidden><label for="lossCap">每人最多接受的同厅损失</label><select id="lossCap" aria-describedby="capHelp"><option value="0">0%</option><option value="3">3%</option><option value="5">5%</option><option value="10" selected>10%</option><option value="15">15%</option><option value="20">20%</option><option value="30">30%</option></select><small id="capHelp">与各自单挖最高收益比较。任何一人超限，就尝试换线或分厅。</small></div>
+ <div id="teamResult"></div></section>
+
+ </section>
+ 
+   <div id="dataError" class="notice" role="alert">路线数据尚未加载。若此提示持续显示，请检查部署包及站点缓存。</div>
+   <div id="powder" class="notice" role="status" hidden></div>
+
+ </div>
+ <div id="activeFilters" role="group" aria-label="生效条件，点击取消"></div><div class="terminalFoot"><span id="promptLine" role="status">选择宝石开始</span><button id="jumpList" class="link" hidden>查看结果 ↓</button></div>
+</section>
+<aside class="rail">
+ <div id="quickSettings" role="group" aria-label="常用设置">
+  <button id="toggle-gearPanel" aria-controls="gearPanel" aria-expanded="false">装备 <small id="miniGear"></small></button>
+  <button id="toggle-avoidPanel" aria-controls="avoidPanel" aria-expanded="false">避让 <small id="miniAvoid"></small></button>
+  <button id="toggle-quotaPanel" aria-controls="quotaPanel" aria-expanded="false">容量 <small>反推表</small></button>
+ </div>
+ <details id="gearPanel" class="rack"><summary><span><b>GEAR</b> / 技能与装备</span><small id="gearTag"></small></summary><section id="boostBox" aria-label="技能与装备">
+ <div class="gearHead"><span>按实际生效项目勾选</span><button class="link" id="maxGear">恢复满配</button></div>
+ <table><tbody>
+ <tr><th><label for="boostOn">Mining Speed Boost</label></th><td><input id="boostOn" type="checkbox" checked></td></tr>
+ <tr><th><label for="core">Core of the Mountain II <small>+5 秒</small></label></th><td><input id="core" type="checkbox" checked></td></tr>
+ <tr><th><label for="blue">蓝蛋 · Blue Cheese <small>+5 秒</small></label></th><td><input id="blue" type="checkbox" checked></td></tr>
+ <tr><th><label for="tank">油箱减冷却</label></th><td><select id="tank"><option value="0">无</option><option value="2">2%</option><option value="4">4%</option><option value="6">6%</option><option value="10" selected>10%</option></select></td></tr>
+ <tr><th><label for="hunt">Hunting · Abyssal Miner</label></th><td><select id="hunt"></select></td></tr>
+ <tr><th><label for="sky">Sky Mall 本次生效 <small>−20%</small></label></th><td><input id="sky" type="checkbox" checked></td></tr>
+ </tbody></table>
+ <details><summary>实测覆盖、专属矿速和宝石连锁</summary>
+ <label>技能中总矿速<input id="boostMS" type="number" min="1" max="9999999999" placeholder="留空按技能倍率估计"></label>
+ <label>常态中不吃倍率的矿速<input id="flatMS" type="number" min="0" max="9999999999" placeholder="默认 0，已填实测爆发时忽略"></label>
+ <label>有效 Gemstone Spread<input id="gemSpread" type="number" min="0" max="10000" step="any" placeholder="默认 0，例如 5"></label>
+ <small>每手平均额外清掉的圈内矿格数 × 100。填 5 表示每 100 手多清 5 格。若不确定，可填面板值估算高消耗。请勿填 Mining Spread。</small>
+ <label>实测冷却 (秒)<input id="realCD" type="number" min="20" max="3600" step="0.01" placeholder="覆盖油箱、Hunting 和 Sky Mall"></label>
+ <label>冷却结束后平均迟开 (秒)<input id="delay" type="number" min="0" max="3600" step="0.1" placeholder="默认 0"></label>
+ </details>
+</section><div id="boostStats" role="status"></div></details>
+ <details id="avoidPanel" class="rack"><summary><span><b>LOBBY</b> / 同厅避让</span><small id="avoidTag"></small></summary><div id="avoidBox"></div></details>
+ <details id="quotaPanel" class="rack"><summary><span><b>QUOTA</b> / 容量反推</span><small>装备对照 · CSV</small></summary><div id="capacityHints"></div></details>
+ <div class="rack notes"><div><b>GUIDE</b> / 选线提示</div><p>填常态矿速，不含技能爆发。默认按满配估算，装备不同请修改上方表格。容量按平均技能覆盖和 100% 连续挖掘计算。</p><p>点两张卡上的「对比」，就能并排看矿量、占地和同厅冲突。切换筛选后仍保留。</p><button class="link" id="instructions">如何加载路线 ↗</button><p><a class="link" href="attributes.html">属性与计算核对 ↗</a></p></div>
+</aside>
+<section id="results" hidden>
+  <div class="barHead"><div class="resultHead"><h2 id="heading"></h2><span id="summary" aria-live="polite"></span></div>
+  <div id="filters" hidden>
+   <select id="zone" aria-label="区域"><option value="">全部区域</option><option value="MF">MF · Bal</option><option value="CH">非 MF · Scatha</option></select>
+   <select id="sort" aria-label="排序"><option value="balanced">均衡（默认）</option><option data-bp value="profit">估算收益最高</option><option value="tier">按装备档位</option><option value="density">矿物密度最高</option><option value="yield">每跳矿量最高</option><option value="hops">跳数最少</option><option value="area">水平占地最小</option><option value="contact">平面接触范围最小</option><option value="volume">三维体积最小</option><option data-bp value="bp">BP7 格数最多</option><option data-bp value="share">BP7 占比最高</option><option data-bp value="bpDensity">BP7 占地密度最高</option><option data-bp value="bpJump">每跳 BP7 最多</option><option value="count">矿量最多</option></select>
+  </div>
+  </div><p id="advice"></p><div id="flowFix"></div><div id="comparison" hidden></div>
+  <div id="cards" class="grid"></div>
+  <button class="link" id="more" hidden>显示更多路线</button>
+  <details id="others"><summary></summary><div class="grid" id="rest"></div></details>
+ </section>
+
+<noscript>请启用 JavaScript 以筛选路线。</noscript>
+</main>
+<footer class="shell"><span id="total">CrystalRoutes · 6 种宝石</span><button id="all">批量下载</button><a href="algorithm.html">路线怎么选出来的？ ↗</a></footer>
+<div id="actionTray" role="group" aria-label="快速操作" hidden><div>
+ <button id="trayUp">↑ 调整筛选</button><span id="trayContext"></span><button id="trayResults">结果 ↓</button>
+ <button id="trayCompare" class="primary" hidden></button><button id="trayClear" aria-label="清空路线对比" hidden>清空</button>
+</div></div><div class="srOnly" role="status" id="flowNotice"></div>
+<dialog id="compareDialog" aria-labelledby="compareTitle"><div class="compareHead"><button class="close" aria-label="关闭对比">×</button><h2 id="compareTitle">路线对比</h2></div><div id="compareBody"></div></dialog>
+<dialog id="download"><button class="close" aria-label="关闭">×</button><div id="details"></div></dialog>
+<dialog id="bulk"><button class="close" aria-label="关闭">×</button><h2>批量下载</h2><a class="primary action" download href="downloads/RubyMix.zip">↓ 本轮新增 · 19 条 Ruby 混矿</a><a class="outline action" download href="downloads/M20.zip">↓ 全部 40 条 M20 混矿</a><a class="primary action" download href="downloads/All-Waypointer.zip">↓ Waypointer · 宝石、混矿与秘银</a><a class="outline action" download href="downloads/Mixed-Waypointer.zip">↓ Waypointer · 仅混矿</a><a class="outline action" download href="downloads/Mithril-Waypointer.zip">↓ Waypointer · 仅秘银</a><a class="primary action" download href="downloads/All-Melody.zip">↓ 全部 Melody 路点 · ZIP</a><a class="outline action" download href="downloads/All-SCT.zip">↓ 全部 SCT 数据 · ZIP</a><a class="outline action" download href="downloads/Mixed-Melody.zip">↓ 仅混矿 · Melody</a><a class="outline action" download href="downloads/Mixed-SCT.zip">↓ 仅混矿 · SCT</a><a class="outline action" download href="downloads/routes.csv">↓ 全库矿量与密度对照表 · CSV</a><p>SCT 在水晶矿洞显示自定义路线需要扩展。</p></dialog>
+<dialog id="help"><button class="close" aria-label="关闭">×</button><h2>从选线到开挖</h2>
+ <p>点宝石直接选线，矿速留空可看全部档位。勾选混矿后可多选，默认允许额外矿种。卡片上点「对比」可暂存两条路线，底栏可随时返回筛选。</p><p>在「收益计算」里可改卖价、排除矿种或限制占地。「多人配线」使用同一套个人条件，可给 2–4 人分配路线，超出损失上限时会建议分厅。Waypointer、Melody 和 SCT 的导入说明会在复制或下载时显示。</p><h3>给每格矿留足 5 分钟</h3>
+ <p>水晶矿洞的宝石从挖掉时起固定 300 秒刷新。若经常提前回来，选容量更大的路线。想同时挖几种宝石，勾选「混矿」再点选矿种。输入矿速后，下载面板会结合装备表估算圈时和回访余量。</p>
+ <h3>先预览，再施工</h3>
+ <p>和朋友在同一个大厅挖矿时，点卡片上的「同厅对照」。在下载弹窗点「避开此线」可直接排除与它冲突的路线。可以查看重合矿格、双方占比，以及对方放置的圆石会影响哪些站。</p>
+ <p>打开「三维预览」，用左右键换站。「站内采矿」查看潜行眼位，「瞄下一跳」查看清完本站后的传送方向。绿色起点 M01 的坐标指垫脚块。先清通道，再放圆石。末站回到第一站。</p>
+ <h3>用 Waypointer 加载</h3><p>使用 <a href="https://modrinth.com/mod/waypointer">Waypointer</a> 时，点「复制 Waypointer 导入码」，进游戏手打 <code>/wp import</code>。也可下载 .wp.txt，复制全文后执行同一命令。请保留原坐标，不选 relative。</p><p>在 Crystal Hollows 启用导入的路线。想连续跑圈，请开启 <code>Restart route after last waypoint</code>。到点半径为 1.5 格，关闭跳站，末站回第一站。已用 1.15.1 验证导入码。</p><h3>用 Melody 加载</h3>
+ <p>点「下载路线」选择 Melody TXT，放进游戏实例的 <code>MelodySky/ARWayPoints/</code>。复制弹窗里的 <code>.ar load</code> 命令，在游戏中执行。</p>
+ <h3>使用 SCT 或查看逐矿数据</h3>
+ <p>SCT JSON 供兼容扩展读取。原版 SCT 2.8.1 的自定义路线在 CH 需要额外支持。<a href="https://modrinth.com/mod/sct">查看 SCT ↗</a></p>
+ <p>完整路线包包含两种路点、离线预览、逐矿瞄点、规格和同厅对照。可选散热台按需往返。每条路线独立使用，避免多套平台互相遮挡。</p>
+ <div class="split"><a href="algorithm.html">普通说明 →</a><a href="math.html">数学推导与证明 →</a></div>
+</dialog>
+</body></html>

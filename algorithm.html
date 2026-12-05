@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100e17">
+<title>怎么挑一条适合今天的矿路？ · CrystalRoutes</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css?v=repo1">
+<link rel="stylesheet" href="reading-v2.css?v=docsLive1">
+
+</head>
+<body>
+<header class="shell top">
+  <a class="brand" href="index.html"><span>✳</span>桃枝矿路台</a>
+  <nav><a href="index.html">← 返回选线</a><a class="repoLink" href="https://github.com/LoranaAurelia/CrystalRoutes" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看 CrystalRoutes 仓库" title="查看 GitHub 仓库"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="4" cy="3" r="1.75"/><circle cx="4" cy="13" r="1.75"/><circle cx="12" cy="3" r="1.75"/><path d="M4 5v6m8-6v1c0 4-8 1-8 5"/></svg>GitHub <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main class="shell">
+<nav class="reading" aria-label="说明版本">
+  <a href="algorithm.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 6 3.5 2 4.5v14c4-1 7-.5 10 1.5 3-2 6-2.5 10-1.5v-14C18 3.5 15 4 12 6Zm0 0v14"/></svg>普通说明</a>
+  <a href="math.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4H5l8 8-8 8h14v-3"/></svg>数学推导与证明</a>
+</nav>
+<article class="paper">
+<div class="terminalBar"><i aria-hidden="true"></i><b>guest@crystal</b><span>~/guide</span><em>SKYBLOCK / CH</em></div><header class="cover"><div class="eyebrow">CRYSTAL ROUTES　 /　 PLAYER GUIDE</div><h1>怎么挑一条适合今天的矿路？</h1></header><div class="lead"><p>先填常态矿速，再勾实际装备。想少换厅，先看占地。想少切点，先看每跳矿量。拿 Topaz 举例，858 格和 952 格都能挖时，该选哪条？</p></div><nav class="shortcuts"><a href="index.html?gem=Topaz&amp;ms=11000">跟着示例选线</a><a href="index.html?mode=best&amp;ms=11000">按卖价比较</a><a href="#lobby">多人一起挖</a></nav><nav class="toc" id="chapters" aria-label="章节目录"><a href="#choose">01　先选你想解决的问题</a><a href="#gear">02　矿速填常态，技能单独勾</a><a href="#refresh">03　为什么同一套装备可以走不同大小的圈？</a><a href="#tiers">04　T 档、容量比和「可试低档」怎么看？</a><a href="#mixed">05　在哪儿挖，混哪些矿？</a><a href="#m20">06　想多挖副矿，先看占比</a><a href="#compare">07　两条路线怎么选？</a><a href="#prices">08　今天按什么价格算？</a><a href="#lobby">09　和朋友在同一个大厅</a><a href="#load">10　从预览到第一圈</a><a href="#mithril">11　秘银用单独的计算器</a></nav>
+<h2 id="choose"><a class="jump" href="#chapters">目录 ↑</a>01　先选你想解决的问题</h2>
+<p>知道想挖什么，打开<a href="index.html">按矿种选线</a>。填常态矿速，点宝石即可。留空能浏览全档，但还没检查你会不会追上刷新。混矿可以多选。想严格限定组合就取消「允许含其他宝石」。</p>
+<p>想知道今天卖什么划算，用<a href="index.html?mode=best">收益计算</a>。它一起比较 MF 的纯矿和混矿。大家还没定路线，用<a href="index.html?mode=team">多人配线</a>。朋友已经开挖，直接把他的六位路线码填进「同厅避让」就好。</p>
+<p><a href="mithril.html">秘银有独立入口</a>，全在非 MF，按 Mining Spread 估算，不和宝石混挖。</p>
+<h2 id="gear"><a class="jump" href="#chapters">目录 ↑</a>02　矿速填常态，技能单独勾</h2>
+<p>填你在目标区域、带实际宠物、拿采矿工具时的有效 Mining Speed。把适用的宝石专属矿速和 Heated 算进去，别把技能爆发填进主框。热量让速度浮动时，想留足矿就填较快的一端。换宠物或跨区域后记得重填。</p>
+<p>打开「装备」。电脑在右侧，手机在输入框下方。默认按满配，没带的项目要取消。</p>
+<ul><li><strong>持续时间。</strong>Mining Speed Boost 基础 10 秒，Core of the Mountain II 和蓝蛋各加 5 秒，最高 20 秒。平时不用技能就关掉。</li><li><strong>冷却。</strong>选实际油箱和 Hunting 等级。只有本次 Sky Mall 抽到减冷却才勾。满减免时每 77.76 秒开一次，覆盖约 25.72%。</li><li><strong>有实测就填实测。</strong>展开装备表下方的设置。技能中总矿速优先于倍率估计，实测冷却优先于减免选项。如果每次冷却好后平均晚 2 秒开，另填迟开 2 秒。已经量了两次启动间隔时，直接填在实测冷却，迟开留零。</li><li><strong>有效宝石连锁。</strong>每亲手挖 100 格，平均额外清掉多少格圈内目标，就填多少。默认 0。只有面板 Gemstone Spread 时，可按面板值试算消耗较快的情况。秘银的 Mining Spread 填在秘银页。</li></ul>
+<p>不清楚哪些专属矿速吃倍率，直接看游戏内开技能后的总值最省事。没填实测时，可把常态中不吃倍率的部分单列，主框仍填完整常态值。</p>
+<h2 id="refresh"><a class="jump" href="#chapters">目录 ↑</a>03　为什么同一套装备可以走不同大小的圈？</h2>
+<p>宝石挖掉后 300 秒刷新。网站按你一直在挖、技能好了就开来算平均消耗。<strong>验矿量时假设传送一秒也不花</strong>，还要留出挖完第一格的时间。严格超过才通过。估算收益时才把换站耗时加回来。</p>
+<p>打开<a href="index.html?gem=Topaz&amp;ms=11000">11,000 MS 的 Topaz 示例</a>。满配、没有额外连锁时，每圈至少 833 格。两条实际路线都够，取舍很直观。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="为什么同一套装备可以走不同大小的圈？"><table><thead><tr><th scope="col">路线</th><th scope="col">可挖 / 跳数</th><th scope="col">水平占地</th><th scope="col">平均余量</th></tr></thead><tbody><tr><td><a href="index.html?route=R4_MF_Topaz_850&amp;ms=11000">短线</a></td><td>858 / 23</td><td>3900</td><td>约 9 秒</td></tr><tr><td><a href="index.html?route=Topaz_R3_930&amp;ms=11000">R3 930</a></td><td>952 / 28</td><td>3096</td><td>约 43 秒</td></tr></tbody></table></div>
+<p>追求估算收益可以先试 858。担心结构吃矿、想多留一些余量，我会先选 R3 930。它少占 804 格²。默认卖店价、换站用时按常态单格采时的 4 倍，两者的估算收益只差约 1.4%。有效连锁填 5 后，门槛升到 875，短线就不够了。</p>
+<p>平均余量只回答整圈平均快慢。实际开技能的位置、被结构覆盖的矿、漏挖和停顿都会改变回访。先按同一顺序跑两三圈。如果回到同一站时矿还没刷，检查输入和现场缺矿，再选余量更大的线。<a href="math.html#refresh">查看容量证明 ↗</a></p>
+<h2 id="tiers"><a class="jump" href="#chapters">目录 ↑</a>04　T 档、容量比和「可试低档」怎么看？</h2>
+<p>T 是建库时的装备标签。今天能不能用，取决于你填的属性和这条线的实际矿量。看到「可试低档」，表示它低于原参考配额，仍通过当前检查。名字里的数字也可能是目标量，例如 930 实际有 952 格。</p>
+<ul><li><strong>最低可用档</strong>指同区域、同组合通过检查的路线中，实际格数最少的那条。第一张卡由当前排序决定。</li><li><strong>容量比</strong>比较满效率平均圈时和刷新所需时间。100% 是边界。原档配额只解释路线来源，两个百分数要分开看。</li><li><strong>容量反推</strong>可以看当前设置、满配和常见组合，或下载 440 种装备组合的 CSV。混矿请看具体卡片的配比折算下限，别直接套单色表。</li></ul>
+<p>筛不到时，先看有没有误勾满减免或额外连锁，再检查区域、排除项和同厅避让。普通选线可展开「其他档位与需复核路线」。矿速很低时也可以先挖粉升级，收益要看装备和行情。</p>
+<h2 id="mixed"><a class="jump" href="#chapters">目录 ↑</a>05　在哪儿挖，混哪些矿？</h2>
+<p>每个水晶洞大厅共享<a href="https://github.com/Campionnn/CleanCH/tree/1.20.1">CleanCH 基础矿图</a>中的矿位。生成的房间和结构会覆盖一部分矿，也可能挡住传送。看路线时先记区域和范围，进厅后先检查关键站，再花时间清路。</p>
+<p>本站 Ruby 和 Topaz 都在岩浆区（MF）。Jade、Amber、Sapphire、Amethyst 在本站合称 BP7 四色。跨界线要求玩家脚部留在 MF，包括 Y=64，从下方伸手挖上面的矿。四色也有非 MF 单色线。换宠物后按新属性算。</p>
+<p>纯 Ruby 至少 BP6，四色至少 BP7，含 Topaz 至少 BP8。混矿全部站在 MF，含 Ruby 或 Topaz 至少一种，最多再搭两种四色。秘银另算。</p>
+<h2 id="m20"><a class="jump" href="#chapters">目录 ↑</a>06　想多挖副矿，先看占比</h2>
+<p>「BP7 ≥ 20%」只数上面四种，合计除以全圈去重矿量。Ruby 和 Topaz 都只进分母。只选红黄还勾两成，自然没有匹配。<a href="index.html?gem=mix&amp;preset=double&amp;bp20=1&amp;ms=11000">试选 Topaz 加一种四色</a>，也可以在排序里按 BP7 总量、占比、占地密度或每跳数量比较。</p>
+<p>M20 表示这批线在底图上满足两成要求。其他批次也可能够两成。展开卡片能看分色和历史保留，部分卡片还有三份样本的配额与占比。样本参与过找线，不能当作随机新大厅的成功率。</p>
+<h2 id="compare"><a class="jump" href="#chapters">目录 ↑</a>07　两条路线怎么选？</h2>
+<p>卡片顶部的色条按每圈去重格数分段，各色旁列格数与占比。百分比表示矿量，不代表收益占比。普通选线默认「均衡」，优先紧凑、每跳矿多、历史保留好。混矿还计入估算价值。想专门省跳或压占地，直接切排序。点两张卡的「对比」，再从底栏打开，跨矿种也能保留。对比窗口还会显示两条主环是否冲突。</p>
+<ul><li><strong>水平占地</strong>按涉及的整条矿脉与平台算外包矩形。两条线面积相近时，再看平面接触指数。以 R3 930 为 100，越小表示模型中可能碰到主环的结构位置越少。</li><li><strong>每跳矿量</strong>按整圈去重矿量除以主站数。重复够到同一格只算一次。想知道有没有特别弱的站，可在下载面板看单站新增范围。</li><li><strong>历史最低</strong>看三份样本中，同坐标同矿色保留得最少的一次。它不能证明传送还通。</li></ul>
+<h2 id="prices"><a class="jump" href="#chapters">目录 ↑</a>08　今天按什么价格算？</h2>
+<p>普通选线用固定示例价比较混矿，每颗 Flawless 按 Topaz 2.56M、Ruby 2.50M、四色 2.80M。空矿速时只为价值对照暂用 11,000 MS。想按自己的卖价选，打开<a href="index.html?mode=best&amp;ms=11000&amp;panel=marketPanel">收益计算 → 卖价与排除</a>。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="今天按什么价格算？"><table><thead><tr><th scope="col">每颗 Flawless</th><th scope="col">留空时的 NPC 价</th></tr></thead><tbody><tr><td>Topaz</td><td>2.560M</td></tr><tr><td>Ruby</td><td>1.536M</td></tr><tr><td>四色各自</td><td>2.048M</td></tr></tbody></table></div>
+<p>填 2.65 就是 265 万。网站不联网拉行情。填税前卖价，按领取时的模式和 Bazaar Flipper 等级自动扣税。默认常规、未升级。常规三级对应 1.25%、1.125%、1%，Derpy 四倍税生效时分别为 5%、4.5%、4%。低于 NPC 时自动取卖店价。若当天受卖店额度限制，需自行调整判断。</p>
+<p>勾「排除」会移除所有含该色的线。收起面板后，仍能在筛选区点 × 取消条件。重置收益条件后可以立即撤销。</p><p>「换站与占地」里，换站用时按常态挖一格所需时间的倍数估算，默认 4 倍，可调 2–8 倍。例如一格要 0.4 秒，4 倍就是每次换站 1.6 秒。混矿按各色格数加权，卡片直接显示秒数。让利默认 3%，表示在最高估算收益的 97% 以上挑更紧凑、历史保留更好的路线。调到 0% 就只在收益第一中选。需要硬限制面积、跳数或最低四色比例，用「更多限制」。</p>
+<p>榜首收益记为 100%，换条件后分母也会变化。两线对比只把这两条中较高的记为 100%。计算假设每格平均折合产量相同，无法直接当成每小时金币。打开「需复核」后，等刷损失可能被低估。</p>
+<h2 id="lobby"><a class="jump" href="#chapters">目录 ↑</a>09　和朋友在同一个大厅</h2>
+<p><strong>有人已经开挖。</strong>复制他的六位路线码，例如 R3 930 的 <code>D5JYHP</code>，填到「同厅避让」，多个用空格隔开。在下载弹窗也能直接点「避开此线」。用<a href="lobby.html">同厅选线</a>查看地图和冲突明细。避让会检查共矿、共用垫脚和双向挡路。要用可选散热台，记得另勾散热检查。</p>
+<p><strong>大家都还没选线。</strong>打开<a href="index.html?mode=team">多人配线</a>，每人按自己的矿速、技能、卖价和偏好填好，点「复制我的码」。让一人汇总，01 是这页顶部的设置，02 填队友的 P1- 码。第三、第四人点「＋ 添加玩家」，也可以一次粘贴多份码。「同 01」只复制当时的设置。改装备或价格后请重新发码。</p>
+<p>先看上面的建议，再按编号认领。每人的 100% 都是他用自己的条件单挖时能拿到的最高估算收益。默认每人最多损失 10%，你可以调。只要有一人超限，就先尝试同厅换线。实在放不下，会给出需要几个厅、谁和谁一起挖。换厅后要重新看结构和占线。</p>
+<p>「复制分配表」适合直接发队伍聊天。「复制全队链接」会带上全员配置和所选方案，打开后仍按原编号。想比较其他取舍，用「查看方案」。这里只配 MF 宝石主环，散热台另查。预估没有计入找厅、开线和一起玩的便利。</p>
+<h2 id="load"><a class="jump" href="#chapters">目录 ↑</a>10　从预览到第一圈</h2>
+<ol><li>点矿图或「三维预览」，用方向键逐站看矿和下一跳。宝石从 M01、秘银从 M001 开始，坐标标的是垫脚块。先看最难摆的平台，再检查最后一跳能否回起点。</li><li>在「下载路线」选择格式。Melody 下载 TXT，放到当前实例的 <code>MelodySky/ARWayPoints/</code>，按弹窗命令加载。SCT 下载 JSON，需要支持 CH 自定义路点的扩展。Waypointer 复制导入码，在游戏中手打 <code>/wp import</code>，不要加 relative。复制失败可手动复制或下载文本。</li><li>主环全程居中潜行。每站离开前清完本站可采矿，包括已经刷回的重叠格。传送验算只假定本站清空。可选散热位按需往返，不在主环跳数和常规路点里。</li></ol>
+<h2 id="mithril"><a class="jump" href="#chapters">目录 ↑</a>11　秘银用单独的计算器</h2>
+<p><a href="mithril.html">非 MF 秘银</a>至少 BP4。填常态矿速和有效 Mining Spread。默认按最快灰矿估消耗，优先推荐够量且体积小的路线。体积只包直接矿与主平台。手长外相邻候选单列，没加进容量。</p>
+<p>「技能覆盖与刷新预算」可填技能中总矿速、持续时间、启动间隔和实测刷新预算。留空爆发矿速按不开技能处理。秘银 300 秒是可改预算，尚未核实所有矿位都按这个时间刷新。4 tick 选项会提高慢速时的预留量，已能瞬挖时仍按 1 tick 算。</p><aside class="sample"><strong>想核对一个数字？</strong><p><a href="math.html#example">跟算三条路线</a>　<a href="math.html#duo">看多人分配证明</a>　<a href="math.html#replay">在本地复算</a></p></aside></article></main><footer class="shell"><a href="index.html">返回选线</a><a href="algorithm.html">普通说明</a><a href="math.html">数学推导与证明</a></footer></body></html>

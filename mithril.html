@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100e17"><title>纯秘银路线 · CrystalRoutes</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css?v=repo1">
+<style>
+a{color:var(--pink)}.brand{color:var(--ink)}.hero h1{font-size:clamp(25px,5vw,38px)}.hero .eyebrow{color:#98e6ce}
+#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:18px;align-items:start}
+#list article{padding:19px;background:var(--panel);border:1px solid var(--line);border-radius:14px;min-width:0}
+#list article.best{border-color:var(--green)}.best .eyebrow,#estimate{color:var(--green)}
+#list h2{margin:8px 0}#list p,details{color:var(--muted);font-size:14px;line-height:1.8;margin:9px 0}
+summary{cursor:pointer;color:var(--ink);padding:5px 0}details p{overflow-wrap:anywhere}
+#list .links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0}
+.links a{padding:8px 6px;border:1px solid var(--line);border-radius:8px;text-align:center;font-size:14px}
+#spread,#metalSettings input{display:block;width:100%;padding:12px 14px;margin-top:7px;border:1px solid var(--line);border-radius:7px;background:var(--bg);height:50px;font-size:16px}
+#list article:target{outline:2px solid var(--pink);scroll-margin-top:15px}
+#list .gray{color:#d4cadd}#list .green{color:#78dbb9}#list .blue{color:#80b9ff}
+#list .strip{display:flex;height:5px;border-radius:8px;overflow:hidden;margin:12px 0}
+#result{margin:25px 0 6px}#note{font-size:14px;color:var(--muted)}.intro details{margin-top:14px}
+</style><script src="cards.js?v=bazaar1"></script><link rel="stylesheet" href="waypointer.css?v=import2"><script src="waypointer.js?v=import2"></script><script defer src="wp-routes.js?v=attrs1"></script><link rel="stylesheet" href="duo.css?v=1"><script src="duo-data.js?v=1"></script><script src="duo.js?v=1"></script></head><body><header class="shell top"><a class="brand" href="index.html"><span>✳</span>桃枝矿路台</a><nav><a href="index.html">宝石选线</a><a href="#method">怎么算的？</a><a class="repoLink" href="https://github.com/LoranaAurelia/CrystalRoutes" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看 CrystalRoutes 仓库" title="查看 GitHub 仓库"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="4" cy="3" r="1.75"/><circle cx="4" cy="13" r="1.75"/><circle cx="12" cy="3" r="1.75"/><path d="M4 5v6m8-6v1c0 4-8 1-8 5"/></svg>GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main class="shell"><section class="finder"><div class="terminalBar"><i aria-hidden="true"></i><b>guest@crystal</b><span>~/mithril</span><em>SKYBLOCK / CH</em></div><div class="hero"><div class="eyebrow">CRYSTAL HOLLOWS　 /　 MITHRIL</div><h1>纯秘银路线</h1><p>全程非 MF · 优先压缩体积</p></div>
+<div class="intro"><p>只挖灰、绿、蓝秘银，需 BP 4 或更高。先按最快灰矿估算一圈用量，再挑占用空间小的路线。高 Spread 会把附近的矿一起带走，挖得越快，越需要大圈。</p>
+<div class="fields"><label>Mining Speed <small>有效矿速</small><input id="speed" inputmode="numeric" placeholder="例如 11000"></label><label>Mining Spread <small>秘银生效值</small><input id="spread" inputmode="decimal" placeholder="例如 313"></label></div>
+<details id="metalSettings"><summary>技能覆盖与刷新预算</summary>
+ <p>默认按常态矿速。使用 Mining Speed Boost 时填写实测爆发矿速、持续时间和两次开启的间隔。若使用增加 Spread 的其他技能，请直接填时间加权后的有效 Spread，不要再叠加爆发矿速。</p>
+ <div class="fields">
+ <label>技能中总矿速<input id="metalMS" type="number" min="1" placeholder="留空表示不开挖速技能"></label>
+ <label>持续秒数<input id="metalOn" type="number" min="0" step="any" placeholder="默认 20"></label>
+ <label>启动间隔（秒）<input id="metalCycle" type="number" min="0.01" step="any" placeholder="默认 77.76"></label>
+ <label>刷新预算（秒）<input id="metalRespawn" type="number" min="0.01" step="any" placeholder="默认 300，按需改为实测"></label></div>
+ <small>300 秒沿用本库预算。没有找到足以确认所有 CH 秘银都按该时长刷新的资料。</small></details>
+ <div id="avoidBox"></div><p id="estimate" aria-live="polite"></p>
+<label><input id="burst" type="checkbox">至少按全程 4 tick 的消耗预留（瞬挖仍按 1 tick）</label>
+<p class="tip">默认按三色中最快的挖速留量。技能覆盖高时可勾选上方选项。留空查看全部路线。</p>
+<details><summary>加载与试跑</summary><p>使用 <a href="https://modrinth.com/mod/waypointer">Waypointer</a> 时，点「复制 Waypointer 导入码」，进游戏手打 <code>/wp import</code>。也可下载 .wp.txt，复制全文后执行同一命令。请保留原坐标，不选 relative。</p><p>在 Crystal Hollows 启用导入的路线。想连续跑圈，请开启 <code>Restart route after last waypoint</code>。到点半径为 1.5 格，关闭跳站，末站回第一站。已用 1.15.1 验证导入码。</p><p>把 Melody TXT 放到实例的 MelodySky/ARWayPoints/，在游戏中输入 .ar load 文件名（不含 .txt）。SCT JSON 需要水晶矿洞自定义路点扩展。完整包另含离线预览、路点表和逐格瞄点。</p><p>从 M001 起步，居中潜行，先挖外层，再清掉挡线矿，瞄下一块圆石中心。末站回第一站。站内已经被连锁挖掉的矿直接跳过。这里多条线高度重合，请只搭一套。</p></details>
+<details id="method"><summary>容量、Spread 和三维体积怎么算？</summary>
+<p>按最快灰矿估算整圈消耗。设常态、爆发分别用 t、f tick，技能时间占比 u，刷新预算 R 秒。每手平均清掉 1+Spread/100 格。要让第一次挖完到下一圈起挖之间超过 R，容量须严格大于 (20R+t) × ((1−u)/t+u/f) × (1+Spread/100)，取向下整再加一。换站和操作损耗不抵扣。</p>
+<p>以 300 秒、全程 4 tick 为例，313 Spread 的期望下限为 6200 格，700 Spread 为 12009 格。邻矿不足会降低实际消耗，触发随机性也可能让短时消耗升高。此处没有逐色模拟整圈的实际收益。</p>
+<p>灰、绿、蓝强度为 500、800、1500。灰、绿按 30001、48001 起理论瞬挖处理。通用表列出蓝矿 90001，但<a href="https://hypixelskyblock.minecraft.wiki/w/Mithril">秘银专页</a>明确写有例外，故蓝矿保留 4 tick 下限。瞬挖按理论每 tick 一手计。<a href="https://hypixelskyblock.minecraft.wiki/w/Mining_Spread">Mining Spread 机制</a>。</p>
+<p>直接量按 XYZ 去重。额外一栏只数与直接矿共面、所有站到其最近表面均超过 4.49 格的相邻候选。Spread 也可能先带走本来就能挖到的格，因此这栏不加到推荐容量，不承诺每格都能连锁。容量也不能保证每次回到某一格都已刷新。</p>
+<p>体积取主平台与直接可采格的轴对齐外包盒，三轴含端点相乘。不计未采整脉、旁矿和额外清场，和宝石卡片的整脉范围口径不同。三份历史大厅只核对同档材料，参与过筛选，不能用来推算新大厅成功率。</p>
+<p>搜索在非 MF 的三维窗口上用前缀和找密集区，按剩余覆盖选站，建有向传送图并插站、删站、修复冲突。在小盒子内优先补挖遗漏的矿。有限候选按体积和较轻的跳数惩罚比较，未证明全图最优。终验把平台全部放回，眼位为垫脚坐标加 (0.5, 2.27, 0.5)，逐层验射线。仅允许本站清空，逐跳检查 55 格与目标中心各轴 ±0.30 的连续包络，含末站回跳。普通地形按已清通处理。</p>
+<p><a href="https://github.com/Campionnn/CleanCH/tree/1.20.1">CleanCH 底图</a> · <a href="https://hypixelskyblock.minecraft.wiki/w/Mithril">秘银强度</a> · <a href="https://hypixelskyblock.minecraft.wiki/w/Mining_Spread">Spread 机制</a> · <a href="math.html#warp">几何证明</a></p></details></div></section>
+<h2 id="result">全部秘银路线</h2><p id="note"></p><div id="list"></div></main>
+<footer class="shell"><a href="downloads/Mithril-Waypointer.zip" download>Waypointer 批量下载</a><a href="Mithril-all.zip" download>下载全部秘银路线</a><a href="index.html">返回宝石选线</a></footer>
+<script src="mithril.js?v=gallery1"></script><script>
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),val=id=>$(id).value.trim().replace(/[,，]/g,''),names=['灰','绿','蓝']
+function draw(){
+ const ms=+val('speed'),sp=+val('spread'),burst=$('burst').checked
+ const boost=+val('metalMS'),on=+(val('metalOn')||20),cycle=+(val('metalCycle')||77.76),R=+(val('metalRespawn')||300)
+ const valid=Number.isSafeInteger(ms)&&ms>0,has=val('spread')!==''&&Number.isFinite(sp)&&sp>=0&&sp<=10000
+ const use=val('metalMS')!=='',u=use?on/cycle:0
+ const good=R>0&&Number.isFinite(R)&&!document.querySelector('#metalSettings input:invalid')&&(!use||valid&&Number.isSafeInteger(boost)&&boost>=ms&&cycle>0&&on>=0&&on<=cycle)
+ const times=v=>[500,800,1500].map((h,i)=>i<2&&v>60*h?1:Math.max(4,Math.floor((60*h+v)/(2*v))))
+ const ticks=valid?times(ms):[],t=Math.min(burst?4:Infinity,...ticks),f=use?Math.min(t,...times(boost)):t
+ const need=has&&good&&(valid||burst&&!val('speed'))?Math.floor((20*R+t)*((1-u)/t+u/f)*(1+sp/100)+1e-9)+1:0
+ const sorted=mithril.filter(r=>Duo.allows(r.id)).sort((a,b)=>a.vol-b.vol||a.hops-b.hops)
+ const match=need&&sorted.find(r=>r.count>=need)
+ $('estimate').textContent=[ticks.map((n,i)=>names[i]+' '+n+'t').join(' · '),need?'按 '+t+'t'+(use?' → '+f+'t，覆盖 '+(u*100).toFixed(2)+'%':'')+'、'+R+' 秒预算，至少 '+fmt(need)+' 格':valid||!val('speed')?'':'请输入正整数矿速',!has&&val('spread')?'Spread 应为 0 至 10000': '',!good?'请检查技能矿速、持续时间、启动间隔和刷新预算':''].filter(Boolean).join('　')
+ $('result').textContent=match?'推荐 '+fmt(match.count)+' 格':need?'当前没有足量路线':'全部秘银路线'
+ $('note').textContent=match?'已将满足预算且体积最小的一条置顶，其余路线供比较。':need?'最大路线也低于预算。手长外的连锁收益未计入。':'共 '+sorted.length+' 条，按三维体积排列。'
+ if(!sorted.length)$('note').textContent='没有通过同厅避让的秘银路线。';
+ $('list').innerHTML=[...new Set([match,...sorted])].filter(Boolean).map(r=>{
+ let url='downloads/'+r.id,tag=r===match?'推荐':need&&r.count<need?'低于预算':'非 MF'
+ return `<article id="${r.id}" class="${r===match?'best':''}"><div class="eyebrow">${tag}　 /　${r.fast?'极限少跳':r.goal===12000?'极限紧凑':'纯秘银'}</div><h2>${fmt(r.count)} 格 · ${r.hops} 跳</h2>
+ ${RouteCards.composition(r,true)}${Duo.badge(r.id)}${RouteCards.thumb(r.id,r.padHeight)}
+ <p>XYZ　${r.span.join(' × ')}<br>体积 ${fmt(r.vol)} 格³ · 每跳 ${(r.count/r.hops).toFixed(1)} 格<br>手长外相邻候选 ${r.outside} 格，未计入</p>
+ <details><summary>坐标、同厅重合与历史保留</summary><p>${['X','Y','Z'].map((k,i)=>k+' '+r.lo[i]+'–'+r.hi[i]).join('　')}<br>最少新增 ${r.minimum} 格 · 连线 ${r.length} 格<br>历史同档保留 ${r.history.join(' / ')}<br>与其他秘银线共享的直接矿格如下。未检查跨线平台或 Spread 冲突，宝石同厅工具不含秘银。</p>${mithril.filter(v=>v!==r).map(v=>'<a href="#'+v.id+'">'+fmt(v.count)+' 格线</a> · '+fmt(r.shared[v.id])+' 格').join('<br>')}</details>
+ ${routeFormats(r.id)}<div class="links"><a href="preview/${r.id}.html">三维预览 ↗</a><a class="primary" download href="${url}.zip">完整包 ↓</a></div></article>`
+ }).join('')
+}
+for(const id of ['speed','spread','burst','metalMS','metalOn','metalCycle','metalRespawn'])$(id).oninput=draw
+if(location.hash==='#method')$('method').open=true
+document.querySelector('a[href="#method"]').onclick=()=>$('method').open=true
+Duo.mount(()=>{const u=new URL(location.href);u.searchParams.delete('avoid');Duo.save(u.searchParams);if(location.protocol!=='file:')history.replaceState(history.state,'',u);draw()})
+draw()
+</script></body></html>
