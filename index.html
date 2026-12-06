@@ -7,7 +7,7 @@
 <meta name="description" content="按矿速选择 Hypixel SkyBlock 水晶矿洞单矿或全 MF 混矿路线。比较矿物密度、每跳矿量，逐站预览并下载路点。">
 <title>桃枝矿路台 · CrystalRoutes</title>
 <link rel="icon" href="favicon.svg">
-<link rel="stylesheet" href="style.css?v=repo1">
+<link rel="stylesheet" href="style.css?v=fit1">
 <style>
 .fields .gemHead{display:flex;align-items:center;justify-content:flex-start;gap:14px;white-space:nowrap}
 .fields .mixToggle{display:inline-flex;align-items:center;gap:5px;font-size:14px;cursor:pointer}
@@ -15,9 +15,9 @@
 </style>
 
 <script defer src="exposure.js?v=mfprice2"></script>
-<script defer src="routes.js?v=attrs1"></script>
-<script defer src="app.js?v=party1"></script>
-<script src="cards.js?v=bazaar1"></script><link rel="stylesheet" href="waypointer.css?v=mfprice2"><script src="waypointer.js?v=mfprice2"></script><script defer src="wp-routes.js?v=attrs1"></script><link rel="stylesheet" href="duo.css?v=1"><script src="duo-data.js?v=1"></script><script src="duo.js?v=party1"></script></head>
+<script defer src="routes.js?v=fit1"></script>
+<script defer src="capacity.js?v=fit1"></script><script defer src="app.js?v=fit1"></script>
+<script src="cards.js?v=fit1"></script><link rel="stylesheet" href="waypointer.css?v=mfprice2"><script src="waypointer.js?v=mfprice2"></script><script defer src="wp-routes.js?v=fit1"></script><link rel="stylesheet" href="duo.css?v=1"><script src="duo-data.js?v=1"></script><script src="duo.js?v=party1"></script></head>
 <body class="terminal">
 <header class="shell top">
  <a class="brand" href="index.html"><span>✳</span>桃枝矿路台</a>
@@ -127,7 +127,7 @@
   <div class="barHead"><div class="resultHead"><h2 id="heading"></h2><span id="summary" aria-live="polite"></span></div>
   <div id="filters" hidden>
    <select id="zone" aria-label="区域"><option value="">全部区域</option><option value="MF">MF · Bal</option><option value="CH">非 MF · Scatha</option></select>
-   <select id="sort" aria-label="排序"><option value="balanced">均衡（默认）</option><option data-bp value="profit">估算收益最高</option><option value="tier">按装备档位</option><option value="density">矿物密度最高</option><option value="yield">每跳矿量最高</option><option value="hops">跳数最少</option><option value="area">水平占地最小</option><option value="contact">平面接触范围最小</option><option value="volume">三维体积最小</option><option data-bp value="bp">BP7 格数最多</option><option data-bp value="share">BP7 占比最高</option><option data-bp value="bpDensity">BP7 占地密度最高</option><option data-bp value="bpJump">每跳 BP7 最多</option><option value="count">矿量最多</option></select>
+   <select id="sort" aria-label="排序"><option value="balanced">均衡（默认）</option><option data-bp value="profit">估算收益最高</option><option value="tier">按当前矿速上限</option><option value="density">矿物密度最高</option><option value="yield">每跳矿量最高</option><option value="hops">跳数最少</option><option value="area">水平占地最小</option><option value="contact">平面接触范围最小</option><option value="volume">三维体积最小</option><option data-bp value="bp">BP7 格数最多</option><option data-bp value="share">BP7 占比最高</option><option data-bp value="bpDensity">BP7 占地密度最高</option><option data-bp value="bpJump">每跳 BP7 最多</option><option value="count">矿量最多</option></select>
   </div>
   </div><p id="advice"></p><div id="flowFix"></div><div id="comparison" hidden></div>
   <div id="cards" class="grid"></div>
@@ -146,7 +146,7 @@
 <dialog id="download"><button class="close" aria-label="关闭">×</button><div id="details"></div></dialog>
 <dialog id="bulk"><button class="close" aria-label="关闭">×</button><h2>批量下载</h2><a class="primary action" download href="downloads/RubyMix.zip">↓ 本轮新增 · 19 条 Ruby 混矿</a><a class="outline action" download href="downloads/M20.zip">↓ 全部 40 条 M20 混矿</a><a class="primary action" download href="downloads/All-Waypointer.zip">↓ Waypointer · 宝石、混矿与秘银</a><a class="outline action" download href="downloads/Mixed-Waypointer.zip">↓ Waypointer · 仅混矿</a><a class="outline action" download href="downloads/Mithril-Waypointer.zip">↓ Waypointer · 仅秘银</a><a class="primary action" download href="downloads/All-Melody.zip">↓ 全部 Melody 路点 · ZIP</a><a class="outline action" download href="downloads/All-SCT.zip">↓ 全部 SCT 数据 · ZIP</a><a class="outline action" download href="downloads/Mixed-Melody.zip">↓ 仅混矿 · Melody</a><a class="outline action" download href="downloads/Mixed-SCT.zip">↓ 仅混矿 · SCT</a><a class="outline action" download href="downloads/routes.csv">↓ 全库矿量与密度对照表 · CSV</a><p>SCT 在水晶矿洞显示自定义路线需要扩展。</p></dialog>
 <dialog id="help"><button class="close" aria-label="关闭">×</button><h2>从选线到开挖</h2>
- <p>点宝石直接选线，矿速留空可看全部档位。勾选混矿后可多选，默认允许额外矿种。卡片上点「对比」可暂存两条路线，底栏可随时返回筛选。</p><p>在「收益计算」里可改卖价、排除矿种或限制占地。「多人配线」使用同一套个人条件，可给 2–4 人分配路线，超出损失上限时会建议分厅。Waypointer、Melody 和 SCT 的导入说明会在复制或下载时显示。</p><h3>给每格矿留足 5 分钟</h3>
+ <p>点宝石直接选线，矿速留空可看全部路线。上限按当前技能计算。勾选混矿后可多选，默认允许额外矿种。卡片上点「对比」可暂存两条路线，底栏可随时返回筛选。</p><p>在「收益计算」里可改卖价、排除矿种或限制占地。「多人配线」使用同一套个人条件，可给 2–4 人分配路线，超出损失上限时会建议分厅。Waypointer、Melody 和 SCT 的导入说明会在复制或下载时显示。</p><h3>给每格矿留足 5 分钟</h3>
  <p>水晶矿洞的宝石从挖掉时起固定 300 秒刷新。若经常提前回来，选容量更大的路线。想同时挖几种宝石，勾选「混矿」再点选矿种。输入矿速后，下载面板会结合装备表估算圈时和回访余量。</p>
  <h3>先预览，再施工</h3>
  <p>和朋友在同一个大厅挖矿时，点卡片上的「同厅对照」。在下载弹窗点「避开此线」可直接排除与它冲突的路线。可以查看重合矿格、双方占比，以及对方放置的圆石会影响哪些站。</p>

@@ -69,3 +69,34 @@
  a.style.cssText='display:inline-flex;gap:6px;align-items:center;margin:9px 0 0;padding:6px 9px;border:1px solid #69536f;border-radius:0;color:#f4bddc;background:#1b1624;font:600 13px monospace;text-decoration:none';
  panel.append(a);
 })();
+
+// Preview receives the same profile as the card, including old #from links.
+(()=>{
+ const panel=document.querySelector('[data-fit]');
+ if(!panel||!window.RouteFit)return;
+ const hero=document.querySelector('aside .hero'),ref=panel.querySelector('[data-reference]');
+ if(!hero||!ref)return;
+ const summary=document.createElement('div');
+ hero.querySelector('#stats').after(summary);
+ function refreshFit(){
+ summary.replaceChildren();ref.hidden=false;
+ try{
+  const state=location.hash.startsWith('#from=')?JSON.parse(decodeURIComponent(location.hash.slice(6))):null;
+  if(state?.page!=='index.html')return;
+  const q=new URLSearchParams(state.q),team=q.get('mode')==='team';
+  if(team&&!state.player)return;
+  const ms=team?state.player.ms:Number(q.get('ms'));
+  const F=window.RouteFit,s=team?state.player.skill:F.fromQuery(q);
+  if(!Number.isSafeInteger(ms)||ms<1||ms>9999999999||!F.validSkill(s,ms))return;
+  const r=JSON.parse(panel.dataset.fit);
+  const a=F.computeCycle(r,ms,0,s);
+  const box=document.createElement('div');
+  box.style.cssText='border-left:2px solid '+(a.ok?'#64e5ba':'#ffc680')+';padding:5px 9px;margin:8px 0;font-size:13px;line-height:1.6;white-space:pre-line';
+  const status=!s.level?'未开技能':s.realCD?'实测冷却':s.sky?'含 Sky Mall −20%':'无 Sky Mall 减免';
+  box.textContent=ms.toLocaleString('en-US')+' MS · '+status+'\n'+F.marginText(r,a)+'（至少 '+a.minimum+'）\n'+F.limitText(r,s)+'\n零换站平均 '+a.ideal.toFixed(2)+' 秒 · 刷新需超过 '+(a.ideal-a.margin).toFixed(2)+' 秒';
+  ref.hidden=true;summary.append(box);
+ }catch{/* A direct or malformed link keeps the labelled reference values. */}
+ }
+ addEventListener('hashchange',refreshFit);
+ refreshFit();
+})();

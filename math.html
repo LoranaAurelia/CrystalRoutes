@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#100e17">
 <title>从玩家属性推到路线推荐 · CrystalRoutes</title>
 <link rel="icon" href="favicon.svg">
-<link rel="stylesheet" href="style.css?v=repo1">
+<link rel="stylesheet" href="style.css?v=fit1">
 <link rel="stylesheet" href="reading-v2.css?v=docsLive1">
 
 </head>
@@ -83,8 +83,14 @@
 <p>实现用 Math.floor(目标+1e−9)+1 缓解浮点数落到整数下侧。极接近整数时会向保守一侧多留一格。百分比只在展示时舍入。独立脚本可用有理数检查等号。</p>
 <h2 id="m20"><a class="jump" href="#chapters">目录 ↑</a>09　矿种、标签与候选集</h2>
 <p>普通选线允许单色或混矿。自选混矿时，未勾额外矿种要求颜色集合完全相等，勾选后要求所选集合是路线颜色集合的子集。预设组合另有独立筛选。所有混矿主站在 MF。Ruby、Topaz 至少一种，可再含最多两种四色。四色合计 B=Q_Jade+Q_Amber+Q_Sapphire+Q_Amethyst。两成条件直接检查 5B≥Q，分子不含 Ruby 和 Topaz。</p>
-<p>填写 S 后，每个区域和矿种组合只保留通过当前容量的路线。其余放入「其他档位与需复核路线」。空矿速展示全部，不判通过。组合内先按 Q、再按水平面积取最小者标注最低可用容量。此标签不控制排序。</p>
-<p>T、R3、R4、MX、M20 和卡片上的原档配额用于说明路线来源。「可试低档」需要当前容量通过，同时满足 ΣQ_g/G_g<1。G_g 只供这个标签使用，定义见附录 tierFloor。该标签不改变最低格数、收益或均衡分。M20 表示该批底图配比达到两成。按占比筛选时对每条线重新计数，其他批次也可以入选。</p>
+<p>填写 S 后，每个区域和矿种组合只保留通过当前容量的路线。其余放入「其他路线与需复核项」。空矿速展示全部，不判通过。组合内先按 Q、再按水平面积取最小者标注最低可用容量。此标签不控制排序。</p>
+<h3>由实际容量反推最高常态矿速</h3>
+<p>固定路线、技能配置和有效连锁，寻找使满效率平均回访严格通过的最大正整数矿速。是否通过按输入点直接复算。矿速留空时只列上限。秘银独立计算。挖粉提示保留建库时的低速参考值，不参与准入。</p>
+<p>对强度 H、速度 S，令 t 为按前文规则取到的 tick 数。若 t=1，当前区间左端为 60H+1。否则左端为 ⌊60H/(2t+1)⌋+1。这来自 30H/S &lt; t+1/2，也覆盖下限 4 tick 的区间。技能矿速写成 ⌊(kS−(k−2)F)/2⌋，其中 F 为不吃倍率的矿速，k 为倍率的两倍。若技能 tick 区间左端为 B，反解可得 S ≥ ⌈(2B+(k−2)F)/k⌉。</p>
+<p>从所有矿种都能瞬挖的常态速度开始向下扫描。此速度以上常态与技能都已饱和，本库所有宝石线都不够支撑瞬挖。手填实测爆发时，将其当作固定值，只在常态不超过实测值的域内搜索，技能端无需反解。常态至少为 1 且不低于 F。</p>
+<p>将各色常态、技能和定义域的左端取最大值 B*。从 B* 到当前速度，所有 tick、回访门槛和平均圈时都不变。若不通过，直接跳到 B*−1。逐段下降首次通过处就是最大解，耗时与跨过的不同断点数成正比。这个证明不要求回访余量随矿速严格单调。</p>
+<p>例 ZHYQ65 含 Ruby 589、Amber 306、Sapphire 106。11,000 MS 时常态圈时 370.95 秒，满技能圈时 200.20 秒。含 Sky Mall 时长期平均 304.215 秒，高于 300.40 秒门槛。按配比需 989 格。到 11,539 MS，Ruby 由 7 tick 降为 6 tick，需求升至 1,041 格。上限是 11,538 MS。按相同配比估计的余量不能保证任意缺矿位置都安全。</p>
+<p>R3、R4、MX、M20 用于识别建库批次。M20 表示该批底图配比达到两成。按占比筛选时对每条线重新计数，其他批次也可以入选。</p>
 <p>容量面板按单色公式显示门槛。满配对照按全部矿速参与、无额外连锁、20/77.76 计算。CSV 有 2×2×5×11×2=440 个装备组合，另附当前和不开技能。组合行沿用有效连锁和仍在使用的不吃倍率部分，按装备计算爆发和冷却，迟开为零。最低单色档考虑同厅避让，不套用卖价、跳数和面积限制。</p>
 <h2 id="rank"><a class="jump" href="#chapters">目录 ↑</a>10　换站怎样改变收益</h2>
 <p>每跳折 d 格常态手挖时间，含末站回跳。普通 d=4，收益和多人各自选 2 至 8。每次换站耗时为 dD₀/Q 秒，混矿按各色格数加权。令 J 为每圈换站总时间。固定秒数的传送不会随技能变快，也不会因连锁缩短。</p>
@@ -170,7 +176,7 @@
 <div class="formula">python audit.py Topaz_R3_930.zip<br>python contacts.py Topaz_R3_930.html</div>
 <p>期望 28 站、952 格，六个接触数与上表一致。提交改进时请附地图与数据版本、玩家参数、路线 ID、改动前后未舍入结果、反例坐标和可运行脚本。建议把地图几何测试、容量边界测试和排序测试分开。</p>
 <h2 id="source"><a class="jump" href="#chapters">目录 ↑</a>20　数据和实现索引</h2>
-<div class="scroll" tabindex="0" role="region" aria-label="数据和实现索引"><table><thead><tr><th scope="col">入口</th><th scope="col">负责内容</th></tr></thead><tbody><tr><td>routes.js</td><td>站序、分色矿量、外包尺寸、历史保留及展示标签</td></tr><tr><td>exposure.js</td><td>相对 930 的六项接触比</td></tr><tr><td>duo-data.js、duo.js</td><td>路线码、主环冲突图、同厅避让</td></tr><tr><td>app.js</td><td>技能、容量、价格、个人排序、多人分配和配置码</td></tr><tr><td>mithril.html、mithril.js</td><td>秘银输入、需求与路线数据</td></tr></tbody></table></div>
+<div class="scroll" tabindex="0" role="region" aria-label="数据和实现索引"><table><thead><tr><th scope="col">入口</th><th scope="col">负责内容</th></tr></thead><tbody><tr><td>routes.js</td><td>站序、分色矿量、外包尺寸、历史保留及展示标签</td></tr><tr><td>exposure.js</td><td>相对 930 的六项接触比</td></tr><tr><td>duo-data.js、duo.js</td><td>路线码、主环冲突图、同厅避让</td></tr><tr><td>capacity.js</td><td>技能、容量、矿速上限与断点搜索</td></tr><tr><td>app.js</td><td>价格、个人排序、多人分配和配置码</td></tr><tr><td>mithril.html、mithril.js</td><td>秘银输入、需求与路线数据</td></tr></tbody></table></div>
 <p>下方摘录取自同一部署版本。建库过程和搜索权重在<a href="construction.html">建库研究页</a>单独维护。游戏参数及引用集中在<a href="attributes.html">属性核对页</a>。</p>
 <details><summary>BZ 税率与卖店保底</summary><pre><code>// BZ sales only. Flipper removes 0.125 percentage points per level before the multiplier.
 function bzTaxPercent(mode,level){
@@ -184,7 +190,17 @@ function bzSale(g,price,percent){
  const tie=Math.abs(net-floor)&lt;1e-12;
  return {net,effective:tie?floor:Math.max(net,floor),source:tie?&#x27;tie&#x27;:net&lt;floor?&#x27;floor&#x27;:&#x27;bz&#x27;};
 }
-</code></pre></details><details><summary>容量与技能 · 当前实现</summary><pre><code>function ability(ms,s){
+</code></pre></details><details><summary>容量、技能与上限 · capacity.js</summary><pre><code>&#x27;use strict&#x27;;
+window.RouteFit=(()=&gt;{
+const strength=g=&gt;g===&#x27;Ruby&#x27;?2500:g===&#x27;Topaz&#x27;?3500:3000;
+function ticksAt(g,ms){
+  const h=strength(g);
+  if(ms&gt;60*h)return 1;
+  return Math.max(4,Math.floor((60*h+ms)/(2*ms)));
+}
+const skillDefaults={boostOn:true,core:true,blue:true,tank:&#x27;10&#x27;,hunt:&#x27;10&#x27;,sky:true,delay:&#x27;&#x27;,boostMS:&#x27;&#x27;,realCD:&#x27;&#x27;,flatMS:&#x27;&#x27;,gemSpread:&#x27;&#x27;};
+const referenceSkill={level:3,tank:10,hunt:10,sky:true,delay:0,boostMS:0,realCD:0,flatMS:0,spread:0};
+function ability(ms,s){
  const duration=[0,10,15,20][s.level];
  const cooldown=s.realCD||120*(1-s.tank/100)*(1-s.hunt/100)*(s.sky ? .8 : 1);
  const cycle=cooldown+s.delay;
@@ -202,13 +218,12 @@ function needFor(g,ms,_d,s){
 }
 function computeCycle(r,ms,d,s){
  const a=ability(ms,s),factor=1+(s.spread||0)/100;
- let normal=0,boost=0,longest=0,c=0;
+ let normal=0,boost=0,longest=0;
  const colors=Object.entries(r.amounts).filter(([,n])=&gt;n&gt;0);
  for(const [g,n] of colors){
   const t=ticksAt(g,ms);
   normal+=n*t/20;boost+=n*ticksAt(g,a.high)/20;
   longest=Math.max(longest,t);
-  c+=n/tierFloor(g,ms,r.zone); // display-only comparison to the historical table
  }
  const window=300+longest/20;
  const slow=normal/factor,fast=boost/factor;
@@ -219,65 +234,55 @@ function computeCycle(r,ms,d,s){
  const transfer=normal*d*r.hops/r.count;
  const lap=1/((1-a.u)/(slow+transfer)+a.u/(fast+transfer));
  const period=Math.max(lap,window);
- return {lap,period,wait:period-lap,c,capacity,ideal,margin:ideal-window,ok,normal,boost,transfer,
-  u:a.u,high:a.high,cycle:a.cycle,downgrade:ok&amp;&amp;c&lt;1-1e-10,spread:s.spread||0,
+ return {lap,period,wait:period-lap,capacity,ideal,margin:ideal-window,ok,normal,boost,transfer,
+  u:a.u,high:a.high,cycle:a.cycle,spread:s.spread||0,
   minimum,mixed:colors.length&gt;1};
 }
-function whyCycle(a){
- const floor=(a.mixed?&#x27;按本线配比折算，&#x27;:&#x27;&#x27;)+&#x27;至少 &#x27;+fmt(a.minimum)+&#x27; 格。&#x27;;
- const note=a.ok?&#x27;满效率平均余量 &#x27;+a.margin.toFixed(2)+&#x27; 秒。&#x27;:&#x27;未超过满效率下限，实际可能等刷新。&#x27;;
- return (a.downgrade?&#x27;低于原档参考量，仍可试用。&#x27;:&#x27;&#x27;)+floor+note+(a.spread?&#x27;有效连锁按 &#x27;+a.spread+&#x27;% 估计。&#x27;:&#x27;&#x27;);
+function skillFrom(raw){
+ const spread=raw.gemSpread;
+ return raw.boostOn?{...raw,spread,flatMS:raw.boostMS?0:raw.flatMS,level:1+Number(raw.core)+Number(raw.blue)}:{...referenceSkill,level:0,spread};
 }
-
-
-</code></pre></details><details><summary>标签与展示规则 · 不改变门槛</summary><pre><code>const budgets={Ruby:[[11,825],[10,875],[9,925],[8,1050],[7,1150],[6,1250]],
- Topaz:[[16,625],[13,750],[12,850],[11,900],[10,925],[9,1000]],
- other:[[13,750],[11,825],[10,875],[9,1000],[8,1050]]};
-function quota(g,t){
- const rows=budgets[g]||budgets.other;
- const match=rows.find(([n])=&gt;t&gt;=n);
- return match?match[1]:rows.at(-1)[1]*rows.at(-1)[0]/t;
+// Descend through intervals where every normal and boosted tick count is fixed.
+// The refresh guard changes at tick boundaries too. Do not assume monotonicity.
+function intervalStart(g,ms){
+ const t=ticksAt(g,ms),h=60*strength(g);
+ return t===1?h+1:Math.floor(h/(2*t+1))+1;
 }
-function tierFloor(g,ms,zone){
- const t=ticksAt(g,ms);
- let q=quota(g,t);
- if(g===&#x27;Topaz&#x27;){
-  if(ms&gt;=11539)q=Math.max(q,1000);
-  else if(ms&gt;=10589)q=925;
-  else if(ms&gt;=10001)q=900;
-  else if(ms&gt;=8824)q=850;
-  else if(ms&gt;=8572)q=775;
-  else if(ms&gt;=7895)q=750;
-  else if(ms&lt;=7142)q=625;
- }else if(g!==&#x27;Ruby&#x27;){
-  if(zone===&#x27;CH&#x27;){
-   if(ms&gt;=10589)q=Math.max(q,1025);
-   else if(ms&gt;=9474)q=1000;
-   else if(ms&gt;=8572)q=925;
-   else if(ms&gt;=7827)q=825;
-   else if(ms&gt;=7201)q=775;
-  }else if(ms&gt;=8824&amp;&amp;ms&lt;=9473)q=925;
-  else if(ms&gt;=10001&amp;&amp;ms&lt;10589)q=1000;
- }
- return q;
-}
-function recommendTier(group,map,ms){
- if(!ms||!skillOK)return;
- const families=new Map();
- for(const r of group){
-  const key=r.zone+&#x27;|&#x27;+r.gem;
-  if(!families.has(key))families.set(key,[]);
-  families.get(key).push({r,a:computeCycle(r,ms,4,skillInput())});
- }
- for(const rows of families.values()){
-  const passes=rows.filter(x=&gt;x.a.ok);
-  const ok=passes.sort((x,y)=&gt;x.r.count-y.r.count||area(x.r)-area(y.r))[0];
-  for(const {r,a} of rows){
-   if(!a.ok)map.delete(r.id);
-   if(a.ok)map.set(r.id,(ok.r===r?&#x27;本组合最低可用容量 · &#x27;:&#x27;&#x27;)+whyCycle(a));
+function limitMS(r,s){
+ const colors=Object.keys(r.amounts).filter(g=&gt;r.amounts[g]&gt;0);
+ const floor=Math.max(1,s.flatMS||0);
+ const ceiling=s.boostMS||Math.max(floor,...colors.map(g=&gt;60*strength(g)+1));
+ const k=[2,6,7,8][s.level]; // twice the speed multiplier
+ for(let m=ceiling;m&gt;=floor;){
+  const a=computeCycle(r,m,0,s);
+  if(a.ok)return m;
+  let first=floor;
+  for(const g of colors){
+   first=Math.max(first,intervalStart(g,m));
+   if(s.level&amp;&amp;!s.boostMS){
+    const b=intervalStart(g,a.high);
+    first=Math.max(first,Math.ceil((2*b+(k-2)*(s.flatMS||0))/k));
+   }
   }
+  m=first-1;
  }
+ return 0;
 }
+function limitText(r,s){
+ const m=limitMS(r,s);
+ if(!m)return &#x27;当前参数下无合格矿速&#x27;;
+ return m===s.boostMS?&#x27;通过至 &#x27;+m.toLocaleString(&#x27;en-US&#x27;)+&#x27; MS（实测爆发边界）&#x27;:&#x27;矿速上限 &#x27;+m.toLocaleString(&#x27;en-US&#x27;)+&#x27; MS&#x27;;
+}
+function marginText(r,a){
+ const n=r.count-a.minimum;
+ return (a.ok?&#x27;容量通过 · 余 &#x27;:&#x27;容量不足 · 缺 &#x27;)+Math.abs(n).toLocaleString(&#x27;en-US&#x27;)+&#x27; 格&#x27;;
+}
+function fromQuery(q){
+ const raw=Object.fromEntries(Object.entries(skillDefaults).map(([k,v])=&gt;[k,typeof v===&#x27;boolean&#x27;?(q.has(k)?q.get(k)===&#x27;1&#x27;:v):Number(q.get(k)??v)]));
+ return skillFrom(raw);
+}
+return {strength,ticksAt,skillDefaults,referenceSkill,skillFrom,ability,validSkill,needFor,computeCycle,limitMS,limitText,marginText,fromQuery};
+})();
 </code></pre></details><details><summary>数值函数、冲突与多人分配 · engine.cjs</summary><pre><code>&#x27;use strict&#x27;;
 const snapshot=require(&#x27;./snapshot.json&#x27;),window={exposure:snapshot.exposure,CRIndex:snapshot.index};
 const catalogue=snapshot.routes,byId=new Map(catalogue.map(r=&gt;[r.id,r]));
@@ -291,18 +296,105 @@ return {ids,codes,conflict}})();
 let current,skillOK=true;
 const speed=()=&gt;current.ms,skillInput=()=&gt;current.skill,setProfile=p=&gt;{current=p};
 const area=r=&gt;r.width*r.depth;
+&#x27;use strict&#x27;;
+window.RouteFit=(()=&gt;{
 const strength=g=&gt;g===&#x27;Ruby&#x27;?2500:g===&#x27;Topaz&#x27;?3500:3000;
-const bpCount=r=&gt;[&#x27;Jade&#x27;,&#x27;Amethyst&#x27;,&#x27;Amber&#x27;,&#x27;Sapphire&#x27;].reduce((n,g)=&gt;n+(r.amounts[g]||0),0);
-const volume=r=&gt;area(r)*r.height;
-const npc={Topaz:2.56,Ruby:1.536,Jade:2.048,Amber:2.048,Sapphire:2.048,Amethyst:2.048};
-const referenceSkill={level:3,tank:10,hunt:10,sky:true,delay:0,boostMS:0,realCD:0,flatMS:0,spread:0};
-const teamFields=[&#x27;Topaz&#x27;,&#x27;Ruby&#x27;,&#x27;Jade&#x27;,&#x27;Amber&#x27;,&#x27;Sapphire&#x27;,&#x27;Amethyst&#x27;];
 function ticksAt(g,ms){
   const h=strength(g);
   if(ms&gt;60*h)return 1;
   return Math.max(4,Math.floor((60*h+ms)/(2*ms)));
 }
+const skillDefaults={boostOn:true,core:true,blue:true,tank:&#x27;10&#x27;,hunt:&#x27;10&#x27;,sky:true,delay:&#x27;&#x27;,boostMS:&#x27;&#x27;,realCD:&#x27;&#x27;,flatMS:&#x27;&#x27;,gemSpread:&#x27;&#x27;};
+const referenceSkill={level:3,tank:10,hunt:10,sky:true,delay:0,boostMS:0,realCD:0,flatMS:0,spread:0};
+function ability(ms,s){
+ const duration=[0,10,15,20][s.level];
+ const cooldown=s.realCD||120*(1-s.tank/100)*(1-s.hunt/100)*(s.sky ? .8 : 1);
+ const cycle=cooldown+s.delay;
+ return {duration,cooldown,cycle,u:duration/cycle,high:duration?(s.boostMS||Math.floor(ms+(ms-(s.flatMS||0))*[0,2,2.5,3][s.level])):ms};
+}
+function validSkill(s,ms){
+ return [0,1,2,3].includes(s.level)&amp;&amp;[0,2,4,6,10].includes(s.tank)&amp;&amp;Number.isInteger(s.hunt)&amp;&amp;s.hunt&gt;=0&amp;&amp;s.hunt&lt;=10&amp;&amp;
+ Number.isSafeInteger(s.flatMS)&amp;&amp;s.flatMS&gt;=0&amp;&amp;(!ms||s.flatMS&lt;=ms)&amp;&amp;s.spread&gt;=0&amp;&amp;s.spread&lt;=10000&amp;&amp;s.delay&gt;=0&amp;&amp;s.delay&lt;=3600&amp;&amp;Number.isSafeInteger(s.boostMS)&amp;&amp;s.boostMS&lt;=9999999999&amp;&amp;(!s.boostMS||s.boostMS&gt;=ms)&amp;&amp;
+ (!s.realCD||s.realCD&gt;=20&amp;&amp;s.realCD&lt;=3600);
+}
+function needFor(g,ms,_d,s){
+ const a=ability(ms,s),t=ticksAt(g,ms),f=ticksAt(g,a.high);
+ const target=(6000+t)*((1-a.u)/t+a.u/f)*(1+(s.spread||0)/100);
+ return Math.floor(target+1e-9)+1;
+}
+function computeCycle(r,ms,d,s){
+ const a=ability(ms,s),factor=1+(s.spread||0)/100;
+ let normal=0,boost=0,longest=0;
+ const colors=Object.entries(r.amounts).filter(([,n])=&gt;n&gt;0);
+ for(const [g,n] of colors){
+  const t=ticksAt(g,ms);
+  normal+=n*t/20;boost+=n*ticksAt(g,a.high)/20;
+  longest=Math.max(longest,t);
+ }
+ const window=300+longest/20;
+ const slow=normal/factor,fast=boost/factor;
+ const ideal=1/((1-a.u)/slow+a.u/fast);
+ const capacity=ideal/window,minimum=Math.floor(r.count/capacity+1e-9)+1;
+ const ok=r.count&gt;=minimum;
+ // A warp costs d normal manual hits. Extra breaks shorten mining only.
+ const transfer=normal*d*r.hops/r.count;
+ const lap=1/((1-a.u)/(slow+transfer)+a.u/(fast+transfer));
+ const period=Math.max(lap,window);
+ return {lap,period,wait:period-lap,capacity,ideal,margin:ideal-window,ok,normal,boost,transfer,
+  u:a.u,high:a.high,cycle:a.cycle,spread:s.spread||0,
+  minimum,mixed:colors.length&gt;1};
+}
+function skillFrom(raw){
+ const spread=raw.gemSpread;
+ return raw.boostOn?{...raw,spread,flatMS:raw.boostMS?0:raw.flatMS,level:1+Number(raw.core)+Number(raw.blue)}:{...referenceSkill,level:0,spread};
+}
+// Descend through intervals where every normal and boosted tick count is fixed.
+// The refresh guard changes at tick boundaries too. Do not assume monotonicity.
+function intervalStart(g,ms){
+ const t=ticksAt(g,ms),h=60*strength(g);
+ return t===1?h+1:Math.floor(h/(2*t+1))+1;
+}
+function limitMS(r,s){
+ const colors=Object.keys(r.amounts).filter(g=&gt;r.amounts[g]&gt;0);
+ const floor=Math.max(1,s.flatMS||0);
+ const ceiling=s.boostMS||Math.max(floor,...colors.map(g=&gt;60*strength(g)+1));
+ const k=[2,6,7,8][s.level]; // twice the speed multiplier
+ for(let m=ceiling;m&gt;=floor;){
+  const a=computeCycle(r,m,0,s);
+  if(a.ok)return m;
+  let first=floor;
+  for(const g of colors){
+   first=Math.max(first,intervalStart(g,m));
+   if(s.level&amp;&amp;!s.boostMS){
+    const b=intervalStart(g,a.high);
+    first=Math.max(first,Math.ceil((2*b+(k-2)*(s.flatMS||0))/k));
+   }
+  }
+  m=first-1;
+ }
+ return 0;
+}
+function limitText(r,s){
+ const m=limitMS(r,s);
+ if(!m)return &#x27;当前参数下无合格矿速&#x27;;
+ return m===s.boostMS?&#x27;通过至 &#x27;+m.toLocaleString(&#x27;en-US&#x27;)+&#x27; MS（实测爆发边界）&#x27;:&#x27;矿速上限 &#x27;+m.toLocaleString(&#x27;en-US&#x27;)+&#x27; MS&#x27;;
+}
+function marginText(r,a){
+ const n=r.count-a.minimum;
+ return (a.ok?&#x27;容量通过 · 余 &#x27;:&#x27;容量不足 · 缺 &#x27;)+Math.abs(n).toLocaleString(&#x27;en-US&#x27;)+&#x27; 格&#x27;;
+}
+function fromQuery(q){
+ const raw=Object.fromEntries(Object.entries(skillDefaults).map(([k,v])=&gt;[k,typeof v===&#x27;boolean&#x27;?(q.has(k)?q.get(k)===&#x27;1&#x27;:v):Number(q.get(k)??v)]));
+ return skillFrom(raw);
+}
+return {strength,ticksAt,skillDefaults,referenceSkill,skillFrom,ability,validSkill,needFor,computeCycle,limitMS,limitText,marginText,fromQuery};
+})();
 
+const {strength,ticksAt,referenceSkill,ability,validSkill,needFor,computeCycle,limitMS}=window.RouteFit;
+const bpCount=r=&gt;[&#x27;Jade&#x27;,&#x27;Amethyst&#x27;,&#x27;Amber&#x27;,&#x27;Sapphire&#x27;].reduce((n,g)=&gt;n+(r.amounts[g]||0),0);
+const volume=r=&gt;area(r)*r.height;
+const npc={Topaz:2.56,Ruby:1.536,Jade:2.048,Amber:2.048,Sapphire:2.048,Amethyst:2.048};
+const teamFields=[&#x27;Topaz&#x27;,&#x27;Ruby&#x27;,&#x27;Jade&#x27;,&#x27;Amber&#x27;,&#x27;Sapphire&#x27;,&#x27;Amethyst&#x27;];
 function valueRate(r){
  const cycle=computeCycle(r,speed()||11000,4,skillOK?skillInput():referenceSkill);
  return Object.entries(r.amounts).reduce((v,[g,n])=&gt;v+n*Math.max(npc[g],g===&#x27;Topaz&#x27;||g===&#x27;Ruby&#x27;?2.5:2.8),0)/cycle.period;
@@ -319,96 +411,16 @@ function balance(r){
  const [x,y]=contact(r),shape=-.13*Math.log(area(r)/3096)-.04*Math.log(r.height/33)-.30*Math.log(x)-.10*Math.log(y);
  const hops=Math.log((r.count/r.hops)/34);
  const keep=Math.log(Math.max(.01,Math.min(...r.history.split(&#x27;/&#x27;).map(Number))/r.count));
- if(!r.bands)return shape+.30*hops+1.5*keep;
+ if(!r.isMixed)return shape+.30*hops+1.5*keep;
  return shape+.16*hops+1.5*keep+.90*Math.log(relativeValue(r));
 }
 
-const budgets={Ruby:[[11,825],[10,875],[9,925],[8,1050],[7,1150],[6,1250]],
- Topaz:[[16,625],[13,750],[12,850],[11,900],[10,925],[9,1000]],
- other:[[13,750],[11,825],[10,875],[9,1000],[8,1050]]};
-function quota(g,t){
- const rows=budgets[g]||budgets.other;
- const match=rows.find(([n])=&gt;t&gt;=n);
- return match?match[1]:rows.at(-1)[1]*rows.at(-1)[0]/t;
-}
 function evaluateMF(r,ms,prices,d,skill){
  const cycle=computeCycle(r,ms,d,skill);
  const value=Object.entries(r.amounts).reduce((v,[g,n])=&gt;v+n*prices[g],0);
  const [x,y]=contact(r),keep=Math.min(...r.history.split(&#x27;/&#x27;).map(Number))/r.count;
  const space=.13*Math.log(area(r)/3096)+.04*Math.log(r.height/33)+.30*Math.log(x)+.10*Math.log(y)-1.5*Math.log(Math.max(.01,keep));
  return {r,...cycle,rate:value/cycle.period,space};
-}
-
-function ability(ms,s){
- const duration=[0,10,15,20][s.level];
- const cooldown=s.realCD||120*(1-s.tank/100)*(1-s.hunt/100)*(s.sky ? .8 : 1);
- const cycle=cooldown+s.delay;
- return {duration,cooldown,cycle,u:duration/cycle,high:duration?(s.boostMS||Math.floor(ms+(ms-(s.flatMS||0))*[0,2,2.5,3][s.level])):ms};
-}
-function validSkill(s,ms){
- return [0,1,2,3].includes(s.level)&amp;&amp;[0,2,4,6,10].includes(s.tank)&amp;&amp;Number.isInteger(s.hunt)&amp;&amp;s.hunt&gt;=0&amp;&amp;s.hunt&lt;=10&amp;&amp;
- Number.isSafeInteger(s.flatMS)&amp;&amp;s.flatMS&gt;=0&amp;&amp;(!ms||s.flatMS&lt;=ms)&amp;&amp;s.spread&gt;=0&amp;&amp;s.spread&lt;=10000&amp;&amp;s.delay&gt;=0&amp;&amp;s.delay&lt;=3600&amp;&amp;Number.isSafeInteger(s.boostMS)&amp;&amp;s.boostMS&lt;=9999999999&amp;&amp;(!s.boostMS||s.boostMS&gt;=ms)&amp;&amp;
- (!s.realCD||s.realCD&gt;=20&amp;&amp;s.realCD&lt;=3600);
-}
-
-function needFor(g,ms,_d,s){
- const a=ability(ms,s),t=ticksAt(g,ms),f=ticksAt(g,a.high);
- const target=(6000+t)*((1-a.u)/t+a.u/f)*(1+(s.spread||0)/100);
- return Math.floor(target+1e-9)+1;
-}
-function computeCycle(r,ms,d,s){
- const a=ability(ms,s),factor=1+(s.spread||0)/100;
- let normal=0,boost=0,longest=0,c=0;
- const colors=Object.entries(r.amounts).filter(([,n])=&gt;n&gt;0);
- for(const [g,n] of colors){
-  const t=ticksAt(g,ms);
-  normal+=n*t/20;boost+=n*ticksAt(g,a.high)/20;
-  longest=Math.max(longest,t);
-  c+=n/tierFloor(g,ms,r.zone); // display-only comparison to the historical table
- }
- const window=300+longest/20;
- const slow=normal/factor,fast=boost/factor;
- const ideal=1/((1-a.u)/slow+a.u/fast);
- const capacity=ideal/window,minimum=Math.floor(r.count/capacity+1e-9)+1;
- const ok=r.count&gt;=minimum;
- // A warp costs d normal manual hits. Extra breaks shorten mining only.
- const transfer=normal*d*r.hops/r.count;
- const lap=1/((1-a.u)/(slow+transfer)+a.u/(fast+transfer));
- const period=Math.max(lap,window);
- return {lap,period,wait:period-lap,c,capacity,ideal,margin:ideal-window,ok,normal,boost,transfer,
-  u:a.u,high:a.high,cycle:a.cycle,downgrade:ok&amp;&amp;c&lt;1-1e-10,spread:s.spread||0,
-  minimum,mixed:colors.length&gt;1};
-}
-function whyCycle(a){
- const floor=(a.mixed?&#x27;按本线配比折算，&#x27;:&#x27;&#x27;)+&#x27;至少 &#x27;+fmt(a.minimum)+&#x27; 格。&#x27;;
- const note=a.ok?&#x27;满效率平均余量 &#x27;+a.margin.toFixed(2)+&#x27; 秒。&#x27;:&#x27;未超过满效率下限，实际可能等刷新。&#x27;;
- return (a.downgrade?&#x27;低于原档参考量，仍可试用。&#x27;:&#x27;&#x27;)+floor+note+(a.spread?&#x27;有效连锁按 &#x27;+a.spread+&#x27;% 估计。&#x27;:&#x27;&#x27;);
-}
-
-
-
-function tierFloor(g,ms,zone){
- const t=ticksAt(g,ms);
- let q=quota(g,t);
- if(g===&#x27;Topaz&#x27;){
-  if(ms&gt;=11539)q=Math.max(q,1000);
-  else if(ms&gt;=10589)q=925;
-  else if(ms&gt;=10001)q=900;
-  else if(ms&gt;=8824)q=850;
-  else if(ms&gt;=8572)q=775;
-  else if(ms&gt;=7895)q=750;
-  else if(ms&lt;=7142)q=625;
- }else if(g!==&#x27;Ruby&#x27;){
-  if(zone===&#x27;CH&#x27;){
-   if(ms&gt;=10589)q=Math.max(q,1025);
-   else if(ms&gt;=9474)q=1000;
-   else if(ms&gt;=8572)q=925;
-   else if(ms&gt;=7827)q=825;
-   else if(ms&gt;=7201)q=775;
-  }else if(ms&gt;=8824&amp;&amp;ms&lt;=9473)q=925;
-  else if(ms&gt;=10001&amp;&amp;ms&lt;10589)q=1000;
- }
- return q;
 }
 
 function crc16(bytes){
@@ -461,7 +473,7 @@ function decodeTeam(text){
 function optionsFor(p,avoid){
  const busy=[...new Set(avoid)];
  return catalogue.filter(r=&gt;r.zone===&#x27;MF&#x27;&amp;&amp;Object.keys(r.amounts).every(g=&gt;!(p.exclude&amp;(1&lt;&lt;teamFields.indexOf(g))))&amp;&amp;
- (p.kind===&#x27;all&#x27;||(p.kind===&#x27;mix&#x27;)===!!r.bands)&amp;&amp;(!p.maxArea||area(r)&lt;=p.maxArea)&amp;&amp;(!p.maxHops||r.hops&lt;=p.maxHops)&amp;&amp;
+ (p.kind===&#x27;all&#x27;||(p.kind===&#x27;mix&#x27;)===!!r.isMixed)&amp;&amp;(!p.maxArea||area(r)&lt;=p.maxArea)&amp;&amp;(!p.maxHops||r.hops&lt;=p.maxHops)&amp;&amp;
  100*bpCount(r)&gt;=p.minBP*r.count&amp;&amp;busy.every(id=&gt;!Duo.conflict(id,r.id))).map(r=&gt;evaluateMF(r,p.ms,p.prices,p.d,p.skill));
 }
 // Exact assignment over the published routes. Never materialize a Cartesian product.
@@ -562,7 +574,7 @@ function partySearch(players,cap=10){
  return result;
 }
 
-module.exports={catalogue,byId,npc,referenceSkill,decodeTeam,encodeTeam,optionsFor,partySearch,computeCycle,contact,balance,valueRate,relativeValue,setProfile,Duo};
+module.exports={limitMS,catalogue,byId,npc,referenceSkill,decodeTeam,encodeTeam,optionsFor,partySearch,computeCycle,contact,balance,valueRate,relativeValue,setProfile,Duo};
 
 // BZ sales only. Flipper removes 0.125 percentage points per level before the multiplier.
 function bzTaxPercent(mode,level){

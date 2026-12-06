@@ -833,3 +833,5 @@ body .top nav a.repoLink:hover,body .top nav a.repoLink:focus-visible{background
  body header.shell.top{height:auto;min-height:59px;flex-wrap:wrap;padding-block:9px;row-gap:6px}
  body header.shell.top nav{margin-left:auto;gap:10px}
 }
+
+.terminal .card>.fitStatus{display:block;font-size:13px;line-height:1.5;margin:4px 0 0}.terminal .fitStatus.pass{color:#87e6c4}.terminal .fitStatus.fail{color:#ffc680}

@@ -47,7 +47,7 @@ function describe(pair){
   const lines=[];
   if(n)lines.push(`共享 <b>${n} 格</b>（整块 ${left.full}，板 ${n-left.full}），占厅内这条的 <b>${pct(n,a.count)}</b>，占候选的 <b>${pct(n,b.count)}</b>。`);
   else lines.push('共享矿格 0。');
-  if(n&&(a.bands||b.bands))lines.push('重合矿种 '+Object.entries(left.amounts).map(([g,q])=>g+' '+q).join('、')+'。');
+  if(n&&(a.isMixed||b.isMixed))lines.push('重合矿种 '+Object.entries(left.amounts).map(([g,q])=>g+' '+q).join('、')+'。');
   if(left.veins)lines.push('共同涉及 '+left.veins+' 条矿脉。');
   if(left.pads)lines.push('共用 '+left.pads+' 个主平台。');
   if(pair.blocked)lines.push('存在平台干扰，展开查看站号。');
@@ -129,7 +129,7 @@ function render(){
     }
   }
   const filter=$('gem').value;
-  const candidates=sorted.filter(r=>Duo.allows(r.id)&&!members.includes(r)&&(!filter||(filter==='mix'?!!r.bands:filter==='single'?!r.bands:!!r.amounts[filter]))).map(r=>{
+  const candidates=sorted.filter(r=>Duo.allows(r.id)&&!members.includes(r)&&(!filter||(filter==='mix'?!!r.isMixed:filter==='single'?!r.isMixed:!!r.amounts[filter]))).map(r=>{
     const checks=members.map(a=>compare(a,r));
     return {r,checks,safe:checks.every(p=>p.safe),largest:Math.max(...checks.map(p=>p.left.count))};
   });
@@ -146,7 +146,7 @@ function render(){
   drawMap(other);
   $('summary').textContent='厅内 '+members.length+' 条 · '+(other?'地图对照 '+label(other):'当前筛选没有候选，可切换分类或宝石。');
   $('matches').innerHTML=list.map(({r,checks,safe})=>`<article class="candidate ${focus===r.id?'focused':''}">
-    <h3>${label(r)}</h3>${RouteCards.composition(r,true)}<small>${r.tiers} · MS ${r.low}–${r.high}</small>
+    <h3>${label(r)}</h3>${RouteCards.composition(r,true)}<small>默认满技能、含 Sky Mall · ${RouteFit.limitText(r,RouteFit.referenceSkill)}</small>
     <details><summary>${place(r)} · 坐标范围</summary>${locationInfo(r)}</details>
     ${checks.map(describe).join('')}
     <div class="rowLinks"><button class="outline" data-map="${r.id}">地图对照 ↑</button>

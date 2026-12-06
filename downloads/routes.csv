@@ -1,253 +1,243 @@
-﻿路线,区域,装备,矿速下限,矿速上限,矿种数量,每圈,跳数,格每跳,每百格跳数,每千格面积矿量,X宽,Z深,预估容量比
-R4_MF_Amber_750,MF,T0,6667,7200,Amber 759,759,33,23.0,4.35,41.73,129,141,
-R4_MF_Amber_825,MF,T1、T2、T3,7827,8571,Amber 832,832,38,21.89,4.57,44.48,129,145,
-R4_MF_Amber_875,MF,T4,8572,9473,Amber 883,883,43,20.53,4.87,47.21,129,145,
-R4_MF_Amethyst_750,MF,T0,6667,7200,Amethyst 755,755,35,21.57,4.64,35.23,188,114,
-R4_MF_Amethyst_825,MF,T1、T2、T3,7827,8571,Amethyst 833,833,38,21.92,4.56,28.7,215,135,
-R4_MF_Amethyst_875,MF,T4,8572,9473,Amethyst 883,883,44,20.07,4.98,36.02,193,127,
-R4_MF_Jade_750,MF,T0,6667,7200,Jade 758,758,34,22.29,4.49,44.46,110,155,
-R4_MF_Jade_825,MF,T1、T2、T3,7827,8571,Jade 835,835,35,23.86,4.19,32.09,177,147,
-R4_MF_Jade_875,MF,T4,8572,9473,Jade 883,883,38,23.24,4.3,33.71,177,148,
-R4_MF_Ruby_825,MF,T0,6522,7142,Ruby 833,833,25,33.32,3.0,96.7,73,118,
-R4_MF_Ruby_875,MF,过渡档,7143,7894,Ruby 883,883,28,31.54,3.17,104.27,73,116,
-R4_MF_Ruby_925,MF,T1、T2、T3、T4,7895,8823,Ruby 931,931,29,32.1,3.11,108.08,73,118,
-R4_MF_Ruby_1000,MF,过渡档,7895,8823,Ruby 1006,1006,32,31.44,3.18,110.25,73,125,
-R4_MF_Ruby_1050,MF,T5、T6,8824,10000,Ruby 1058,1058,35,30.23,3.31,124.94,73,116,
-R4_MF_Ruby_1150,MF,T7、T8、T9,10001,11538,Ruby 1159,1159,32,36.22,2.76,77.02,101,149,
-R4_MF_Ruby_1250,MF,极限,11539,13636,Ruby 1270,1270,38,33.42,2.99,84.39,101,149,
-R4_MF_Sapphire_750,MF,T0,6667,7200,Sapphire 758,758,35,21.66,4.62,38.66,129,152,
-R4_MF_Sapphire_825,MF,T1、T2、T3,7827,8571,Sapphire 834,834,39,21.38,4.68,35.32,144,164,
-R4_MF_Sapphire_875,MF,T4,8572,9473,Sapphire 879,879,42,20.93,4.78,37.22,144,164,
-R4_MF_Topaz_625,MF,T0,6667,7142,Topaz 641,641,17,37.71,2.65,206.24,42,74,
-R4_MF_Topaz_750,MF,T1、T2、T3,7895,8571,Topaz 759,759,20,37.95,2.64,194.62,50,78,
-R4_MF_Topaz_775,MF,T4,8572,8823,Topaz 786,786,21,37.43,2.67,201.54,50,78,
-R4_MF_Topaz_850,MF,T5、T6,8824,9473,Topaz 858,858,23,37.3,2.68,220.0,50,78,
-R4_MF_Topaz_900,MF,T7,10001,10588,Topaz 908,908,25,36.32,2.75,242.13,50,75,
-R4_MF_Topaz_925,MF,T8、T9,10589,11538,Topaz 940,940,26,36.15,2.77,241.03,50,78,
-R4_MF_Topaz_1000,MF,极限,11539,12000,Topaz 1008,1008,28,36.0,2.78,258.46,50,78,
-R4_CH_Amber_750,CH,T0,6667,7200,Amber 780,780,19,41.05,2.44,322.45,59,41,
-R4_CH_Amber_825,CH,T1、T2、T3、T4,7201,8571,Amber 856,856,21,40.76,2.45,353.87,59,41,
-R4_CH_Amber_875,CH,过渡档,7827,8571,Amber 889,889,20,44.45,2.25,334.84,59,45,
-R4_CH_Amber_925,CH,T5、T6,7827,9473,Amber 935,935,21,44.52,2.25,352.17,59,45,
-R4_CH_Amber_1000,CH,T7、T8,9474,10588,Amber 1011,1011,24,42.12,2.37,398.5,59,43,
-R4_CH_Amber_1050,CH,T9、极限,10589,12000,Amber 1071,1071,25,42.84,2.33,396.67,60,45,
-R4_CH_Amethyst_750,CH,T0,6667,7200,Amethyst 767,767,18,42.61,2.35,292.3,41,64,
-R4_CH_Amethyst_825,CH,T1、T2、T3、T4,7201,8571,Amethyst 847,847,19,44.58,2.24,298.77,45,63,
-R4_CH_Amethyst_875,CH,过渡档,7827,8571,Amethyst 883,883,20,44.15,2.27,331.33,65,41,
-R4_CH_Amethyst_925,CH,T5、T6,7827,9473,Amethyst 933,933,20,46.65,2.14,309.45,45,67,
-R4_CH_Amethyst_1000,CH,T7、T8,9474,10588,Amethyst 1009,1009,22,45.86,2.18,334.66,45,67,
-R4_CH_Amethyst_1050,CH,T9、极限,10589,12000,Amethyst 1058,1058,24,44.08,2.27,350.91,45,67,
-R4_CH_Jade_750,CH,T0,6667,7200,Jade 770,770,18,42.78,2.34,310.61,37,67,
-R4_CH_Jade_825,CH,T1、T2、T3、T4,7201,8571,Jade 850,850,19,44.74,2.24,433.45,37,53,
-R4_CH_Jade_875,CH,过渡档,7827,8571,Jade 892,892,21,42.48,2.35,341.37,39,67,
-R4_CH_Jade_925,CH,T5、T6,7827,9473,Jade 941,941,22,42.77,2.34,305.32,46,67,
-R4_CH_Jade_1000,CH,T7、T8,9474,10588,Jade 1009,1009,24,42.04,2.38,327.38,46,67,
-R4_CH_Jade_1050,CH,T9、极限,10589,12000,Jade 1076,1076,26,41.38,2.42,349.12,46,67,
-R4_CH_Sapphire_750,CH,T0,6667,7200,Sapphire 769,769,17,45.24,2.21,259.1,56,53,
-R4_CH_Sapphire_825,CH,T1、T2、T3、T4,7201,8571,Sapphire 833,833,20,41.65,2.4,289.24,60,48,
-R4_CH_Sapphire_875,CH,过渡档,7827,8571,Sapphire 886,886,21,42.19,2.37,261.2,64,53,
-R4_CH_Sapphire_925,CH,T5、T6,7827,9473,Sapphire 952,952,21,45.33,2.21,252.99,71,53,
-R4_CH_Sapphire_1000,CH,T7、T8,9474,10588,Sapphire 1008,1008,26,38.77,2.58,373.33,50,54,
-R4_CH_Sapphire_1050,CH,T9、极限,10589,12000,Sapphire 1073,1073,26,41.27,2.42,302.17,67,53,
-Topaz_R3_930,MF,T8、T9,10589,11538,Topaz 952,952,28,34.0,2.94,307.49,43,72,
-Topaz_R3_1000,MF,极限,11539,12000,Topaz 1014,1014,33,30.73,3.25,335.32,42,72,
-MX_Ruby_Topaz_0,MF,T0,6667,7142,Ruby 299 / Topaz 403,702,17,41.29,2.42,373.4,47,40,1.0072
-MX_Ruby_Topaz_1,MF,T1–T3,7895,8571,Ruby 361 / Topaz 463,824,21,39.24,2.55,398.45,47,44,1.0076
-MX_Ruby_Topaz_4,MF,T4,8572,8823,Ruby 353 / Topaz 484,837,20,41.85,2.39,378.9,47,47,1.0061
-MX_Ruby_Topaz_5,MF,T5–T6,8824,9473,Ruby 374 / Topaz 553,927,24,38.62,2.59,419.65,47,47,1.0068
-MX_Ruby_Topaz_7,MF,T7,10001,10588,Ruby 416 / Topaz 580,996,26,38.31,2.61,450.88,47,47,1.0062
-MX_Ruby_Topaz_8,MF,T8–T9,10589,11538,Ruby 407 / Topaz 604,1011,26,38.88,2.57,448.14,48,47,1.0069
-MX_Ruby_Topaz_10,MF,极限毕业,11539,12000,Ruby 436 / Topaz 660,1096,31,35.35,2.83,485.82,48,47,1.0088
-MX_Ruby_Topaz_Jade_0,MF,T0,6667,7142,Ruby 88 / Topaz 508 / Jade 66,662,18,36.78,2.72,337.58,37,53,1.0075
-MX_Ruby_Topaz_Jade_1,MF,T1–T3,7895,8571,Ruby 180 / Topaz 537 / Jade 81,798,22,36.27,2.76,351.85,42,54,1.0088
-MX_Ruby_Topaz_Jade_4,MF,T4,8572,8823,Ruby 187 / Topaz 553 / Jade 82,822,23,35.74,2.8,354.01,43,54,1.0094
-MX_Ruby_Topaz_Jade_5,MF,T5–T6,8824,9473,Ruby 242 / Topaz 584 / Jade 82,908,26,34.92,2.86,391.04,43,54,1.0062
-MX_Ruby_Topaz_Jade_7,MF,T7,10001,10588,Ruby 266 / Topaz 619 / Jade 87,972,28,34.71,2.88,367.35,49,54,1.0061
-MX_Ruby_Topaz_Jade_8,MF,T8–T9,10589,11538,Ruby 314 / Topaz 604 / Jade 86,1004,29,34.62,2.89,379.44,49,54,1.0079
-MX_Ruby_Topaz_Jade_10,MF,极限毕业,11539,12000,Ruby 314 / Topaz 657 / Jade 103,1074,32,33.56,2.98,405.9,49,54,1.0063
-MX_Ruby_Topaz_Amber_0,MF,T0,6667,7142,Ruby 124 / Topaz 481 / Amber 67,672,19,35.37,2.83,345.15,33,59,1.0092
-MX_Ruby_Topaz_Amber_1,MF,T1–T3,7895,8571,Ruby 120 / Topaz 569 / Amber 97,786,24,32.75,3.05,391.82,34,59,1.006
-MX_Ruby_Topaz_Amber_4,MF,T4,8572,8823,Ruby 121 / Topaz 599 / Amber 90,810,24,33.75,2.96,361.28,38,59,1.0066
-MX_Ruby_Topaz_Amber_5,MF,T5–T6,8824,9473,Ruby 309 / Topaz 534 / Amber 78,921,22,41.86,2.39,317.81,69,42,1.0068
-MX_Ruby_Topaz_Amber_7,MF,T7,10001,10588,Ruby 283 / Topaz 612 / Amber 82,977,24,40.71,2.46,343.17,73,39,1.0081
-MX_Ruby_Topaz_Amber_8,MF,T8–T9,10589,11538,Ruby 294 / Topaz 621 / Amber 84,999,24,41.62,2.4,322.26,50,62,1.007
-MX_Ruby_Topaz_Amber_10,MF,极限毕业,11539,12000,Ruby 379 / Topaz 619 / Amber 91,1089,29,37.55,2.66,375.78,69,42,1.0089
-MX_Ruby_Topaz_Sapphire_0,MF,T0,6667,7142,Ruby 176 / Topaz 348 / Sapphire 177,701,21,33.38,3.0,408.51,39,44,1.0061
-MX_Ruby_Topaz_Sapphire_1,MF,T1–T3,7895,8571,Ruby 204 / Topaz 395 / Sapphire 214,813,25,32.52,3.08,420.81,42,46,1.0066
-MX_Ruby_Topaz_Sapphire_4,MF,T4,8572,8823,Ruby 239 / Topaz 394 / Sapphire 211,844,27,31.26,3.2,436.85,42,46,1.0079
-MX_Ruby_Topaz_Sapphire_5,MF,T5–T6,8824,9473,Ruby 220 / Topaz 461 / Sapphire 237,918,31,29.61,3.38,446.06,42,49,1.0081
-MX_Ruby_Topaz_Sapphire_7,MF,T7,10001,10588,Ruby 302 / Topaz 497 / Sapphire 192,991,27,36.7,2.72,346.99,42,68,1.0068
-MX_Ruby_Topaz_Amethyst_0,MF,T0,6667,7142,Ruby 288 / Topaz 360 / Amethyst 62,710,15,47.33,2.11,369.02,52,37,1.0078
-MX_Ruby_Topaz_Amethyst_1,MF,T1–T3,7895,8571,Ruby 357 / Topaz 400 / Amethyst 73,830,19,43.68,2.29,431.39,52,37,1.0078
-MX_Ruby_Topaz_Amethyst_4,MF,T4,8572,8823,Ruby 356 / Topaz 406 / Amethyst 86,848,20,42.4,2.36,440.75,52,37,1.007
-MX_Ruby_Topaz_Amethyst_5,MF,T5–T6,8824,9473,Ruby 419 / Topaz 437 / Amethyst 87,943,24,39.29,2.55,412.15,52,44,1.0072
-MX_Ruby_Topaz_Amethyst_7,MF,T7,10001,10588,Ruby 413 / Topaz 503 / Amethyst 88,1004,27,37.19,2.69,444.84,61,37,1.006
-MX_Ruby_Topaz_Amethyst_8,MF,T8–T9,10589,11538,Ruby 424 / Topaz 515 / Amethyst 86,1025,27,37.96,2.63,426.2,65,37,1.0074
-MX_Ruby_Topaz_Amethyst_10,MF,极限毕业,11539,12000,Ruby 499 / Topaz 496 / Amethyst 117,1112,33,33.7,2.97,486.01,52,44,1.0066
-MX_Ruby_Topaz_Jade_Sapphire_0,MF,T0,6667,7142,Ruby 108 / Topaz 445 / Jade 62 / Sapphire 62,677,20,33.85,2.95,175.94,37,104,1.0082
-MX_Ruby_Topaz_Jade_Sapphire_1,MF,T1–T3,7895,8571,Ruby 192 / Topaz 478 / Jade 65 / Sapphire 68,803,24,33.46,2.99,210.87,34,112,1.0061
-MX_Ruby_Topaz_Jade_Sapphire_4,MF,T4,8572,8823,Ruby 149 / Topaz 533 / Jade 71 / Sapphire 69,822,23,35.74,2.8,181.22,42,108,1.0088
-MX_Ruby_Topaz_Jade_Sapphire_5,MF,T5–T6,8824,9473,Ruby 194 / Topaz 558 / Jade 76 / Sapphire 80,908,27,33.63,2.97,200.18,42,108,1.0099
-MX_Ruby_Topaz_Jade_Sapphire_7,MF,T7,10001,10588,Ruby 173 / Topaz 647 / Jade 85 / Sapphire 82,987,29,34.03,2.94,228.47,40,108,1.0363
-MX_Ruby_Topaz_Jade_Sapphire_7,MF,T8–T9,10589,11538,Ruby 173 / Topaz 647 / Jade 85 / Sapphire 82,987,29,34.03,2.94,228.47,40,108,1.0089
-MX_Ruby_Topaz_Jade_Sapphire_10,MF,极限毕业,11539,12000,Ruby 147 / Topaz 725 / Jade 87 / Sapphire 85,1044,31,33.68,2.97,225.97,42,110,1.0064
-MX_Ruby_Topaz_Jade_Amethyst_0,MF,T0,6667,7142,Ruby 135 / Topaz 424 / Jade 61 / Amethyst 63,683,21,32.52,3.07,213.97,84,38,1.0074
-MX_Ruby_Topaz_Jade_Amethyst_1,MF,T1–T3,7895,8571,Ruby 67 / Topaz 597 / Jade 78 / Amethyst 65,807,23,35.09,2.85,232.43,112,31,1.0418
-MX_Ruby_Topaz_Jade_Amethyst_1,MF,T4,8572,8823,Ruby 67 / Topaz 597 / Jade 78 / Amethyst 65,807,23,35.09,2.85,232.43,112,31,1.0062
-MX_Ruby_Topaz_Jade_Amethyst_5,MF,T5–T6,8824,9473,Ruby 84 / Topaz 652 / Jade 74 / Amethyst 74,884,25,35.36,2.83,209.78,98,43,1.0071
-MX_Ruby_Topaz_Jade_Amethyst_7,MF,T7,10001,10588,Ruby 184 / Topaz 618 / Jade 80 / Amethyst 80,962,30,32.07,3.12,238.59,84,48,1.0067
-MX_Ruby_Topaz_Jade_Amethyst_8,MF,T8–T9,10589,11538,Ruby 186 / Topaz 637 / Jade 82 / Amethyst 82,987,31,31.84,3.14,244.79,84,48,1.0066
-MX_Ruby_Topaz_Jade_Amethyst_10,MF,极限毕业,11539,12000,Ruby 200 / Topaz 684 / Jade 88 / Amethyst 88,1060,35,30.29,3.3,262.9,84,48,1.0116
-MX_Ruby_Topaz_Amber_Sapphire_0,MF,T0,6667,7142,Ruby 162 / Topaz 404 / Amber 62 / Sapphire 62,690,21,32.86,3.04,250.54,81,34,1.0081
-MX_Ruby_Topaz_Amber_Sapphire_1,MF,T1–T3,7895,8571,Ruby 80 / Topaz 560 / Amber 77 / Sapphire 67,784,24,32.67,3.06,246.54,60,53,1.0077
-MX_Ruby_Topaz_Amber_Sapphire_4,MF,T4,8572,8823,Ruby 120 / Topaz 560 / Amber 68 / Sapphire 68,816,24,34.0,2.94,256.6,60,53,1.0077
-MX_Ruby_Topaz_Amber_Sapphire_5,MF,T5–T6,8824,9473,Ruby 342 / Topaz 434 / Amber 80 / Sapphire 77,933,30,31.1,3.22,296.19,70,45,1.006
-MX_Ruby_Topaz_Amber_Sapphire_7,MF,T7,10001,10588,Ruby 124 / Topaz 666 / Amber 80 / Sapphire 79,949,29,32.72,3.06,268.08,60,59,1.0068
-MX_Ruby_Topaz_Amber_Sapphire_8,MF,T8–T9,10589,11538,Ruby 143 / Topaz 672 / Amber 82 / Sapphire 82,979,29,33.76,2.96,230.03,56,76,1.007
-MX_Ruby_Topaz_Amber_Sapphire_10,MF,极限毕业,11539,12000,Ruby 129 / Topaz 738 / Amber 86 / Sapphire 87,1040,32,32.5,3.08,253.97,63,65,1.006
-MX_Ruby_Topaz_Amber_Amethyst_0,MF,T0,6667,7142,Ruby 106 / Topaz 445 / Amber 62 / Amethyst 63,676,21,32.19,3.11,223.54,54,56,1.0072
-MX_Ruby_Topaz_Amber_Amethyst_1,MF,T1–T3,7895,8571,Ruby 147 / Topaz 509 / Amber 71 / Amethyst 69,796,26,30.62,3.27,245.0,57,57,1.0073
-MX_Ruby_Topaz_Amber_Amethyst_4,MF,T4,8572,8823,Ruby 149 / Topaz 535 / Amber 69 / Amethyst 70,823,26,31.65,3.16,237.31,51,68,1.0103
-MX_Ruby_Topaz_Amber_Amethyst_5,MF,T5–T6,8824,9473,Ruby 192 / Topaz 565 / Amber 77 / Amethyst 76,910,29,31.38,3.19,232.14,70,56,1.013
-MX_Ruby_Topaz_Amber_Amethyst_8,MF,T8–T9,10589,11538,Ruby 197 / Topaz 626 / Amber 85 / Amethyst 83,991,32,30.97,3.23,248.37,70,57,1.0081
-MX_Ruby_Topaz_Amber_Amethyst_10,MF,极限毕业,11539,12000,Ruby 205 / Topaz 674 / Amber 88 / Amethyst 89,1056,35,30.17,3.31,250.36,74,57,1.0066
-MX_Topaz_Jade_0,MF,T0,6667,7142,Topaz 569 / Jade 72,641,19,33.74,2.96,308.62,67,31,1.0064
-MX_Topaz_Jade_1,MF,T1–T3,7895,8571,Topaz 676 / Jade 91,767,24,31.96,3.13,327.08,67,35,1.0116
-MX_Topaz_Jade_4,MF,T4,8572,8823,Topaz 693 / Jade 100,793,25,31.72,3.15,319.89,67,37,1.0085
-MX_Topaz_Jade_5,MF,T5–T6,8824,9473,Topaz 762 / Jade 102,864,28,30.86,3.24,322.39,67,40,1.0067
-MX_Topaz_Jade_7,MF,T7,10001,10588,Topaz 803 / Jade 117,920,31,29.68,3.37,343.28,67,40,1.0092
-MX_Topaz_Jade_8,MF,T8–T9,10589,11538,Topaz 814 / Jade 135,949,33,28.76,3.48,354.1,67,40,1.0086
-MX_Topaz_Jade_10,MF,极限毕业,11539,12000,Topaz 912 / Jade 99,1011,31,32.61,3.07,280.83,80,45,1.0063
-MX_Topaz_Amber_0,MF,T0,6667,7142,Topaz 469 / Amber 194,663,20,33.15,3.02,300.14,47,47,1.0091
-MX_Topaz_Amber_1,MF,T1–T3,7895,8571,Topaz 488 / Amber 295,783,24,32.62,3.07,301.5,49,53,1.0082
-MX_Topaz_Amber_4,MF,T4,8572,8823,Topaz 617 / Amber 184,801,23,34.83,2.87,275.16,41,71,1.0064
-MX_Topaz_Amber_5,MF,T5–T6,8824,9473,Topaz 668 / Amber 204,872,25,34.88,2.87,266.83,43,76,1.0064
-MX_Topaz_Amber_7,MF,T7,10001,10588,Topaz 676 / Amber 255,931,26,35.81,2.79,278.41,44,76,1.0061
-MX_Topaz_Amber_8,MF,T8–T9,10589,11538,Topaz 712 / Amber 249,961,28,34.32,2.91,287.38,44,76,1.0069
-MX_Topaz_Amber_10,MF,极限毕业,11539,12000,Topaz 750 / Amber 269,1019,30,33.97,2.94,289.49,44,80,1.0062
-MX_Topaz_Sapphire_0,MF,T0,6667,7142,Topaz 576 / Sapphire 65,641,20,32.05,3.12,327.04,49,40,1.0083
-MX_Topaz_Sapphire_1,MF,T1–T3,7895,8571,Topaz 560 / Sapphire 214,774,23,33.65,2.97,317.73,42,58,1.0061
-MX_Topaz_Sapphire_4,MF,T4,8572,8823,Topaz 588 / Sapphire 217,805,25,32.2,3.11,330.46,42,58,1.0067
-MX_Topaz_Sapphire_5,MF,T5–T6,8824,9473,Topaz 655 / Sapphire 218,873,30,29.1,3.44,358.37,42,58,1.0063
-MX_Topaz_Sapphire_7,MF,T7,10001,10588,Topaz 683 / Sapphire 248,931,33,28.21,3.54,363.39,42,61,1.0069
-MX_Topaz_Sapphire_8,MF,T8–T9,10589,11538,Topaz 714 / Sapphire 246,960,35,27.43,3.65,374.71,42,61,1.0062
-MX_Topaz_Amethyst_0,MF,T0,6667,7142,Topaz 579 / Amethyst 63,642,20,32.1,3.12,286.1,44,51,1.0104
-MX_Topaz_Amethyst_1,MF,T1–T3,7895,8571,Topaz 698 / Amethyst 64,762,24,31.75,3.15,312.3,40,61,1.0082
-MX_Topaz_Amethyst_5,MF,T5–T6,8824,9473,Topaz 789 / Amethyst 72,861,28,30.75,3.25,283.22,38,80,1.0061
-MX_Topaz_Amethyst_7,MF,T7,10001,10588,Topaz 863 / Amethyst 77,940,30,31.33,3.19,286.59,41,80,1.0359
-MX_Topaz_Amethyst_7,MF,T8–T9,10589,11538,Topaz 863 / Amethyst 77,940,30,31.33,3.19,286.59,41,80,1.0063
-MX_Topaz_Jade_Sapphire_0,MF,T0,6667,7142,Topaz 527 / Jade 63 / Sapphire 61,651,19,34.26,2.92,159.09,62,66,1.0085
-MX_Topaz_Jade_Sapphire_1,MF,T1–T3,7895,8571,Topaz 634 / Jade 68 / Sapphire 65,767,26,29.5,3.39,196.92,41,95,1.0065
-MX_Topaz_Jade_Sapphire_4,MF,T4,8572,8823,Topaz 657 / Jade 73 / Sapphire 67,797,24,33.21,3.01,185.78,65,66,1.0077
-MX_Topaz_Jade_Sapphire_5,MF,T5–T6,8824,9473,Topaz 720 / Jade 73 / Sapphire 77,870,25,34.8,2.87,157.95,51,108,1.0092
-MX_Topaz_Jade_Sapphire_7,MF,T7,10001,10588,Topaz 787 / Jade 85 / Sapphire 78,950,28,33.93,2.95,172.48,51,108,1.0374
-MX_Topaz_Jade_Sapphire_7,MF,T8–T9,10589,11538,Topaz 787 / Jade 85 / Sapphire 78,950,28,33.93,2.95,172.48,51,108,1.006
-MX_Topaz_Jade_Sapphire_10,MF,极限毕业,11539,12000,Topaz 829 / Jade 98 / Sapphire 88,1015,31,32.74,3.05,184.28,51,108,1.0061
-MX_Topaz_Jade_Amethyst_0,MF,T0,6667,7142,Topaz 519 / Jade 75 / Amethyst 64,658,19,34.63,2.89,189.52,112,31,1.0157
-MX_Topaz_Jade_Amethyst_1,MF,T1–T3,7895,8571,Topaz 639 / Jade 63 / Amethyst 64,766,22,34.82,2.87,205.91,120,31,1.0059
-MX_Topaz_Jade_Amethyst_4,MF,T4,8572,8823,Topaz 637 / Jade 88 / Amethyst 74,799,23,34.74,2.88,178.67,104,43,1.0071
-MX_Topaz_Jade_Amethyst_5,MF,T5–T6,8824,9473,Topaz 695 / Jade 96 / Amethyst 80,871,27,32.26,3.1,186.11,104,45,1.0079
-MX_Topaz_Jade_Amethyst_7,MF,T7,10001,10588,Topaz 734 / Jade 114 / Amethyst 77,925,27,34.26,2.92,193.8,111,43,1.0066
-MX_Topaz_Jade_Amethyst_10,MF,极限毕业,11539,12000,Topaz 803 / Jade 130 / Amethyst 85,1018,33,30.85,3.24,209.47,108,45,1.0078
-MX_Topaz_Amber_Sapphire_0,MF,T0,6667,7142,Topaz 481 / Amber 116 / Sapphire 63,660,20,33.0,3.03,206.51,68,47,1.0083
-MX_Topaz_Amber_Sapphire_1,MF,T1–T3,7895,8571,Topaz 629 / Amber 71 / Sapphire 67,767,24,31.96,3.13,251.06,47,65,1.0059
-MX_Topaz_Amber_Sapphire_4,MF,T4,8572,8823,Topaz 660 / Amber 69 / Sapphire 67,796,26,30.62,3.27,266.22,46,65,1.007
-MX_Topaz_Amber_Sapphire_5,MF,T5–T6,8824,9473,Topaz 711 / Amber 81 / Sapphire 79,871,29,30.03,3.33,262.75,51,65,1.0094
-MX_Topaz_Amber_Sapphire_7,MF,T7,10001,10588,Topaz 761 / Amber 83 / Sapphire 78,922,31,29.74,3.36,266.78,54,64,1.0066
-MX_Topaz_Amber_Sapphire_8,MF,T8–T9,10589,11538,Topaz 787 / Amber 84 / Sapphire 79,950,33,28.79,3.47,286.58,51,65,1.006
-MX_Topaz_Amber_Sapphire_10,MF,极限毕业,11539,12000,Topaz 827 / Amber 104 / Sapphire 86,1017,37,27.49,3.64,289.74,54,65,1.008
-MX_Topaz_Amber_Amethyst_0,MF,T0,6667,7142,Topaz 523 / Amber 66 / Amethyst 63,652,23,28.35,3.53,222.98,68,43,1.0088
-MX_Topaz_Amber_Amethyst_1,MF,T1–T3,7895,8571,Topaz 638 / Amber 64 / Amethyst 69,771,27,28.56,3.5,239.96,63,51,1.0119
-MX_Topaz_Amber_Amethyst_4,MF,T4,8572,8823,Topaz 662 / Amber 68 / Amethyst 67,797,28,28.46,3.51,221.94,63,57,1.0085
-MX_Topaz_Amber_Amethyst_5,MF,T5–T6,8824,9473,Topaz 767 / Amber 77 / Amethyst 77,921,31,29.71,3.37,244.82,57,66,1.0688
-MX_Topaz_Amber_Amethyst_5,MF,T7,10001,10588,Topaz 767 / Amber 77 / Amethyst 77,921,31,29.71,3.37,244.82,57,66,1.0062
-MX_Topaz_Amber_Amethyst_8,MF,T8–T9,10589,11538,Topaz 787 / Amber 82 / Amethyst 81,950,36,26.39,3.79,241.55,69,57,1.006
-MX_Topaz_Amber_Amethyst_10,MF,极限毕业,11539,12000,Topaz 837 / Amber 89 / Amethyst 89,1015,39,26.03,3.84,249.32,69,59,1.0065
-MX_Ruby_Jade_0,MF,T0,6667,7142,Ruby 618 / Jade 196,814,30,27.13,3.69,166.05,57,86,1.0104
-MX_Ruby_Jade_1,MF,T1–T3,7895,8571,Ruby 729 / Jade 180,909,34,26.74,3.74,182.53,60,83,1.0063
-MX_Ruby_Jade_4,MF,T4,8572,8823,Ruby 701 / Jade 218,919,37,24.84,4.03,168.44,62,88,1.007
-MX_Ruby_Jade_5,MF,T5–T6,8824,9473,Ruby 726 / Jade 291,1017,40,25.43,3.93,169.33,66,91,1.006
-MX_Ruby_Jade_7,MF,T7,10001,10588,Ruby 743 / Jade 360,1103,42,26.26,3.81,145.32,66,115,1.0061
-MX_Ruby_Jade_8,MF,T8–T9,10589,11538,Ruby 824 / Jade 305,1129,43,26.26,3.81,148.75,66,115,1.007
-MX_Ruby_Jade_10,MF,极限毕业,11539,12000,Ruby 797 / Jade 387,1184,47,25.19,3.97,155.99,66,115,1.0062
-MX_Ruby_Amber_0,MF,T0,6667,7142,Ruby 753 / Amber 70,823,27,30.48,3.28,152.55,65,83,1.0061
-MX_Ruby_Amber_1,MF,T1–T3,7895,8571,Ruby 828 / Amber 95,923,38,24.29,4.12,194.07,58,82,1.0103
-MX_Ruby_Amber_1,MF,T4,8572,8823,Ruby 828 / Amber 95,923,38,24.29,4.12,194.07,58,82,1.0037
-MX_Ruby_Amber_5,MF,T5–T6,8824,9473,Ruby 830 / Amber 200,1030,37,27.84,3.59,150.06,88,78,1.0067
-MX_Ruby_Amber_7,MF,T7,10001,10588,Ruby 912 / Amber 224,1136,44,25.82,3.87,165.5,88,78,1.017
-MX_Ruby_Amber_7,MF,T8–T9,10589,11538,Ruby 912 / Amber 224,1136,44,25.82,3.87,165.5,88,78,1.0064
-MX_Ruby_Amber_10,MF,极限毕业,11539,12000,Ruby 962 / Amber 248,1210,49,24.69,4.05,165.66,88,83,1.0058
-MX_Ruby_Sapphire_0,MF,T0,6667,7142,Ruby 613 / Sapphire 199,812,24,33.83,2.96,164.77,64,77,1.0084
-MX_Ruby_Sapphire_1,MF,T1–T3,7895,8571,Ruby 671 / Sapphire 233,904,30,30.13,3.32,189.36,62,77,1.0078
-MX_Ruby_Sapphire_4,MF,T4,8572,8823,Ruby 675 / Sapphire 242,917,28,32.75,3.05,186.08,64,77,1.0063
-MX_Ruby_Sapphire_5,MF,T5–T6,8824,9473,Ruby 804 / Sapphire 226,1030,29,35.52,2.82,168.74,56,109,1.01
-MX_Ruby_Sapphire_7,MF,T7,10001,10588,Ruby 881 / Sapphire 253,1134,34,33.35,3.0,187.44,55,110,1.0191
-MX_Ruby_Sapphire_7,MF,T8–T9,10589,11538,Ruby 881 / Sapphire 253,1134,34,33.35,3.0,187.44,55,110,1.007
-MX_Ruby_Sapphire_10,MF,极限毕业,11539,12000,Ruby 960 / Sapphire 250,1210,36,33.61,2.98,164.4,64,115,1.0061
-MX_Ruby_Amethyst_0,MF,T0,6667,7142,Ruby 730 / Amethyst 91,821,28,29.32,3.41,216.51,48,79,1.0062
-MX_Ruby_Amethyst_1,MF,T1–T3,7895,8571,Ruby 786 / Amethyst 129,915,33,27.73,3.61,233.42,49,80,1.0061
-MX_Ruby_Amethyst_4,MF,T4,8572,8823,Ruby 807 / Amethyst 117,924,34,27.18,3.68,238.7,49,79,1.0061
-MX_Ruby_Amethyst_5,MF,T5–T6,8824,9473,Ruby 921 / Amethyst 121,1042,37,28.16,3.55,211.4,53,93,1.008
-MX_Ruby_Amethyst_7,MF,T7,10001,10588,Ruby 951 / Amethyst 179,1130,42,26.9,3.72,220.92,55,93,1.006
-MX_Ruby_Amethyst_8,MF,T8–T9,10589,11538,Ruby 956 / Amethyst 184,1140,44,25.91,3.86,224.59,54,94,1.0065
-MX_Ruby_Amethyst_10,MF,极限毕业,11539,12000,Ruby 1014 / Amethyst 205,1219,47,25.94,3.86,228.49,55,97,1.0064
-MX_Ruby_Jade_Sapphire_1,MF,T1–T3,7895,8571,Ruby 765 / Jade 78 / Sapphire 79,922,35,26.34,3.8,155.53,57,104,1.0173
-MX_Ruby_Jade_Sapphire_1,MF,T4,8572,8823,Ruby 765 / Jade 78 / Sapphire 79,922,35,26.34,3.8,155.53,57,104,1.0065
-MX_Ruby_Jade_Sapphire_5,MF,T5–T6,8824,9473,Ruby 802 / Jade 116 / Sapphire 109,1027,37,27.76,3.6,136.88,61,123,1.0071
-MX_Ruby_Jade_Sapphire_7,MF,T7,10001,10588,Ruby 892 / Jade 117 / Sapphire 114,1123,39,28.79,3.47,134.27,68,123,1.0067
-MX_Ruby_Jade_Sapphire_8,MF,T8–T9,10589,11538,Ruby 894 / Jade 116 / Sapphire 124,1134,42,27.0,3.7,137.6,67,123,1.006
-MX_Ruby_Jade_Sapphire_10,MF,极限毕业,11539,12000,Ruby 937 / Jade 115 / Sapphire 155,1207,41,29.44,3.4,129.12,76,123,1.0067
-MX_Ruby_Amber_Sapphire_0,MF,T0,6667,7142,Ruby 522 / Amber 197 / Sapphire 84,803,27,29.74,3.36,139.26,93,62,1.0074
-MX_Ruby_Amber_Sapphire_1,MF,T1–T3,7895,8571,Ruby 579 / Amber 239 / Sapphire 75,893,30,29.77,3.36,145.35,96,64,1.0066
-MX_Ruby_Amber_Sapphire_4,MF,T4,8572,8823,Ruby 652 / Amber 180 / Sapphire 84,916,31,29.55,3.38,134.92,93,73,1.0066
-MX_Ruby_Amber_Sapphire_5,MF,T5–T6,8824,9473,Ruby 589 / Amber 306 / Sapphire 106,1001,36,27.81,3.6,151.67,100,66,1.0064
-MX_Ruby_Amber_Sapphire_7,MF,T7,10001,10588,Ruby 696 / Amber 293 / Sapphire 108,1097,41,26.76,3.74,166.21,100,66,1.0062
-MX_Ruby_Amber_Sapphire_8,MF,T8–T9,10589,11538,Ruby 749 / Amber 280 / Sapphire 94,1123,39,28.79,3.47,126.18,100,89,1.0075
-MX_Ruby_Amber_Sapphire_10,MF,极限毕业,11539,12000,Ruby 746 / Amber 309 / Sapphire 116,1171,47,24.91,4.01,172.21,100,68,1.0016
-MX_Ruby_Amber_Amethyst_0,MF,T0,6667,7142,Ruby 652 / Amber 78 / Amethyst 84,814,31,26.26,3.81,126.4,92,70,1.0063
-MX_Ruby_Amber_Amethyst_1,MF,T1–T3,7895,8571,Ruby 649 / Amber 184 / Amethyst 81,914,38,24.05,4.16,152.49,54,111,1.0228
-MX_Ruby_Amber_Amethyst_1,MF,T4,8572,8823,Ruby 649 / Amber 184 / Amethyst 81,914,38,24.05,4.16,152.49,54,111,1.0045
-MX_Ruby_Amber_Amethyst_5,MF,T5–T6,8824,9473,Ruby 768 / Amber 169 / Amethyst 87,1024,40,25.6,3.91,126.42,75,108,1.0082
-MX_Ruby_Amber_Amethyst_7,MF,T7,10001,10588,Ruby 826 / Amber 184 / Amethyst 105,1115,42,26.55,3.77,126.32,91,97,1.0073
-MX_Ruby_Amber_Amethyst_8,MF,T8–T9,10589,11538,Ruby 840 / Amber 186 / Amethyst 104,1130,43,26.28,3.81,111.87,91,111,1.0066
-MX_Ruby_Amber_Amethyst_10,MF,极限毕业,11539,12000,Ruby 898 / Amber 165 / Amethyst 137,1200,53,22.64,4.42,151.52,90,88,1.006
-M20_Topaz_Sapphire_925_ed7,MF,T8–T9,10589,11538,Topaz 737 / Sapphire 222,959,32,29.97,3.34,345.96,42,66,1.0082
-M20_Topaz_Amethyst_925_fa9,MF,T8–T9,10589,11538,Topaz 751 / Amethyst 209,960,32,30.0,3.33,308.58,51,61,1.0109
-M20_Topaz_Amber_925_8ba,MF,T8–T9,10589,11538,Topaz 754 / Amber 214,968,28,34.57,2.89,285.71,44,77,1.0189
-M20_Topaz_Jade_925_596,MF,T8–T9,10589,11538,Topaz 760 / Jade 193,953,29,32.86,3.04,257.85,48,77,1.0054
-M20_Ruby_Topaz_Sapphire_925_995,MF,T8–T9,10589,11538,Ruby 273 / Topaz 526 / Sapphire 209,1008,28,36.0,2.78,369.23,42,65,1.0051
-M20_Topaz_Jade_925_37a,MF,T8–T9,10589,11538,Topaz 759 / Jade 193,952,35,27.2,3.68,335.45,66,43,1.0044
-M20_Topaz_Sapphire_925_1d1,MF,T8–T9,10589,11538,Topaz 741 / Sapphire 223,964,28,34.43,2.9,276.77,43,81,1.0135
-M20_Ruby_Topaz_Sapphire_925_0d1,MF,T8–T9,10589,11538,Ruby 264 / Topaz 509 / Sapphire 242,1015,37,27.43,3.65,514.18,42,47,1.0103
-M20_Topaz_Jade_Amethyst_925_451,MF,T8–T9,10589,11538,Topaz 754 / Jade 121 / Amethyst 80,955,30,31.83,3.14,213.55,104,43,1.0066
-M20_Ruby_Topaz_Amber_Sapphire_925_c5f,MF,T8–T9,10589,11538,Ruby 333 / Topaz 475 / Amber 130 / Sapphire 85,1023,32,31.97,3.13,279.89,85,43,1.0078
-M20_Topaz_Amethyst_1000_149,MF,极限毕业,11539,12000,Topaz 809 / Amethyst 207,1016,35,29.03,3.44,297.34,51,67,1.0061
-M20_Topaz_Sapphire_1000_1e7,MF,极限毕业,11539,12000,Topaz 798 / Sapphire 219,1017,37,27.49,3.64,366.88,42,66,1.0066
-M20_Topaz_Sapphire_1000_99c,MF,极限毕业,11539,12000,Topaz 805 / Sapphire 221,1026,31,33.1,3.02,267.19,48,80,1.0155
-M20_Topaz_Jade_1000_cfb,MF,极限毕业,11539,12000,Topaz 812 / Jade 206,1018,33,30.85,3.24,275.43,48,77,1.0082
-M20_Topaz_Amber_1000_0f4,MF,极限毕业,11539,12000,Topaz 788 / Amber 229,1017,30,33.9,2.95,300.18,44,77,1.0061
-M20_Ruby_Topaz_Sapphire_1000_c91,MF,极限毕业,11539,12000,Ruby 291 / Topaz 565 / Sapphire 218,1074,30,35.8,2.79,387.45,42,66,1.0054
-M20_Ruby_Amethyst_925_7d7,MF,T8–T9,10589,11538,Ruby 910 / Amethyst 229,1139,43,26.49,3.78,222.68,55,93,1.0094
-M20_Ruby_Jade_925_d0e,MF,T8–T9,10589,11538,Ruby 906 / Jade 229,1135,48,23.65,4.23,195.02,60,97,1.0059
-M20_Topaz_Amber_925_b7b,MF,T8–T9,10589,11538,Topaz 706 / Amber 277,983,30,32.77,3.05,307.19,50,64,1.0271
-M20_Topaz_Amber_925_809,MF,T8–T9,10589,11538,Topaz 695 / Amber 298,993,28,35.46,2.82,249.81,53,75,1.0352
-M20_Topaz_Amber_925_58a,MF,T8–T9,10589,11538,Topaz 632 / Amber 339,971,35,27.74,3.6,345.67,53,53,1.0061
-M20_Ruby_Topaz_Sapphire_925_B220e,MF,T8–T9,10589,11538,Ruby 426 / Topaz 391 / Sapphire 223,1040,28,37.14,2.69,402.48,38,68,1.0055
-M20_Ruby_Topaz_Sapphire_925_Ba08c,MF,T8–T9,10589,11538,Ruby 351 / Topaz 457 / Sapphire 217,1025,35,29.29,3.41,486.7,39,54,1.0059
-M20_Ruby_Topaz_Amethyst_925_B511e,MF,T8–T9,10589,11538,Ruby 386 / Topaz 426 / Amethyst 221,1033,29,35.62,2.81,372.25,37,75,1.0067
-M20_Ruby_Topaz_Amber_925_B4fc1,MF,T8–T9,10589,11538,Ruby 334 / Topaz 388 / Amber 310,1032,35,29.49,3.39,412.8,50,50,1.0051
-M20_Ruby_Topaz_Amber_925_Bdd67,MF,T8–T9,10589,11538,Ruby 294 / Topaz 405 / Amber 328,1027,30,34.23,2.92,271.69,63,60,1.0059
-M20_Ruby_Topaz_Jade_925_B07df,MF,T8–T9,10589,11538,Ruby 352 / Topaz 462 / Jade 211,1025,30,34.17,2.93,214.26,46,104,1.0065
-M20_Ruby_Topaz_Amber_Sapphire_925_B8dd0,MF,T8–T9,10589,11538,Ruby 359 / Topaz 451 / Amber 129 / Sapphire 87,1026,34,30.18,3.31,330.12,74,42,1.0055
-M20_Ruby_Topaz_Jade_Amethyst_925_B252a,MF,T8–T9,10589,11538,Ruby 241 / Topaz 564 / Jade 121 / Amethyst 84,1010,31,32.58,3.07,236.87,104,41,1.0145
-M20_Ruby_Sapphire_925_B33cb,MF,T8–T9,10589,11538,Ruby 891 / Sapphire 245,1136,38,29.89,3.35,201.7,64,88,1.0081
-M20_Ruby_Sapphire_925_B37e3,MF,T8–T9,10589,11538,Ruby 840 / Sapphire 301,1141,41,27.83,3.59,231.53,64,77,1.0171
-M20_Ruby_Amber_Sapphire_925_B3b22,MF,T8–T9,10589,11538,Ruby 712 / Amber 277 / Sapphire 129,1118,42,26.62,3.76,169.39,150,44,1.0058
-M20_Ruby_Jade_925_B2181,MF,T8–T9,10589,11538,Ruby 824 / Jade 316,1140,51,22.35,4.47,183.75,66,94,1.0175
-M20_Ruby_Amethyst_925_Befe1,MF,T8–T9,10589,11538,Ruby 904 / Amethyst 226,1130,50,22.6,4.42,245.55,59,78,1.0013
-M20_Ruby_Topaz_Sapphire_1000_Bc3d0,MF,极限毕业,11539,12000,Ruby 444 / Topaz 436 / Sapphire 223,1103,31,35.58,2.81,420.67,38,69,1.0036
-M20_Ruby_Topaz_Amethyst_1000_B792b,MF,极限毕业,11539,12000,Ruby 338 / Topaz 529 / Amethyst 220,1087,34,31.97,3.13,419.69,35,74,1.0089
-M20_Ruby_Topaz_Amber_1000_Bd169,MF,极限毕业,11539,12000,Ruby 332 / Topaz 432 / Amber 326,1090,38,28.68,3.49,411.32,50,53,1.0081
-M20_Ruby_Topaz_Amber_Sapphire_1000_B9748,MF,极限毕业,11539,12000,Ruby 209 / Topaz 631 / Amber 130 / Sapphire 86,1056,37,28.54,3.5,330.41,68,47,1.0039
-M20_Ruby_Sapphire_1000_Baeeb,MF,极限毕业,11539,12000,Ruby 915 / Sapphire 284,1199,44,27.25,3.67,223.03,64,84,1.0025
-M20_Ruby_Amber_Sapphire_1000_B2919,MF,极限毕业,11539,12000,Ruby 766 / Amber 272 / Sapphire 143,1181,44,26.84,3.73,163.17,154,47,1.008
+﻿路线,区域,满技能MS上限（含Sky Mall −20%）,满技能MS上限（无Sky Mall减免）,参考条件,矿种数量,每圈,跳数,格每跳,每百格跳数,每千格面积矿量,X宽,Z深
+R4_MF_Amber_750,MF,7826,8571,零有效连锁、零换站平均回访,Amber 759,759,33,23.0,4.35,41.73,129,141
+R4_MF_Amber_825,MF,8571,9473,零有效连锁、零换站平均回访,Amber 832,832,38,21.89,4.57,44.48,129,145
+R4_MF_Amber_875,MF,10588,10588,零有效连锁、零换站平均回访,Amber 883,883,43,20.53,4.87,47.21,129,145
+R4_MF_Amethyst_750,MF,7200,8571,零有效连锁、零换站平均回访,Amethyst 755,755,35,21.57,4.64,35.23,188,114
+R4_MF_Amethyst_825,MF,9473,9473,零有效连锁、零换站平均回访,Amethyst 833,833,38,21.92,4.56,28.7,215,135
+R4_MF_Amethyst_875,MF,10588,10588,零有效连锁、零换站平均回访,Amethyst 883,883,44,20.07,4.98,36.02,193,127
+R4_MF_Jade_750,MF,7200,8571,零有效连锁、零换站平均回访,Jade 758,758,34,22.29,4.49,44.46,110,155
+R4_MF_Jade_825,MF,9473,9473,零有效连锁、零换站平均回访,Jade 835,835,35,23.86,4.19,32.09,177,147
+R4_MF_Jade_875,MF,10588,10588,零有效连锁、零换站平均回访,Jade 883,883,38,23.24,4.3,33.71,177,148
+R4_MF_Ruby_825,MF,7894,7894,零有效连锁、零换站平均回访,Ruby 833,833,25,33.32,3.0,96.7,73,118
+R4_MF_Ruby_875,MF,8823,8823,零有效连锁、零换站平均回访,Ruby 883,883,28,31.54,3.17,104.27,73,116
+R4_MF_Ruby_925,MF,8823,10000,零有效连锁、零换站平均回访,Ruby 931,931,29,32.1,3.11,108.08,73,118
+R4_MF_Ruby_1000,MF,10000,11538,零有效连锁、零换站平均回访,Ruby 1006,1006,32,31.44,3.18,110.25,73,125
+R4_MF_Ruby_1050,MF,11538,11538,零有效连锁、零换站平均回访,Ruby 1058,1058,35,30.23,3.31,124.94,73,116
+R4_MF_Ruby_1150,MF,13636,13636,零有效连锁、零换站平均回访,Ruby 1159,1159,32,36.22,2.76,77.02,101,149
+R4_MF_Ruby_1250,MF,13636,16666,零有效连锁、零换站平均回访,Ruby 1270,1270,38,33.42,2.99,84.39,101,149
+R4_MF_Sapphire_750,MF,7200,8571,零有效连锁、零换站平均回访,Sapphire 758,758,35,21.66,4.62,38.66,129,152
+R4_MF_Sapphire_825,MF,9473,9473,零有效连锁、零换站平均回访,Sapphire 834,834,39,21.38,4.68,35.32,144,164
+R4_MF_Sapphire_875,MF,9473,10588,零有效连锁、零换站平均回访,Sapphire 879,879,42,20.93,4.78,37.22,144,164
+R4_MF_Topaz_625,MF,6000,7241,零有效连锁、零换站平均回访,Topaz 641,641,17,37.71,2.65,206.24,42,74
+R4_MF_Topaz_750,MF,9130,10000,零有效连锁、零换站平均回访,Topaz 759,759,20,37.95,2.64,194.62,50,78
+R4_MF_Topaz_775,MF,9130,10000,零有效连锁、零换站平均回访,Topaz 786,786,21,37.43,2.67,201.54,50,78
+R4_MF_Topaz_850,MF,11052,12352,零有效连锁、零换站平均回访,Topaz 858,858,23,37.3,2.68,220.0,50,78
+R4_MF_Topaz_900,MF,12352,14000,零有效连锁、零换站平均回访,Topaz 908,908,25,36.32,2.75,242.13,50,75
+R4_MF_Topaz_925,MF,12352,14000,零有效连锁、零换站平均回访,Topaz 940,940,26,36.15,2.77,241.03,50,78
+R4_MF_Topaz_1000,MF,14000,16153,零有效连锁、零换站平均回访,Topaz 1008,1008,28,36.0,2.78,258.46,50,78
+R4_CH_Amber_750,CH,7826,8571,零有效连锁、零换站平均回访,Amber 780,780,19,41.05,2.44,322.45,59,41
+R4_CH_Amber_825,CH,9473,10588,零有效连锁、零换站平均回访,Amber 856,856,21,40.76,2.45,353.87,59,41
+R4_CH_Amber_875,CH,10588,10588,零有效连锁、零换站平均回访,Amber 889,889,20,44.45,2.25,334.84,59,45
+R4_CH_Amber_925,CH,10588,12000,零有效连锁、零换站平均回访,Amber 935,935,21,44.52,2.25,352.17,59,45
+R4_CH_Amber_1000,CH,12000,13846,零有效连锁、零换站平均回访,Amber 1011,1011,24,42.12,2.37,398.5,59,43
+R4_CH_Amber_1050,CH,13846,13846,零有效连锁、零换站平均回访,Amber 1071,1071,25,42.84,2.33,396.67,60,45
+R4_CH_Amethyst_750,CH,7826,8571,零有效连锁、零换站平均回访,Amethyst 767,767,18,42.61,2.35,292.3,41,64
+R4_CH_Amethyst_825,CH,9473,10588,零有效连锁、零换站平均回访,Amethyst 847,847,19,44.58,2.24,298.77,45,63
+R4_CH_Amethyst_875,CH,10588,10588,零有效连锁、零换站平均回访,Amethyst 883,883,20,44.15,2.27,331.33,65,41
+R4_CH_Amethyst_925,CH,10588,12000,零有效连锁、零换站平均回访,Amethyst 933,933,20,46.65,2.14,309.45,45,67
+R4_CH_Amethyst_1000,CH,12000,13846,零有效连锁、零换站平均回访,Amethyst 1009,1009,22,45.86,2.18,334.66,45,67
+R4_CH_Amethyst_1050,CH,13846,13846,零有效连锁、零换站平均回访,Amethyst 1058,1058,24,44.08,2.27,350.91,45,67
+R4_CH_Jade_750,CH,7826,8571,零有效连锁、零换站平均回访,Jade 770,770,18,42.78,2.34,310.61,37,67
+R4_CH_Jade_825,CH,9473,10588,零有效连锁、零换站平均回访,Jade 850,850,19,44.74,2.24,433.45,37,53
+R4_CH_Jade_875,CH,10588,10588,零有效连锁、零换站平均回访,Jade 892,892,21,42.48,2.35,341.37,39,67
+R4_CH_Jade_925,CH,10588,12000,零有效连锁、零换站平均回访,Jade 941,941,22,42.77,2.34,305.32,46,67
+R4_CH_Jade_1000,CH,12000,13846,零有效连锁、零换站平均回访,Jade 1009,1009,24,42.04,2.38,327.38,46,67
+R4_CH_Jade_1050,CH,13846,13846,零有效连锁、零换站平均回访,Jade 1076,1076,26,41.38,2.42,349.12,46,67
+R4_CH_Sapphire_750,CH,7826,8571,零有效连锁、零换站平均回访,Sapphire 769,769,17,45.24,2.21,259.1,56,53
+R4_CH_Sapphire_825,CH,9473,9473,零有效连锁、零换站平均回访,Sapphire 833,833,20,41.65,2.4,289.24,60,48
+R4_CH_Sapphire_875,CH,10588,10588,零有效连锁、零换站平均回访,Sapphire 886,886,21,42.19,2.37,261.2,64,53
+R4_CH_Sapphire_925,CH,12000,12000,零有效连锁、零换站平均回访,Sapphire 952,952,21,45.33,2.21,252.99,71,53
+R4_CH_Sapphire_1000,CH,12000,13846,零有效连锁、零换站平均回访,Sapphire 1008,1008,26,38.77,2.58,373.33,50,54
+R4_CH_Sapphire_1050,CH,13846,13846,零有效连锁、零换站平均回访,Sapphire 1073,1073,26,41.27,2.42,302.17,67,53
+Topaz_R3_930,MF,14000,14000,零有效连锁、零换站平均回访,Topaz 952,952,28,34.0,2.94,307.49,43,72
+Topaz_R3_1000,MF,14000,16153,零有效连锁、零换站平均回访,Topaz 1014,1014,33,30.73,3.25,335.32,42,72
+MX_Ruby_Topaz_0,MF,6521,7777,零有效连锁、零换站平均回访,Ruby 299 / Topaz 403,702,17,41.29,2.42,373.4,47,40
+MX_Ruby_Topaz_1,MF,9130,10000,零有效连锁、零换站平均回访,Ruby 361 / Topaz 463,824,21,39.24,2.55,398.45,47,44
+MX_Ruby_Topaz_4,MF,9130,10000,零有效连锁、零换站平均回访,Ruby 353 / Topaz 484,837,20,41.85,2.39,378.9,47,47
+MX_Ruby_Topaz_5,MF,11052,12352,零有效连锁、零换站平均回访,Ruby 374 / Topaz 553,927,24,38.62,2.59,419.65,47,47
+MX_Ruby_Topaz_7,MF,12352,13636,零有效连锁、零换站平均回访,Ruby 416 / Topaz 580,996,26,38.31,2.61,450.88,47,47
+MX_Ruby_Topaz_8,MF,13636,13636,零有效连锁、零换站平均回访,Ruby 407 / Topaz 604,1011,26,38.88,2.57,448.14,48,47
+MX_Ruby_Topaz_10,MF,14000,16153,零有效连锁、零换站平均回访,Ruby 436 / Topaz 660,1096,31,35.35,2.83,485.82,48,47
+MX_Ruby_Topaz_Jade_0,MF,6000,7241,零有效连锁、零换站平均回访,Ruby 88 / Topaz 508 / Jade 66,662,18,36.78,2.72,337.58,37,53
+MX_Ruby_Topaz_Jade_1,MF,9130,10000,零有效连锁、零换站平均回访,Ruby 180 / Topaz 537 / Jade 81,798,22,36.27,2.76,351.85,42,54
+MX_Ruby_Topaz_Jade_4,MF,9130,10000,零有效连锁、零换站平均回访,Ruby 187 / Topaz 553 / Jade 82,822,23,35.74,2.8,354.01,43,54
+MX_Ruby_Topaz_Jade_5,MF,11052,12352,零有效连锁、零换站平均回访,Ruby 242 / Topaz 584 / Jade 82,908,26,34.92,2.86,391.04,43,54
+MX_Ruby_Topaz_Jade_7,MF,12352,13636,零有效连锁、零换站平均回访,Ruby 266 / Topaz 619 / Jade 87,972,28,34.71,2.88,367.35,49,54
+MX_Ruby_Topaz_Jade_8,MF,13636,14000,零有效连锁、零换站平均回访,Ruby 314 / Topaz 604 / Jade 86,1004,29,34.62,2.89,379.44,49,54
+MX_Ruby_Topaz_Jade_10,MF,14000,16153,零有效连锁、零换站平均回访,Ruby 314 / Topaz 657 / Jade 103,1074,32,33.56,2.98,405.9,49,54
+MX_Ruby_Topaz_Amber_0,MF,6363,7241,零有效连锁、零换站平均回访,Ruby 124 / Topaz 481 / Amber 67,672,19,35.37,2.83,345.15,33,59
+MX_Ruby_Topaz_Amber_1,MF,8823,10000,零有效连锁、零换站平均回访,Ruby 120 / Topaz 569 / Amber 97,786,24,32.75,3.05,391.82,34,59
+MX_Ruby_Topaz_Amber_4,MF,9130,10000,零有效连锁、零换站平均回访,Ruby 121 / Topaz 599 / Amber 90,810,24,33.75,2.96,361.28,38,59
+MX_Ruby_Topaz_Amber_5,MF,11052,12352,零有效连锁、零换站平均回访,Ruby 309 / Topaz 534 / Amber 78,921,22,41.86,2.39,317.81,69,42
+MX_Ruby_Topaz_Amber_7,MF,12352,13636,零有效连锁、零换站平均回访,Ruby 283 / Topaz 612 / Amber 82,977,24,40.71,2.46,343.17,73,39
+MX_Ruby_Topaz_Amber_8,MF,13636,14000,零有效连锁、零换站平均回访,Ruby 294 / Topaz 621 / Amber 84,999,24,41.62,2.4,322.26,50,62
+MX_Ruby_Topaz_Amber_10,MF,14000,16153,零有效连锁、零换站平均回访,Ruby 379 / Topaz 619 / Amber 91,1089,29,37.55,2.66,375.78,69,42
+MX_Ruby_Topaz_Sapphire_0,MF,6666,7777,零有效连锁、零换站平均回访,Ruby 176 / Topaz 348 / Sapphire 177,701,21,33.38,3.0,408.51,39,44
+MX_Ruby_Topaz_Sapphire_1,MF,8823,10000,零有效连锁、零换站平均回访,Ruby 204 / Topaz 395 / Sapphire 214,813,25,32.52,3.08,420.81,42,46
+MX_Ruby_Topaz_Sapphire_4,MF,9473,10000,零有效连锁、零换站平均回访,Ruby 239 / Topaz 394 / Sapphire 211,844,27,31.26,3.2,436.85,42,46
+MX_Ruby_Topaz_Sapphire_5,MF,11052,12000,零有效连锁、零换站平均回访,Ruby 220 / Topaz 461 / Sapphire 237,918,31,29.61,3.38,446.06,42,49
+MX_Ruby_Topaz_Sapphire_7,MF,12352,13636,零有效连锁、零换站平均回访,Ruby 302 / Topaz 497 / Sapphire 192,991,27,36.7,2.72,346.99,42,68
+MX_Ruby_Topaz_Amethyst_0,MF,6521,7777,零有效连锁、零换站平均回访,Ruby 288 / Topaz 360 / Amethyst 62,710,15,47.33,2.11,369.02,52,37
+MX_Ruby_Topaz_Amethyst_1,MF,9130,10000,零有效连锁、零换站平均回访,Ruby 357 / Topaz 400 / Amethyst 73,830,19,43.68,2.29,431.39,52,37
+MX_Ruby_Topaz_Amethyst_4,MF,9130,10000,零有效连锁、零换站平均回访,Ruby 356 / Topaz 406 / Amethyst 86,848,20,42.4,2.36,440.75,52,37
+MX_Ruby_Topaz_Amethyst_5,MF,11538,12000,零有效连锁、零换站平均回访,Ruby 419 / Topaz 437 / Amethyst 87,943,24,39.29,2.55,412.15,52,44
+MX_Ruby_Topaz_Amethyst_7,MF,12352,13636,零有效连锁、零换站平均回访,Ruby 413 / Topaz 503 / Amethyst 88,1004,27,37.19,2.69,444.84,61,37
+MX_Ruby_Topaz_Amethyst_8,MF,13636,13846,零有效连锁、零换站平均回访,Ruby 424 / Topaz 515 / Amethyst 86,1025,27,37.96,2.63,426.2,65,37
+MX_Ruby_Topaz_Amethyst_10,MF,14000,16153,零有效连锁、零换站平均回访,Ruby 499 / Topaz 496 / Amethyst 117,1112,33,33.7,2.97,486.01,52,44
+MX_Ruby_Topaz_Jade_Sapphire_0,MF,6363,7777,零有效连锁、零换站平均回访,Ruby 108 / Topaz 445 / Jade 62 / Sapphire 62,677,20,33.85,2.95,175.94,37,104
+MX_Ruby_Topaz_Jade_Sapphire_1,MF,8823,10000,零有效连锁、零换站平均回访,Ruby 192 / Topaz 478 / Jade 65 / Sapphire 68,803,24,33.46,2.99,210.87,34,112
+MX_Ruby_Topaz_Jade_Sapphire_4,MF,9473,10000,零有效连锁、零换站平均回访,Ruby 149 / Topaz 533 / Jade 71 / Sapphire 69,822,23,35.74,2.8,181.22,42,108
+MX_Ruby_Topaz_Jade_Sapphire_5,MF,11052,12352,零有效连锁、零换站平均回访,Ruby 194 / Topaz 558 / Jade 76 / Sapphire 80,908,27,33.63,2.97,200.18,42,108
+MX_Ruby_Topaz_Jade_Sapphire_7,MF,13636,14000,零有效连锁、零换站平均回访,Ruby 173 / Topaz 647 / Jade 85 / Sapphire 82,987,29,34.03,2.94,228.47,40,108
+MX_Ruby_Topaz_Jade_Sapphire_10,MF,14000,16153,零有效连锁、零换站平均回访,Ruby 147 / Topaz 725 / Jade 87 / Sapphire 85,1044,31,33.68,2.97,225.97,42,110
+MX_Ruby_Topaz_Jade_Amethyst_0,MF,6363,7777,零有效连锁、零换站平均回访,Ruby 135 / Topaz 424 / Jade 61 / Amethyst 63,683,21,32.52,3.07,213.97,84,38
+MX_Ruby_Topaz_Jade_Amethyst_1,MF,9130,10000,零有效连锁、零换站平均回访,Ruby 67 / Topaz 597 / Jade 78 / Amethyst 65,807,23,35.09,2.85,232.43,112,31
+MX_Ruby_Topaz_Jade_Amethyst_5,MF,11052,12352,零有效连锁、零换站平均回访,Ruby 84 / Topaz 652 / Jade 74 / Amethyst 74,884,25,35.36,2.83,209.78,98,43
+MX_Ruby_Topaz_Jade_Amethyst_7,MF,12352,13636,零有效连锁、零换站平均回访,Ruby 184 / Topaz 618 / Jade 80 / Amethyst 80,962,30,32.07,3.12,238.59,84,48
+MX_Ruby_Topaz_Jade_Amethyst_8,MF,13636,14000,零有效连锁、零换站平均回访,Ruby 186 / Topaz 637 / Jade 82 / Amethyst 82,987,31,31.84,3.14,244.79,84,48
+MX_Ruby_Topaz_Jade_Amethyst_10,MF,14000,16153,零有效连锁、零换站平均回访,Ruby 200 / Topaz 684 / Jade 88 / Amethyst 88,1060,35,30.29,3.3,262.9,84,48
+MX_Ruby_Topaz_Amber_Sapphire_0,MF,6363,7777,零有效连锁、零换站平均回访,Ruby 162 / Topaz 404 / Amber 62 / Sapphire 62,690,21,32.86,3.04,250.54,81,34
+MX_Ruby_Topaz_Amber_Sapphire_1,MF,8823,10000,零有效连锁、零换站平均回访,Ruby 80 / Topaz 560 / Amber 77 / Sapphire 67,784,24,32.67,3.06,246.54,60,53
+MX_Ruby_Topaz_Amber_Sapphire_4,MF,9130,10000,零有效连锁、零换站平均回访,Ruby 120 / Topaz 560 / Amber 68 / Sapphire 68,816,24,34.0,2.94,256.6,60,53
+MX_Ruby_Topaz_Amber_Sapphire_5,MF,11052,12000,零有效连锁、零换站平均回访,Ruby 342 / Topaz 434 / Amber 80 / Sapphire 77,933,30,31.1,3.22,296.19,70,45
+MX_Ruby_Topaz_Amber_Sapphire_7,MF,12352,13636,零有效连锁、零换站平均回访,Ruby 124 / Topaz 666 / Amber 80 / Sapphire 79,949,29,32.72,3.06,268.08,60,59
+MX_Ruby_Topaz_Amber_Sapphire_8,MF,13636,14000,零有效连锁、零换站平均回访,Ruby 143 / Topaz 672 / Amber 82 / Sapphire 82,979,29,33.76,2.96,230.03,56,76
+MX_Ruby_Topaz_Amber_Sapphire_10,MF,14000,16153,零有效连锁、零换站平均回访,Ruby 129 / Topaz 738 / Amber 86 / Sapphire 87,1040,32,32.5,3.08,253.97,63,65
+MX_Ruby_Topaz_Amber_Amethyst_0,MF,6363,7241,零有效连锁、零换站平均回访,Ruby 106 / Topaz 445 / Amber 62 / Amethyst 63,676,21,32.19,3.11,223.54,54,56
+MX_Ruby_Topaz_Amber_Amethyst_1,MF,9130,10000,零有效连锁、零换站平均回访,Ruby 147 / Topaz 509 / Amber 71 / Amethyst 69,796,26,30.62,3.27,245.0,57,57
+MX_Ruby_Topaz_Amber_Amethyst_4,MF,9473,10000,零有效连锁、零换站平均回访,Ruby 149 / Topaz 535 / Amber 69 / Amethyst 70,823,26,31.65,3.16,237.31,51,68
+MX_Ruby_Topaz_Amber_Amethyst_5,MF,11052,12352,零有效连锁、零换站平均回访,Ruby 192 / Topaz 565 / Amber 77 / Amethyst 76,910,29,31.38,3.19,232.14,70,56
+MX_Ruby_Topaz_Amber_Amethyst_8,MF,13636,14000,零有效连锁、零换站平均回访,Ruby 197 / Topaz 626 / Amber 85 / Amethyst 83,991,32,30.97,3.23,248.37,70,57
+MX_Ruby_Topaz_Amber_Amethyst_10,MF,14000,16153,零有效连锁、零换站平均回访,Ruby 205 / Topaz 674 / Amber 88 / Amethyst 89,1056,35,30.17,3.31,250.36,74,57
+MX_Topaz_Jade_0,MF,6000,7241,零有效连锁、零换站平均回访,Topaz 569 / Jade 72,641,19,33.74,2.96,308.62,67,31
+MX_Topaz_Jade_1,MF,9130,10000,零有效连锁、零换站平均回访,Topaz 676 / Jade 91,767,24,31.96,3.13,327.08,67,35
+MX_Topaz_Jade_4,MF,9130,10588,零有效连锁、零换站平均回访,Topaz 693 / Jade 100,793,25,31.72,3.15,319.89,67,37
+MX_Topaz_Jade_5,MF,11052,12352,零有效连锁、零换站平均回访,Topaz 762 / Jade 102,864,28,30.86,3.24,322.39,67,40
+MX_Topaz_Jade_7,MF,12352,13846,零有效连锁、零换站平均回访,Topaz 803 / Jade 117,920,31,29.68,3.37,343.28,67,40
+MX_Topaz_Jade_8,MF,12352,14000,零有效连锁、零换站平均回访,Topaz 814 / Jade 135,949,33,28.76,3.48,354.1,67,40
+MX_Topaz_Jade_10,MF,14000,16153,零有效连锁、零换站平均回访,Topaz 912 / Jade 99,1011,31,32.61,3.07,280.83,80,45
+MX_Topaz_Amber_0,MF,6206,7241,零有效连锁、零换站平均回访,Topaz 469 / Amber 194,663,20,33.15,3.02,300.14,47,47
+MX_Topaz_Amber_1,MF,8571,10000,零有效连锁、零换站平均回访,Topaz 488 / Amber 295,783,24,32.62,3.07,301.5,49,53
+MX_Topaz_Amber_4,MF,9130,10588,零有效连锁、零换站平均回访,Topaz 617 / Amber 184,801,23,34.83,2.87,275.16,41,71
+MX_Topaz_Amber_5,MF,11052,12352,零有效连锁、零换站平均回访,Topaz 668 / Amber 204,872,25,34.88,2.87,266.83,43,76
+MX_Topaz_Amber_7,MF,12352,13846,零有效连锁、零换站平均回访,Topaz 676 / Amber 255,931,26,35.81,2.79,278.41,44,76
+MX_Topaz_Amber_8,MF,12352,14000,零有效连锁、零换站平均回访,Topaz 712 / Amber 249,961,28,34.32,2.91,287.38,44,76
+MX_Topaz_Amber_10,MF,14000,16153,零有效连锁、零换站平均回访,Topaz 750 / Amber 269,1019,30,33.97,2.94,289.49,44,80
+MX_Topaz_Sapphire_0,MF,6000,7241,零有效连锁、零换站平均回访,Topaz 576 / Sapphire 65,641,20,32.05,3.12,327.04,49,40
+MX_Topaz_Sapphire_1,MF,8571,10000,零有效连锁、零换站平均回访,Topaz 560 / Sapphire 214,774,23,33.65,2.97,317.73,42,58
+MX_Topaz_Sapphire_4,MF,9473,10588,零有效连锁、零换站平均回访,Topaz 588 / Sapphire 217,805,25,32.2,3.11,330.46,42,58
+MX_Topaz_Sapphire_5,MF,11052,12352,零有效连锁、零换站平均回访,Topaz 655 / Sapphire 218,873,30,29.1,3.44,358.37,42,58
+MX_Topaz_Sapphire_7,MF,12352,13846,零有效连锁、零换站平均回访,Topaz 683 / Sapphire 248,931,33,28.21,3.54,363.39,42,61
+MX_Topaz_Sapphire_8,MF,12352,14000,零有效连锁、零换站平均回访,Topaz 714 / Sapphire 246,960,35,27.43,3.65,374.71,42,61
+MX_Topaz_Amethyst_0,MF,6000,7241,零有效连锁、零换站平均回访,Topaz 579 / Amethyst 63,642,20,32.1,3.12,286.1,44,51
+MX_Topaz_Amethyst_1,MF,8571,10000,零有效连锁、零换站平均回访,Topaz 698 / Amethyst 64,762,24,31.75,3.15,312.3,40,61
+MX_Topaz_Amethyst_5,MF,11052,12352,零有效连锁、零换站平均回访,Topaz 789 / Amethyst 72,861,28,30.75,3.25,283.22,38,80
+MX_Topaz_Amethyst_7,MF,12352,14000,零有效连锁、零换站平均回访,Topaz 863 / Amethyst 77,940,30,31.33,3.19,286.59,41,80
+MX_Topaz_Jade_Sapphire_0,MF,6000,7241,零有效连锁、零换站平均回访,Topaz 527 / Jade 63 / Sapphire 61,651,19,34.26,2.92,159.09,62,66
+MX_Topaz_Jade_Sapphire_1,MF,8571,10000,零有效连锁、零换站平均回访,Topaz 634 / Jade 68 / Sapphire 65,767,26,29.5,3.39,196.92,41,95
+MX_Topaz_Jade_Sapphire_4,MF,9130,10588,零有效连锁、零换站平均回访,Topaz 657 / Jade 73 / Sapphire 67,797,24,33.21,3.01,185.78,65,66
+MX_Topaz_Jade_Sapphire_5,MF,11052,12352,零有效连锁、零换站平均回访,Topaz 720 / Jade 73 / Sapphire 77,870,25,34.8,2.87,157.95,51,108
+MX_Topaz_Jade_Sapphire_7,MF,12352,14000,零有效连锁、零换站平均回访,Topaz 787 / Jade 85 / Sapphire 78,950,28,33.93,2.95,172.48,51,108
+MX_Topaz_Jade_Sapphire_10,MF,14000,16153,零有效连锁、零换站平均回访,Topaz 829 / Jade 98 / Sapphire 88,1015,31,32.74,3.05,184.28,51,108
+MX_Topaz_Jade_Amethyst_0,MF,6206,7241,零有效连锁、零换站平均回访,Topaz 519 / Jade 75 / Amethyst 64,658,19,34.63,2.89,189.52,112,31
+MX_Topaz_Jade_Amethyst_1,MF,8571,10000,零有效连锁、零换站平均回访,Topaz 639 / Jade 63 / Amethyst 64,766,22,34.82,2.87,205.91,120,31
+MX_Topaz_Jade_Amethyst_4,MF,9130,10588,零有效连锁、零换站平均回访,Topaz 637 / Jade 88 / Amethyst 74,799,23,34.74,2.88,178.67,104,43
+MX_Topaz_Jade_Amethyst_5,MF,11052,12352,零有效连锁、零换站平均回访,Topaz 695 / Jade 96 / Amethyst 80,871,27,32.26,3.1,186.11,104,45
+MX_Topaz_Jade_Amethyst_7,MF,12352,13846,零有效连锁、零换站平均回访,Topaz 734 / Jade 114 / Amethyst 77,925,27,34.26,2.92,193.8,111,43
+MX_Topaz_Jade_Amethyst_10,MF,14000,16153,零有效连锁、零换站平均回访,Topaz 803 / Jade 130 / Amethyst 85,1018,33,30.85,3.24,209.47,108,45
+MX_Topaz_Amber_Sapphire_0,MF,6206,7241,零有效连锁、零换站平均回访,Topaz 481 / Amber 116 / Sapphire 63,660,20,33.0,3.03,206.51,68,47
+MX_Topaz_Amber_Sapphire_1,MF,8571,10000,零有效连锁、零换站平均回访,Topaz 629 / Amber 71 / Sapphire 67,767,24,31.96,3.13,251.06,47,65
+MX_Topaz_Amber_Sapphire_4,MF,9130,10588,零有效连锁、零换站平均回访,Topaz 660 / Amber 69 / Sapphire 67,796,26,30.62,3.27,266.22,46,65
+MX_Topaz_Amber_Sapphire_5,MF,11052,12352,零有效连锁、零换站平均回访,Topaz 711 / Amber 81 / Sapphire 79,871,29,30.03,3.33,262.75,51,65
+MX_Topaz_Amber_Sapphire_7,MF,12352,13846,零有效连锁、零换站平均回访,Topaz 761 / Amber 83 / Sapphire 78,922,31,29.74,3.36,266.78,54,64
+MX_Topaz_Amber_Sapphire_8,MF,12352,14000,零有效连锁、零换站平均回访,Topaz 787 / Amber 84 / Sapphire 79,950,33,28.79,3.47,286.58,51,65
+MX_Topaz_Amber_Sapphire_10,MF,14000,16153,零有效连锁、零换站平均回访,Topaz 827 / Amber 104 / Sapphire 86,1017,37,27.49,3.64,289.74,54,65
+MX_Topaz_Amber_Amethyst_0,MF,6000,7241,零有效连锁、零换站平均回访,Topaz 523 / Amber 66 / Amethyst 63,652,23,28.35,3.53,222.98,68,43
+MX_Topaz_Amber_Amethyst_1,MF,9130,10000,零有效连锁、零换站平均回访,Topaz 638 / Amber 64 / Amethyst 69,771,27,28.56,3.5,239.96,63,51
+MX_Topaz_Amber_Amethyst_4,MF,9130,10588,零有效连锁、零换站平均回访,Topaz 662 / Amber 68 / Amethyst 67,797,28,28.46,3.51,221.94,63,57
+MX_Topaz_Amber_Amethyst_5,MF,12352,13846,零有效连锁、零换站平均回访,Topaz 767 / Amber 77 / Amethyst 77,921,31,29.71,3.37,244.82,57,66
+MX_Topaz_Amber_Amethyst_8,MF,12352,14000,零有效连锁、零换站平均回访,Topaz 787 / Amber 82 / Amethyst 81,950,36,26.39,3.79,241.55,69,57
+MX_Topaz_Amber_Amethyst_10,MF,14000,16153,零有效连锁、零换站平均回访,Topaz 837 / Amber 89 / Amethyst 89,1015,39,26.03,3.84,249.32,69,59
+MX_Ruby_Jade_0,MF,7826,8571,零有效连锁、零换站平均回访,Ruby 618 / Jade 196,814,30,27.13,3.69,166.05,57,86
+MX_Ruby_Jade_1,MF,8823,10000,零有效连锁、零换站平均回访,Ruby 729 / Jade 180,909,34,26.74,3.74,182.53,60,83
+MX_Ruby_Jade_4,MF,9473,10000,零有效连锁、零换站平均回访,Ruby 701 / Jade 218,919,37,24.84,4.03,168.44,62,88
+MX_Ruby_Jade_5,MF,11538,11538,零有效连锁、零换站平均回访,Ruby 726 / Jade 291,1017,40,25.43,3.93,169.33,66,91
+MX_Ruby_Jade_7,MF,13636,13636,零有效连锁、零换站平均回访,Ruby 743 / Jade 360,1103,42,26.26,3.81,145.32,66,115
+MX_Ruby_Jade_8,MF,13636,13636,零有效连锁、零换站平均回访,Ruby 824 / Jade 305,1129,43,26.26,3.81,148.75,66,115
+MX_Ruby_Jade_10,MF,13846,13846,零有效连锁、零换站平均回访,Ruby 797 / Jade 387,1184,47,25.19,3.97,155.99,66,115
+MX_Ruby_Amber_0,MF,7200,7894,零有效连锁、零换站平均回访,Ruby 753 / Amber 70,823,27,30.48,3.28,152.55,65,83
+MX_Ruby_Amber_1,MF,8823,10000,零有效连锁、零换站平均回访,Ruby 828 / Amber 95,923,38,24.29,4.12,194.07,58,82
+MX_Ruby_Amber_5,MF,11538,11538,零有效连锁、零换站平均回访,Ruby 830 / Amber 200,1030,37,27.84,3.59,150.06,88,78
+MX_Ruby_Amber_7,MF,13636,13636,零有效连锁、零换站平均回访,Ruby 912 / Amber 224,1136,44,25.82,3.87,165.5,88,78
+MX_Ruby_Amber_10,MF,13636,13846,零有效连锁、零换站平均回访,Ruby 962 / Amber 248,1210,49,24.69,4.05,165.66,88,83
+MX_Ruby_Sapphire_0,MF,7200,7894,零有效连锁、零换站平均回访,Ruby 613 / Sapphire 199,812,24,33.83,2.96,164.77,64,77
+MX_Ruby_Sapphire_1,MF,8823,10000,零有效连锁、零换站平均回访,Ruby 671 / Sapphire 233,904,30,30.13,3.32,189.36,62,77
+MX_Ruby_Sapphire_4,MF,9473,10000,零有效连锁、零换站平均回访,Ruby 675 / Sapphire 242,917,28,32.75,3.05,186.08,64,77
+MX_Ruby_Sapphire_5,MF,11538,11538,零有效连锁、零换站平均回访,Ruby 804 / Sapphire 226,1030,29,35.52,2.82,168.74,56,109
+MX_Ruby_Sapphire_7,MF,13636,13636,零有效连锁、零换站平均回访,Ruby 881 / Sapphire 253,1134,34,33.35,3.0,187.44,55,110
+MX_Ruby_Sapphire_10,MF,13636,13846,零有效连锁、零换站平均回访,Ruby 960 / Sapphire 250,1210,36,33.61,2.98,164.4,64,115
+MX_Ruby_Amethyst_0,MF,7200,7894,零有效连锁、零换站平均回访,Ruby 730 / Amethyst 91,821,28,29.32,3.41,216.51,48,79
+MX_Ruby_Amethyst_1,MF,8823,10000,零有效连锁、零换站平均回访,Ruby 786 / Amethyst 129,915,33,27.73,3.61,233.42,49,80
+MX_Ruby_Amethyst_4,MF,8823,10000,零有效连锁、零换站平均回访,Ruby 807 / Amethyst 117,924,34,27.18,3.68,238.7,49,79
+MX_Ruby_Amethyst_5,MF,11538,11538,零有效连锁、零换站平均回访,Ruby 921 / Amethyst 121,1042,37,28.16,3.55,211.4,53,93
+MX_Ruby_Amethyst_7,MF,13636,13636,零有效连锁、零换站平均回访,Ruby 951 / Amethyst 179,1130,42,26.9,3.72,220.92,55,93
+MX_Ruby_Amethyst_8,MF,13636,13636,零有效连锁、零换站平均回访,Ruby 956 / Amethyst 184,1140,44,25.91,3.86,224.59,54,94
+MX_Ruby_Amethyst_10,MF,13636,13846,零有效连锁、零换站平均回访,Ruby 1014 / Amethyst 205,1219,47,25.94,3.86,228.49,55,97
+MX_Ruby_Jade_Sapphire_1,MF,9473,10000,零有效连锁、零换站平均回访,Ruby 765 / Jade 78 / Sapphire 79,922,35,26.34,3.8,155.53,57,104
+MX_Ruby_Jade_Sapphire_5,MF,11538,11538,零有效连锁、零换站平均回访,Ruby 802 / Jade 116 / Sapphire 109,1027,37,27.76,3.6,136.88,61,123
+MX_Ruby_Jade_Sapphire_7,MF,13636,13636,零有效连锁、零换站平均回访,Ruby 892 / Jade 117 / Sapphire 114,1123,39,28.79,3.47,134.27,68,123
+MX_Ruby_Jade_Sapphire_8,MF,13636,13636,零有效连锁、零换站平均回访,Ruby 894 / Jade 116 / Sapphire 124,1134,42,27.0,3.7,137.6,67,123
+MX_Ruby_Jade_Sapphire_10,MF,13846,13846,零有效连锁、零换站平均回访,Ruby 937 / Jade 115 / Sapphire 155,1207,41,29.44,3.4,129.12,76,123
+MX_Ruby_Amber_Sapphire_0,MF,7200,8571,零有效连锁、零换站平均回访,Ruby 522 / Amber 197 / Sapphire 84,803,27,29.74,3.36,139.26,93,62
+MX_Ruby_Amber_Sapphire_1,MF,8823,10000,零有效连锁、零换站平均回访,Ruby 579 / Amber 239 / Sapphire 75,893,30,29.77,3.36,145.35,96,64
+MX_Ruby_Amber_Sapphire_4,MF,9473,10000,零有效连锁、零换站平均回访,Ruby 652 / Amber 180 / Sapphire 84,916,31,29.55,3.38,134.92,93,73
+MX_Ruby_Amber_Sapphire_5,MF,11538,11538,零有效连锁、零换站平均回访,Ruby 589 / Amber 306 / Sapphire 106,1001,36,27.81,3.6,151.67,100,66
+MX_Ruby_Amber_Sapphire_7,MF,13636,13636,零有效连锁、零换站平均回访,Ruby 696 / Amber 293 / Sapphire 108,1097,41,26.76,3.74,166.21,100,66
+MX_Ruby_Amber_Sapphire_8,MF,13636,13636,零有效连锁、零换站平均回访,Ruby 749 / Amber 280 / Sapphire 94,1123,39,28.79,3.47,126.18,100,89
+MX_Ruby_Amber_Sapphire_10,MF,13846,13846,零有效连锁、零换站平均回访,Ruby 746 / Amber 309 / Sapphire 116,1171,47,24.91,4.01,172.21,100,68
+MX_Ruby_Amber_Amethyst_0,MF,7200,7894,零有效连锁、零换站平均回访,Ruby 652 / Amber 78 / Amethyst 84,814,31,26.26,3.81,126.4,92,70
+MX_Ruby_Amber_Amethyst_1,MF,9473,10000,零有效连锁、零换站平均回访,Ruby 649 / Amber 184 / Amethyst 81,914,38,24.05,4.16,152.49,54,111
+MX_Ruby_Amber_Amethyst_5,MF,11538,11538,零有效连锁、零换站平均回访,Ruby 768 / Amber 169 / Amethyst 87,1024,40,25.6,3.91,126.42,75,108
+MX_Ruby_Amber_Amethyst_7,MF,13636,13636,零有效连锁、零换站平均回访,Ruby 826 / Amber 184 / Amethyst 105,1115,42,26.55,3.77,126.32,91,97
+MX_Ruby_Amber_Amethyst_8,MF,13636,13636,零有效连锁、零换站平均回访,Ruby 840 / Amber 186 / Amethyst 104,1130,43,26.28,3.81,111.87,91,111
+MX_Ruby_Amber_Amethyst_10,MF,13846,13846,零有效连锁、零换站平均回访,Ruby 898 / Amber 165 / Amethyst 137,1200,53,22.64,4.42,151.52,90,88
+M20_Topaz_Sapphire_925_ed7,MF,12352,14000,零有效连锁、零换站平均回访,Topaz 737 / Sapphire 222,959,32,29.97,3.34,345.96,42,66
+M20_Topaz_Amethyst_925_fa9,MF,13846,14000,零有效连锁、零换站平均回访,Topaz 751 / Amethyst 209,960,32,30.0,3.33,308.58,51,61
+M20_Topaz_Amber_925_8ba,MF,13846,14000,零有效连锁、零换站平均回访,Topaz 754 / Amber 214,968,28,34.57,2.89,285.71,44,77
+M20_Topaz_Jade_925_596,MF,12352,14000,零有效连锁、零换站平均回访,Topaz 760 / Jade 193,953,29,32.86,3.04,257.85,48,77
+M20_Ruby_Topaz_Sapphire_925_995,MF,13636,13846,零有效连锁、零换站平均回访,Ruby 273 / Topaz 526 / Sapphire 209,1008,28,36.0,2.78,369.23,42,65
+M20_Topaz_Jade_925_37a,MF,12352,14000,零有效连锁、零换站平均回访,Topaz 759 / Jade 193,952,35,27.2,3.68,335.45,66,43
+M20_Topaz_Sapphire_925_1d1,MF,13846,14000,零有效连锁、零换站平均回访,Topaz 741 / Sapphire 223,964,28,34.43,2.9,276.77,43,81
+M20_Ruby_Topaz_Sapphire_925_0d1,MF,13636,13846,零有效连锁、零换站平均回访,Ruby 264 / Topaz 509 / Sapphire 242,1015,37,27.43,3.65,514.18,42,47
+M20_Topaz_Jade_Amethyst_925_451,MF,12352,14000,零有效连锁、零换站平均回访,Topaz 754 / Jade 121 / Amethyst 80,955,30,31.83,3.14,213.55,104,43
+M20_Ruby_Topaz_Amber_Sapphire_925_c5f,MF,13636,13846,零有效连锁、零换站平均回访,Ruby 333 / Topaz 475 / Amber 130 / Sapphire 85,1023,32,31.97,3.13,279.89,85,43
+M20_Topaz_Amethyst_1000_149,MF,14000,16153,零有效连锁、零换站平均回访,Topaz 809 / Amethyst 207,1016,35,29.03,3.44,297.34,51,67
+M20_Topaz_Sapphire_1000_1e7,MF,14000,16153,零有效连锁、零换站平均回访,Topaz 798 / Sapphire 219,1017,37,27.49,3.64,366.88,42,66
+M20_Topaz_Sapphire_1000_99c,MF,14000,16153,零有效连锁、零换站平均回访,Topaz 805 / Sapphire 221,1026,31,33.1,3.02,267.19,48,80
+M20_Topaz_Jade_1000_cfb,MF,14000,16153,零有效连锁、零换站平均回访,Topaz 812 / Jade 206,1018,33,30.85,3.24,275.43,48,77
+M20_Topaz_Amber_1000_0f4,MF,14000,16153,零有效连锁、零换站平均回访,Topaz 788 / Amber 229,1017,30,33.9,2.95,300.18,44,77
+M20_Ruby_Topaz_Sapphire_1000_c91,MF,14000,16153,零有效连锁、零换站平均回访,Ruby 291 / Topaz 565 / Sapphire 218,1074,30,35.8,2.79,387.45,42,66
+M20_Ruby_Amethyst_925_7d7,MF,13636,13636,零有效连锁、零换站平均回访,Ruby 910 / Amethyst 229,1139,43,26.49,3.78,222.68,55,93
+M20_Ruby_Jade_925_d0e,MF,13636,13636,零有效连锁、零换站平均回访,Ruby 906 / Jade 229,1135,48,23.65,4.23,195.02,60,97
+M20_Topaz_Amber_925_b7b,MF,13846,14000,零有效连锁、零换站平均回访,Topaz 706 / Amber 277,983,30,32.77,3.05,307.19,50,64
+M20_Topaz_Amber_925_809,MF,14000,14000,零有效连锁、零换站平均回访,Topaz 695 / Amber 298,993,28,35.46,2.82,249.81,53,75
+M20_Topaz_Amber_925_58a,MF,13846,14000,零有效连锁、零换站平均回访,Topaz 632 / Amber 339,971,35,27.74,3.6,345.67,53,53
+M20_Ruby_Topaz_Sapphire_925_B220e,MF,13636,13846,零有效连锁、零换站平均回访,Ruby 426 / Topaz 391 / Sapphire 223,1040,28,37.14,2.69,402.48,38,68
+M20_Ruby_Topaz_Sapphire_925_Ba08c,MF,13636,13846,零有效连锁、零换站平均回访,Ruby 351 / Topaz 457 / Sapphire 217,1025,35,29.29,3.41,486.7,39,54
+M20_Ruby_Topaz_Amethyst_925_B511e,MF,13636,13846,零有效连锁、零换站平均回访,Ruby 386 / Topaz 426 / Amethyst 221,1033,29,35.62,2.81,372.25,37,75
+M20_Ruby_Topaz_Amber_925_B4fc1,MF,13636,13846,零有效连锁、零换站平均回访,Ruby 334 / Topaz 388 / Amber 310,1032,35,29.49,3.39,412.8,50,50
+M20_Ruby_Topaz_Amber_925_Bdd67,MF,13636,13846,零有效连锁、零换站平均回访,Ruby 294 / Topaz 405 / Amber 328,1027,30,34.23,2.92,271.69,63,60
+M20_Ruby_Topaz_Jade_925_B07df,MF,13636,13846,零有效连锁、零换站平均回访,Ruby 352 / Topaz 462 / Jade 211,1025,30,34.17,2.93,214.26,46,104
+M20_Ruby_Topaz_Amber_Sapphire_925_B8dd0,MF,13636,13846,零有效连锁、零换站平均回访,Ruby 359 / Topaz 451 / Amber 129 / Sapphire 87,1026,34,30.18,3.31,330.12,74,42
+M20_Ruby_Topaz_Jade_Amethyst_925_B252a,MF,13636,14000,零有效连锁、零换站平均回访,Ruby 241 / Topaz 564 / Jade 121 / Amethyst 84,1010,31,32.58,3.07,236.87,104,41
+M20_Ruby_Sapphire_925_B33cb,MF,13636,13636,零有效连锁、零换站平均回访,Ruby 891 / Sapphire 245,1136,38,29.89,3.35,201.7,64,88
+M20_Ruby_Sapphire_925_B37e3,MF,13636,13636,零有效连锁、零换站平均回访,Ruby 840 / Sapphire 301,1141,41,27.83,3.59,231.53,64,77
+M20_Ruby_Amber_Sapphire_925_B3b22,MF,13636,13636,零有效连锁、零换站平均回访,Ruby 712 / Amber 277 / Sapphire 129,1118,42,26.62,3.76,169.39,150,44
+M20_Ruby_Jade_925_B2181,MF,13636,13636,零有效连锁、零换站平均回访,Ruby 824 / Jade 316,1140,51,22.35,4.47,183.75,66,94
+M20_Ruby_Amethyst_925_Befe1,MF,13636,13636,零有效连锁、零换站平均回访,Ruby 904 / Amethyst 226,1130,50,22.6,4.42,245.55,59,78
+M20_Ruby_Topaz_Sapphire_1000_Bc3d0,MF,14000,14000,零有效连锁、零换站平均回访,Ruby 444 / Topaz 436 / Sapphire 223,1103,31,35.58,2.81,420.67,38,69
+M20_Ruby_Topaz_Amethyst_1000_B792b,MF,14000,16153,零有效连锁、零换站平均回访,Ruby 338 / Topaz 529 / Amethyst 220,1087,34,31.97,3.13,419.69,35,74
+M20_Ruby_Topaz_Amber_1000_Bd169,MF,14000,14000,零有效连锁、零换站平均回访,Ruby 332 / Topaz 432 / Amber 326,1090,38,28.68,3.49,411.32,50,53
+M20_Ruby_Topaz_Amber_Sapphire_1000_B9748,MF,14000,16153,零有效连锁、零换站平均回访,Ruby 209 / Topaz 631 / Amber 130 / Sapphire 86,1056,37,28.54,3.5,330.41,68,47
+M20_Ruby_Sapphire_1000_Baeeb,MF,13636,13846,零有效连锁、零换站平均回访,Ruby 915 / Sapphire 284,1199,44,27.25,3.67,223.03,64,84
+M20_Ruby_Amber_Sapphire_1000_B2919,MF,13846,13846,零有效连锁、零换站平均回访,Ruby 766 / Amber 272 / Sapphire 143,1181,44,26.84,3.73,163.17,154,47

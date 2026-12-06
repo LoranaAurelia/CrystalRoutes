@@ -1,11 +1,11 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>属性与计算核对 · CrystalRoutes</title><link rel="stylesheet" href="style.css?v=repo1"><link rel="stylesheet" href="reading-v2.css">
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>属性与计算核对 · CrystalRoutes</title><link rel="stylesheet" href="style.css?v=fit1"><link rel="stylesheet" href="reading-v2.css">
 <header class="shell top"><a class="brand" href="index.html">✳ 桃枝矿路台</a><nav><a href="math.html#skill">公式</a><a href="index.html">选线 →</a><a class="repoLink" href="https://github.com/LoranaAurelia/CrystalRoutes" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看 CrystalRoutes 仓库" title="查看 GitHub 仓库"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="4" cy="3" r="1.75"/><circle cx="4" cy="13" r="1.75"/><circle cx="12" cy="3" r="1.75"/><path d="M4 5v6m8-6v1c0 4-8 1-8 5"/></svg>GitHub <span aria-hidden="true">↗</span></a></nav></header>
 <main class="shell"><article class="paper"><div class="eyebrow">CRYSTAL ROUTES　 /　 2026.12.06</div><h1>属性与计算核对</h1>
 <p>容量看满效率平均回访，收益另算换站。旧 T 表用于解释建库时的取舍。路线坐标、站序和路线码保持不变。</p>
 <h2>会改变选线的地方</h2>
 <ul><li>旧版同时卡原档配额和技能最密集窗口，换站慢还可以放宽容量。新版按当前两种 tick 和平均覆盖率直接反推，假定零换站耗时，严格超过挖完后 300 秒的刷新要求。开启需复核路线仍可查看低于下限的选项。</li>
 <li>原 Topaz 生成器和 9 条单色路线的静态标签沿用 3800。现按 3500 重算。原网页输入矿速后的实时换算已经是 3500。例如 R3 930 的原参考区间应为 9–10 tick。</li>
-<li>原 T 表和按 tick 回推的参考量偶有冲突。例如 9000 MS 的 MF 四色原代码取 875，同档建库表取 925。现在已对齐标注，参考量只用于提示能否试低档。</li>
+<li>宝石路线按实际矿量和当前技能反推矿速上限。路线名中的数字仅用于识别。</li>
 <li>普通排序保留价格情景，Topaz 从 2.50M 抬至 NPC 的 2.56M，Ruby 假设 2.50M，四色假设 2.80M。收益计算留空时用各自 NPC 价。按常规或 Derpy 模式和 Bazaar Flipper 等级计算 BZ 税后价，再与 NPC 取高，未计 NPC 限额、合成损耗、成交量或各色掉落差异。</li>
 <li>可填技能不加成的常态矿速部分，或用实测爆发总矿速覆盖。有效宝石连锁默认 0，可按每 100 手多清掉的圈内格数填写。此项增加消耗速度，不重复增加每圈产量。旧玩家配置码缺少的新字段按 0 解读。</li>
 <li>CSV 冷却间隔保留毫秒。旧表把 81.216 写成 81.22，用显示值反算可能差一格。</li></ul>

@@ -85,6 +85,7 @@ def check(paths, math):
             if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != digest:
                 raise ValueError(f"Refresh audit-kit.zip for {name}")
         if math:
+            subprocess.run(["node", str(ROOT / "tools" / "check-capacity.cjs")], cwd=ROOT, check=True)
             with tempfile.TemporaryDirectory() as tmp:
                 for name in ("check-party.cjs", "engine.cjs", "snapshot.json"):
                     (Path(tmp) / name).write_bytes(z.read(name))
