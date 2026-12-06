@@ -92,9 +92,54 @@ $('flexible').checked=requested.get('flex')==='1'||(!linked&&requested.get('gem'
 const rawSpeed=()=>$('speed').value.trim().replace(/[,，\s]/g,'');
 const panelSpeed=()=>/^\d{1,10}$/.test(rawSpeed())?Number(rawSpeed()):0;
 const speed=()=>panelSpeed()?panelSpeed()+skillInput().bonus:0;
-function tickLabel(g,ms){
-  const ticks=ticksAt(g,ms);
-  return g+' '+ticks+' tick（'+(ticks/20).toFixed(2)+' 秒/格）';
+// All four BP7 gemstones have the same strength. Use the route model's
+// effective speeds and tick rounding, independent of filters and prices.
+const tickGroups=[
+ {gem:'Ruby',label:'Ruby',css:'rubyTick'},
+ {gem:'Jade',label:'BP7',css:'bpTick'},
+ {gem:'Topaz',label:'Topaz',css:'topazTick'}
+];
+const tickIcons=tickGroups.map(({gem,css})=>{
+ const names=css==='bpTick'?['Amber','Jade','Sapphire','Amethyst']:[gem];
+ return '<span class="tickGems" aria-hidden="true">'+names.map(g=>icon(g,names.length===1?13:7)).join('')+'</span>';
+});
+tickGroups.forEach(({css},i)=>$('tickReadout').querySelector('th.'+css).insertAdjacentHTML('afterbegin',tickIcons[i]));
+$('tickToggle').onclick=()=>{
+ const open=$('tickNotes').hidden;
+ $('tickNotes').hidden=!open;
+ $('tickToggle').setAttribute('aria-expanded',String(open));
+ $('tickToggle').setAttribute('aria-label',(open?'收起':'显示')+'每格秒数与矿速明细');
+ $('tickToggle').querySelector('span').textContent=open?'−':'+';
+};
+let lastTicks='',trayTicks='';
+function showTicks(ms,s,a,ok,bonuses){
+ const box=$('tickReadout');
+ const key=ok&&ms?[ms,a.high,s.level,bonuses.join('|'),s.spread,s.flatMS,!!legacyGear].join('/'):null;
+ if(key===lastTicks)return;
+ lastTicks=key;box.hidden=!key;
+ if(!key){
+  $('tickRows').replaceChildren();$('tickNotes').replaceChildren();
+  $('tickSpoken').textContent='';trayTicks='';return;
+ }
+ const rows=[['常态',ms]];
+ if(s.level)rows.push(['技能',a.high]);
+ const spoken=[];
+ $('tickRows').innerHTML=rows.map(([name,value])=>{
+  spoken.push(name+" "+fmt(value)+" MS");
+  const cells=tickGroups.map(({gem,label,css})=>{
+   const t=ticksAt(gem,value),seconds=(t/20).toFixed(2);
+   spoken.push(label+' '+t+' tick');
+   return `<td class="${css}" title="${seconds} 秒/格"><b>${fmt(t)}</b>t<span class="tickSeconds">${seconds}s</span></td>`;
+  });
+  return `<tr><th scope="row"><span>${name}</span><b>${fmt(value)}</b></th>${cells.join('')}</tr>`;
+ }).join('');
+ $('tickSpoken').textContent=spoken.join('，');
+ const notes=['BP7 包括 Amber、Jade、Sapphire 和 Amethyst。每格用时按 20 tick/秒计算。'];
+ if(bonuses.length)notes.push(bonuses.join(' · '));
+ if(!s.level)notes.push('Mining Speed Boost 已关闭。');
+ if(s.spread)notes.push('宝石连锁改变每圈消耗，单格 tick 不变。');
+ $('tickNotes').textContent=notes.join(' ');
+ trayTicks=tickGroups.map(({gem,label,css})=>`<span class="${css}">${label}<b>${ticksAt(gem,ms)}${s.level?'→'+ticksAt(gem,a.high):''}t</b></span>`).join('');
 }
 const bpCount=r=>['Jade','Amethyst','Amber','Sapphire'].reduce((n,g)=>n+(r.amounts[g]||0),0);
 const pctBP=r=>bpCount(r)/r.count;
@@ -202,9 +247,7 @@ function renderSelection(){
   $('manualMix').hidden=!!preset;
   document.querySelectorAll('#sort [data-bp]').forEach(o=>o.hidden=gem!=='mix');
   if(!Object.hasOwn(sorters,$('sort').value)||$('sort').selectedOptions[0]?.hidden)$('sort').value='balanced';
-  const minerals=gem==='mix'?(preset?(['double','triple','noRuby'].includes(preset)?['Topaz','Jade']:['rubyOne','rubyTwo'].includes(preset)?['Ruby','Jade']:['Topaz','Ruby','Jade']):[...wanted]):gem?[gem]:[];
-  $('tickReadout').hidden=!ms||!minerals.length;
-  $('tickReadout').textContent=ms?minerals.map(g=>preset&&gem==="mix"&&g==="Jade"?tickLabel(g,ms).replace("Jade","BP7"):tickLabel(g,ms)).join(' · '):'';
+  const minerals=[...wanted];
   function matches(r){
     const ruby=!!r.amounts.Ruby,topaz=!!r.amounts.Topaz,n=Object.keys(r.amounts).length;
     switch(preset){
@@ -410,7 +453,7 @@ function refreshSkill(){
  $('proGain').textContent='+'+($('blue').checked?755:750)+' MS';
  const ok=validSkill(s,ms)&&ms<=9999999999;
  const bonuses=[s.flow&&!legacyGear?'Flowstate +600':'',s.professional&&!legacyGear?'Professional +'+s.flatMS:'',s.spread?'宝石连锁 +'+s.spread+'':''].filter(Boolean);
- $('effectiveSpeed').textContent=ms?'有效矿速 '+fmt(ms)+' MS'+(bonuses.length?' · '+bonuses.join(' · '):''):bonuses.join(' · ');
+ showTicks(ms,s,a,ok,bonuses);
  $('gearTravel').value=d;$('gearTravelOut').textContent=d?'单格采时 × '+d:'零换站';
  $('gearTravel').setAttribute('aria-valuetext',$('gearTravelOut').textContent);
  $('gearExamples').textContent=ms?['Ruby','Topaz','Jade'].map(g=>(g==='Jade'?'BP7':g)+' '+(ticksAt(g,ms)*d/20).toFixed(2)).join(' · ')+' 秒/次':'输入面板矿速后显示各矿种的换站秒数。';
@@ -539,7 +582,7 @@ function planMode(){
  document.querySelector('.fields').classList.toggle('planning',planning);
  $('speed').placeholder=planning?'输入矿速，例如 11000':'例如 11000，留空查看全部路线';
  if(!planning){$('comparison').replaceChildren();return false;}
- for(const id of ['mix','filters','others','tickReadout','powder'])$(id).hidden=true;
+ for(const id of ['mix','filters','others','powder'])$(id).hidden=true;
  $('results').hidden=false;$('heading').textContent=teamMode?'你的单人对照':'MF 收益对比';
  $('travelOut').textContent='常态单格采时 × '+hopCost();
  $('travelExamples').textContent=$('gearExamples').textContent;
@@ -925,7 +968,8 @@ function syncSummary(){
  $('marketTag').textContent=warnings?'! '+warnings:n+off||'';
  $('paceTag').textContent=hopCost()!==4||+$('tradeoff').value!==3?'•':'';
  $('limitTag').textContent=['maxArea','maxHops','minBP'].filter(k=>$(k).value).length+Number($('kind').value!=='all')+Number($('relax').checked)||'';
- $('planLine').textContent=[n?n+' 种手填价':'NPC 价',off?'排除 '+off+' 种':'',n?($('taxMode').value==='derpy'?'Derpy ':'BZ ')+selectedTax()+'%':'','换站用时为单格采时的 '+hopCost()+' 倍','让利 '+$('tradeoff').value+'%',warnings?'请查看价格提示':''].filter(Boolean).join(' · ');
+ $('planLine').title='换站 ×'+hopCost()+' 表示每次换站耗时为常态单格采时的 '+hopCost()+' 倍';
+ $('planLine').textContent=[n?n+' 种手填价':'NPC 价',off?'排除 '+off+' 种':'',n?($('taxMode').value==='derpy'?'Derpy ':'BZ ')+selectedTax()+'%':'','换站 ×'+hopCost(),'让利 '+$('tradeoff').value+'%',warnings?'请查看价格提示':''].filter(Boolean).join(' · ');
  const invalid=rawSpeed()&&!speed();
  $('promptLine').textContent=invalid?'请输入正整数矿速':!skillOK?'请检查技能与装备':!Duo.active.valid?'请核对同厅路线码':!planning&&!selectedGem()?'选择宝石，或切换到收益计算':!speed()?(planning?'输入面板矿速开始计算':'未填矿速 · 显示全部路线'):fmt(speed())+' 有效 MS · '+gear;
  $('jumpList').hidden=($('results').hidden&&!(teamMode&&guests().some(x=>x.value.trim())))||!!invalid||!skillOK||!Duo.active.valid;
@@ -1119,7 +1163,20 @@ function updateTray(){
  $('trayUp').hidden=!past;
  $('trayResults').hidden=$('jumpList').hidden||!past||(!teamMode&&$('results').getBoundingClientRect().top<80)||teamMode&&$('teamResult').getBoundingClientRect().top<80;
  $('trayResults').textContent=teamMode?'配线 ↓':'结果 ↓';
- $('trayContext').textContent=flow.pins.length?flow.pins.map(x=>shortName(byId.get(x))).join('  /  '):$('promptLine').textContent;
+ // Reuse the mobile action bar while editing gear below the speed field.
+ const context=$('trayContext'),gear=$('gearPanel');
+ const show=!!(visible&&narrow.matches&&!flow.pins.length&&trayTicks&&gear.open&&
+  $('tickReadout').getBoundingClientRect().bottom<0&&gear.getBoundingClientRect().bottom>0&&
+  gear.getBoundingClientRect().top<innerHeight-$('actionTray').offsetHeight);
+ context.classList.toggle('showTicks',show);
+ if(show){
+  if(context.dataset.ticks!==trayTicks){context.innerHTML=trayTicks;context.dataset.ticks=trayTicks}
+  context.setAttribute('aria-label',$('tickSpoken').textContent);
+ }else{
+  delete context.dataset.ticks;context.removeAttribute('aria-label');
+  const label=flow.pins.length?flow.pins.map(x=>shortName(byId.get(x))).join('  /  '):$('promptLine').textContent;
+  if(context.textContent!==label)context.textContent=label;
+ }
  document.body.classList.toggle('hasTray',visible);
 }
 let trayFrame=0;
@@ -1185,7 +1242,11 @@ function refreshFlow(){
  const count=flow.listCount,ready=!$('results').hidden&&!$('jumpList').hidden;
  if(ready){
   $('jumpList').textContent=count?'查看 '+count+' 条 ↓':'查看原因 ↓';
-  if(planning&&flow.choice)$('promptLine').textContent='推荐 '+shortName(flow.choice.r)+' · 最高收益的 '+pct(flow.choice.rate/planBest);
+  if(planning&&flow.choice){
+   const share=document.createElement('b');
+   share.className='promptShare';share.textContent='最高收益的 '+pct(flow.choice.rate/planBest);
+   $('promptLine').replaceChildren('推荐 '+shortName(flow.choice.r)+' · ',share);
+  }
   else if(!count)$('promptLine').textContent='当前无匹配路线';
  }
  $('flowFix').replaceChildren();
@@ -1227,7 +1288,7 @@ for(const id of railIds){
   $(id).open=!$(id).open;syncRail(id);
   if($(id).open&&id==='avoidPanel')$('avoidKeys').focus({preventScroll:true});
  };
- $(id).addEventListener('toggle',()=>syncRail($(id).open?id:null));
+ $(id).addEventListener('toggle',()=>{syncRail($(id).open?id:null);queueTray()});
 }
 narrow.addEventListener('change',()=>syncRail());
 function quickChoice(){

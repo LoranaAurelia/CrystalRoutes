@@ -112,7 +112,6 @@ input[aria-invalid=true]{border-color:#ed8296}
 @media(max-width:760px){.lobbyTop,#matches{grid-template-columns:1fr}.lobby figure{max-width:420px;width:100%;justify-self:center}.tabs select{margin-left:0}}
 @media(max-width:460px){header.top{height:auto;min-height:60px;flex-wrap:wrap;gap:6px;padding:10px 0}header.top nav{gap:9px;font-size:12px}.lobbyControls,.candidate,.lobby figure{padding:14px}}
 .reason{color:var(--green);margin:-6px 0 13px}
-.intro #tickReadout{font-size:14px;color:var(--green);margin-top:12px;font-variant-numeric:tabular-nums}
 #mix{margin:18px 0;font-size:14px}
 #minerals,.parts{display:flex;flex-wrap:wrap;gap:8px 12px}
 #minerals{margin-bottom:12px}
@@ -314,7 +313,6 @@ body dialog::backdrop{background:#08060fc9}
 .terminal .fields #speed,.terminal .fields select,.terminal #mixSummary,.terminal #mix select,.terminal .limits input,.terminal .limits select,.terminal #planner .money input{height:40px;padding:7px 11px;line-height:1.4}
 .terminal #planner .money input{padding-right:28px}
 .terminal #mixSummary{min-height:0}
-.terminal #tickReadout{margin:10px 0 0;font-size:13px;color:var(--muted)}
 .terminal #mix{margin-top:13px}.terminal #minerals button{}
 .terminal #planner{margin:14px 0 0;padding:0;border:0}
 .tools{display:flex;gap:8px;flex-wrap:wrap}
@@ -560,7 +558,6 @@ body #planner input[type=range]::-moz-range-thumb{width:12px;height:15px;backgro
 .terminal #mix{padding-top:11px;border-top:1px dashed var(--line)}
 .terminal #mix .mixPreset{margin:0 0 9px}
 .terminal #mix .tip{margin:4px 0 6px}
-.terminal #tickReadout{line-height:1.5}
 .terminal #activeFilters,.terminal #flowFix{display:flex;flex-wrap:wrap;gap:7px}
 .terminal #activeFilters:not(:empty){padding:0 20px 14px}
 .terminal #flowFix:not(:empty){margin:8px 0 18px}
@@ -644,7 +641,6 @@ html:has(.hasTray){scroll-padding-bottom:calc(74px + env(safe-area-inset-bottom)
 
 #quickSettings{display:none}
 .terminal .speedField{min-width:0}
-.terminal #tickReadout{line-height:1.5;font-size:12px}
 .terminal #quickChoice{display:block;text-align:left;width:100%;color:var(--green);padding:9px 0;border-bottom:1px dashed var(--line)}
 .terminal .card .lineTitle>span{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .terminal .card .lineTitle .flag,.terminal .card .lineTitle .caution{font-size:12px}
@@ -669,15 +665,11 @@ html:has(.hasTray){scroll-padding-bottom:calc(74px + env(safe-area-inset-bottom)
  .terminal .rail .rack[open]{padding:10px 14px}
  .terminal .rail #capacityHints{margin:0}
  .terminal .finder .fields #speed{margin:0}
- .terminal .finder .speedField{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
- .terminal .finder .speedField label{flex:1}
- .terminal #tickReadout{margin:0;max-width:45%;text-align:right}
 }
 @media(max-width:630px){
  .terminal .finder .speedField{display:block}
  .terminal .finder .speedField label[for=speed]{display:grid;grid-template-columns:auto 1fr;gap:5px;align-items:center}
  .terminal .finder .speedField #speed{grid-column:1/-1}
- .terminal #tickReadout{display:none}
  .terminal .barHead{gap:7px;margin-bottom:7px}
  .terminal .resultHead{flex:1;gap:3px 7px}
  .terminal .resultHead h2{font-size:16px}
@@ -836,8 +828,6 @@ body .top nav a.repoLink:hover,body .top nav a.repoLink:focus-visible{background
 
 .terminal .card>.fitStatus{display:block;font-size:13px;line-height:1.5;margin:4px 0 0}.terminal .fitStatus.pass{color:#87e6c4}.terminal .fitStatus.fail{color:#ffc680}
 
-.terminal #effectiveSpeed{font-size:13px;line-height:1.6;color:#90e8ce;margin-top:6px}
-.terminal #effectiveSpeed:empty{display:none}
 .terminal #boostBox .gearHelp,.terminal #boostBox .gearTravel small,.terminal #legacyInfo{display:block;color:var(--muted);line-height:1.65;font-size:13px}
 .terminal #boostBox .gearTravel{border-top:1px dashed var(--line);margin-top:12px;padding-top:12px}
 .terminal #boostBox .gearTravel label{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:14px}
@@ -856,3 +846,67 @@ body .top nav a.repoLink:hover,body .top nav a.repoLink:focus-visible{background
 .terminal #boostBox #gearTravel{appearance:none;height:5px;border:none;border-radius:0;padding:0;background:linear-gradient(to right,#edb2d7 0 var(--fill),#463951 var(--fill) 100%)}
 .terminal #gearTravel::-webkit-slider-thumb{appearance:none;width:16px;height:20px;border:1px solid #15111d;border-radius:0;background:#edb2d7;outline:1px solid #edb2d7}
 .terminal #gearTravel::-moz-range-thumb{width:16px;height:20px;border:1px solid #15111d;border-radius:0;background:#edb2d7;outline:1px solid #edb2d7}
+
+/* Per-block timing, shared by all three modes. */
+.terminal .rubyTick{--ore:#ff889e}
+.terminal .bpTick{--ore:#82e1c2}
+.terminal .topazTick{--ore:#ffd074}
+.terminal #promptLine .promptShare{display:inline-block;font-weight:inherit}
+.terminal #planner .subline{flex-wrap:nowrap;align-items:center}
+.terminal #planner .subline small{min-width:0;line-height:1.6;text-wrap:pretty}
+.terminal #tickReadout{
+ min-width:0;margin:9px 0 0;border:1px solid var(--line);background:#121019;
+ font-size:13px;line-height:1.35;font-variant-numeric:tabular-nums
+}
+.terminal #tickReadout[hidden],.terminal #tickNotes[hidden]{display:none}
+#tickReadout table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0;font-size:inherit}
+#tickReadout .tickSpeed{width:36%}
+#tickReadout :is(th,td){padding:2px 4px;border:0;text-align:center;vertical-align:middle;overflow-wrap:anywhere}
+#tickReadout th:first-child{text-align:left;padding-left:9px;padding-right:8px;border-right:1px solid var(--line)}
+#tickReadout thead th{background:#211b2a;color:var(--ore,var(--muted));font-size:12px;font-weight:600;padding-block:1px;white-space:nowrap}
+#tickReadout thead th:first-child{padding:0}
+.terminal #tickToggle{
+ display:flex;align-items:center;justify-content:space-between;width:100%;min-height:29px;
+ padding:2px 9px;border:0;background:transparent;color:var(--muted);font:inherit;text-align:left
+}
+.terminal #tickToggle span{color:var(--pink);font-size:15px}
+.terminal #tickToggle:is(:hover,:focus-visible){background:#34253c;color:var(--ink)}
+.terminal #tickToggle:focus-visible{outline:2px solid var(--pink);outline-offset:-2px}
+#tickReadout tbody th{font-size:12px;font-weight:400;color:var(--muted)}
+#tickReadout tbody th b{float:right;font-size:13px;color:var(--ink)}
+#tickReadout tbody tr+tr th b{color:#edb9de}
+#tickReadout td{color:var(--ore);font-size:12px}
+#tickReadout td b{font-size:15px}
+#tickReadout tbody tr:first-child>*{padding-top:3px}
+#tickReadout tbody tr:last-child>*{padding-bottom:3px}
+#tickReadout .tickGems{display:inline-grid;width:14px;height:14px;place-items:center;vertical-align:middle;margin-right:5px;overflow:hidden}
+#tickReadout .bpTick .tickGems{grid-template-columns:7px 7px}
+#tickReadout .tickGems canvas{display:block;margin:0;image-rendering:pixelated}
+#tickReadout .tickSeconds{display:none;color:var(--muted);font-size:11px}
+#tickReadout:has(#tickToggle[aria-expanded=true]) .tickSeconds{display:block}
+#tickNotes{padding:7px 9px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.65}
+@media(min-width:1061px){
+ .terminal .finder .fields:not(.planning){grid-template-columns:minmax(292px,1fr) minmax(0,1.55fr)}
+}
+@media(min-width:631px){
+ .terminal .finder .planning .speedField:has(#tickReadout:not([hidden])){
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(265px,1.2fr);gap:16px;align-items:start
+ }
+ .terminal .planning #tickReadout{margin:0}
+}
+@media(min-width:631px) and (max-width:1060px){
+ .terminal .finder .fields .speedField:has(#tickReadout:not([hidden])){
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(265px,1.2fr);gap:16px;align-items:start
+ }
+ .terminal .finder #tickReadout{margin:0}
+}
+@media(max-width:380px){
+ #tickReadout .tickGems{display:none}
+ #tickReadout th:first-child{padding-inline:6px}
+ .terminal #tickToggle{padding-inline:6px}
+}
+#actionTray #trayContext.showTicks{
+ display:flex;justify-content:space-evenly;gap:3px;line-height:1.35;text-align:center
+}
+#trayContext.showTicks span{color:var(--ore);font-size:11px;min-width:0}
+#trayContext.showTicks b{display:block;font-size:12px}
