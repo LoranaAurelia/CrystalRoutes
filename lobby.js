@@ -146,7 +146,7 @@ function render(){
   drawMap(other);
   $('summary').textContent='厅内 '+members.length+' 条 · '+(other?'地图对照 '+label(other):'当前筛选没有候选，可切换分类或宝石。');
   $('matches').innerHTML=list.map(({r,checks,safe})=>`<article class="candidate ${focus===r.id?'focused':''}">
-    <h3>${label(r)}</h3>${RouteCards.composition(r,true)}<small>默认满技能、含 Sky Mall · ${RouteFit.limitText(r,RouteFit.referenceSkill)}</small>
+    <h3>${label(r)}</h3>${RouteCards.composition(r,true)}<small>零换站、满技能、无连锁、含 Sky Mall · ${RouteFit.limitText(r,RouteFit.referenceSkill)}</small>
     <details><summary>${place(r)} · 坐标范围</summary>${locationInfo(r)}</details>
     ${checks.map(describe).join('')}
     <div class="rowLinks"><button class="outline" data-map="${r.id}">地图对照 ↑</button>

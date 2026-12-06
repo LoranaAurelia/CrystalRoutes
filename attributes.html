@@ -1,14 +1,11 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>属性与计算核对 · CrystalRoutes</title><link rel="stylesheet" href="style.css?v=fit1"><link rel="stylesheet" href="reading-v2.css">
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>属性与计算核对 · CrystalRoutes</title><link rel="stylesheet" href="style.css?v=gear1"><link rel="stylesheet" href="reading-v2.css">
 <header class="shell top"><a class="brand" href="index.html">✳ 桃枝矿路台</a><nav><a href="math.html#skill">公式</a><a href="index.html">选线 →</a><a class="repoLink" href="https://github.com/LoranaAurelia/CrystalRoutes" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看 CrystalRoutes 仓库" title="查看 GitHub 仓库"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="4" cy="3" r="1.75"/><circle cx="4" cy="13" r="1.75"/><circle cx="12" cy="3" r="1.75"/><path d="M4 5v6m8-6v1c0 4-8 1-8 5"/></svg>GitHub <span aria-hidden="true">↗</span></a></nav></header>
-<main class="shell"><article class="paper"><div class="eyebrow">CRYSTAL ROUTES　 /　 2026.12.06</div><h1>属性与计算核对</h1>
-<p>容量看满效率平均回访，收益另算换站。旧 T 表用于解释建库时的取舍。路线坐标、站序和路线码保持不变。</p>
-<h2>会改变选线的地方</h2>
-<ul><li>旧版同时卡原档配额和技能最密集窗口，换站慢还可以放宽容量。新版按当前两种 tick 和平均覆盖率直接反推，假定零换站耗时，严格超过挖完后 300 秒的刷新要求。开启需复核路线仍可查看低于下限的选项。</li>
-<li>原 Topaz 生成器和 9 条单色路线的静态标签沿用 3800。现按 3500 重算。原网页输入矿速后的实时换算已经是 3500。例如 R3 930 的原参考区间应为 9–10 tick。</li>
-<li>宝石路线按实际矿量和当前技能反推矿速上限。路线名中的数字仅用于识别。</li>
-<li>普通排序保留价格情景，Topaz 从 2.50M 抬至 NPC 的 2.56M，Ruby 假设 2.50M，四色假设 2.80M。收益计算留空时用各自 NPC 价。按常规或 Derpy 模式和 Bazaar Flipper 等级计算 BZ 税后价，再与 NPC 取高，未计 NPC 限额、合成损耗、成交量或各色掉落差异。</li>
-<li>可填技能不加成的常态矿速部分，或用实测爆发总矿速覆盖。有效宝石连锁默认 0，可按每 100 手多清掉的圈内格数填写。此项增加消耗速度，不重复增加每圈产量。旧玩家配置码缺少的新字段按 0 解读。</li>
-<li>CSV 冷却间隔保留毫秒。旧表把 81.216 写成 81.22，用显示值反算可能差一格。</li></ul>
+<main class="shell"><article class="paper"><div class="eyebrow">CRYSTAL ROUTES　 /　 PLAYER STATS</div><h1>属性与计算核对</h1>
+<h2>按面板值补齐宝石加成</h2><p>带上实际宠物，拿好工具，在要挖的区域看面板。填未开技能、Flowstate 还没叠层时的 Mining Speed。Heated 随热量变化时，可取较快一端。页面会列出补完加成的有效矿速。</p>
+<ul><li><a href="https://hypixelskyblock.minecraft.wiki/w/Flowstate">Flowstate III</a> 按连续挖满 200 格的 +600 计算。停挖 10 秒会掉层。若填的是满层面板，别再勾它。</li>
+<li><a href="https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Mountain">Professional</a> 按满级 +750 计算，勾蓝蛋后为 +755。它只在挖宝石时生效，<a href="https://hypixelskyblock.minecraft.wiki/w/Mining_Speed">不随 Mining Speed Boost 放大</a>。未满级可把实际加成计入输入并留空此项，爆发会略高估，接近 tick 分界时留余量。</li>
+<li><a href="https://hypixelskyblock.minecraft.wiki/w/Gemzie_Shard">Hunting · Gemzie</a> 满级加 2.5 Gemstone Spread。勾选时假定额外清掉的都是路线内矿，平均每 100 手多消耗 2.5 格。Abyssal Miner 单独影响冷却。</li></ul>
+<p>三个补充项初始都不勾，避免重复加入。技能默认开启，Core II 和蓝蛋各提升一级。满级持续 20 秒，油箱、Abyssal Miner 各减 10%，Sky Mall 本次减 20% 时，启动间隔为 77.76 秒。没刷到就取消勾选。关闭技能后，常驻加成和宝石连锁仍生效。</p>
 <h2>正式服参数</h2>
 <div class="scroll"><table><tr><th>目标</th><th>BP</th><th>强度</th><th>Flawless NPC</th><th>11000 MS 常态</th></tr>
 <tr><td>Ruby</td><td>6</td><td>2500</td><td>1.536M</td><td>7 tick</td></tr>
@@ -16,19 +13,13 @@
 <tr><td>Jade / Amber / Sapphire / Amethyst</td><td>7</td><td>3000</td><td>2.048M</td><td>8 tick</td></tr></table></div>
 <p>来源为<a href="https://hypixel.net/threads/hypixel-skyblock-0-27-3-magic-find-rework-accessory-bag-revamp-and-more.6169127/">正式服 0.27.3</a>、<a href="https://api.hypixel.net/v2/resources/skyblock/items">官方物品 API</a>、<a href="https://hypixelskyblock.minecraft.wiki/w/Gemstone">宝石表及 5 分钟刷新</a>和<a href="https://hypixelskyblock.minecraft.wiki/w/Mining_Speed">矿速断点</a>。仍按整 tick 计算，不加延迟修正。</p>
 <p><a href="https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Mountain">技能</a>冷却从开启起算，减免相乘。Core II 与蓝蛋各升一级，满配 20 秒，冷却 120×0.9×0.9×0.8=77.76 秒。Sky Mall 只在对应增益生效时勾选。<a href="https://hypixelskyblock.minecraft.wiki/w/Bal_Pet">Bal</a> 不额外减冷却。<a href="https://hypixelskyblock.minecraft.wiki/w/Magma_Fields">MF</a> 包含脚部 Y=64。4.49 手长、55 格传送和 ±0.30 瞄准盒是本站几何验收参数。</p>
-<h2>以 11000 MS 为例</h2>
-<p>假设有 Core II、有效连锁为 0，冷却好就开，全部常态矿速参与技能加成。三色列给出严格超过需求的最小整数格数。</p>
-<div class="scroll"><table><tr><th>配置</th><th>覆盖</th><th>Ruby</th><th>Topaz</th><th>四色</th></tr>
-<tr><td>满配</td><td>25.72%</td><td>1024</td><td>833</td><td>945</td></tr>
-<tr><td>仅缺 Sky Mall</td><td>20.58%</td><td>991</td><td>787</td><td>906</td></tr>
-<tr><td>仅缺蓝蛋</td><td>19.29%</td><td>983</td><td>775</td><td>896</td></tr>
-<tr><td>无蓝蛋和三项减免</td><td>12.50%</td><td>939</td><td>714</td><td>845</td></tr>
-<tr><td>不开技能</td><td>0%</td><td>859</td><td>602</td><td>752</td></tr></table></div>
-<p>满配时 858 格 Topaz 平均余量约 9 秒，952 格 R3 约 43 秒。若<a href="https://hypixelskyblock.minecraft.wiki/w/Gemstone_Spread">有效宝石连锁</a>为 5，Topaz 门槛升至 875 格，858 格退出推荐。平均余量无法保证每一圈，建议结合试跑。</p>
-<h2>同一批 218 条 MF 路线的变化</h2>
-<p>默认满配，未排除矿种，未放宽门槛。表中数字为通过的路线数。</p>
-<div class="scroll"><table><tr><th>MS</th><th>7000</th><th>8500</th><th>9000</th><th>10000</th><th>11000</th><th>11500</th><th>12000</th><th>13000</th></tr><tr><td>原版</td><td>200</td><td>188</td><td>137</td><td>115</td><td>89</td><td>89</td><td>36</td><td>1</td></tr><tr><td>现版</td><td>200</td><td>189</td><td>170</td><td>137</td><td>133</td><td>117</td><td>108</td><td>82</td></tr></table></div>
+<h2>计入换站以后</h2><p><a href="index.html?mode=best&amp;ms=9645&amp;flow=1&amp;professional=1&amp;gemzie=1">试算 ZHYQ65 的装备 ↗</a>。面板 9,645，勾 Flowstate III、满级 Professional、蓝蛋和 Gemzie，得到常态 11,000、技能中 41,735 MS。该线 1,001 格、36 跳。</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>换站</th><th>每次</th><th>平均圈时</th><th>最低格数</th><th>结果</th></tr></thead><tbody>
+<tr><td>0 倍</td><td>0 秒</td><td>296.80 秒</td><td>1,014</td><td>缺 13 格</td></tr>
+<tr><td>1 倍</td><td>0.37 秒</td><td>310.14 秒</td><td>969</td><td>余 32 格</td></tr>
+<tr><td>4 倍</td><td>1.48 秒</td><td>350.16 秒</td><td>834</td><td>余 167 格</td></tr></tbody></table></div>
+<p>临界换站时间约为每次 0.1001 秒。操作更快、跳过部分站点或缺矿时，实际回访可能提前。余量假定跳数不变且按原比例减少矿量。它不能保证任意结构覆盖后仍能跑通。</p><p>普通、收益、多人模式按同一公式检查。默认换站耗时相当于挖 4 格，设为 0 可以只保留连续挖掘也够的路线。离线规格和同厅地图上的固定参考值按零换站计算。</p>
 <h2>秘银和不确定项</h2>
 <p><a href="https://hypixelskyblock.minecraft.wiki/w/Mithril">秘银专页</a>说明蓝秘银不能瞬挖，与通用表列出的理论阈值有差异。本站保留蓝矿 4 tick 下限，灰、绿分别按 30001、48001 起理论瞬挖。全圈用最快灰矿估计消耗，通常偏高。<a href="https://hypixelskyblock.minecraft.wiki/w/Mining_Spread">Mining Spread</a>按邻矿足够时的期望值处理。300 秒仅为可改预算，尚未确认整个 CH 的秘银都按该时长刷新。</p>
 <p>旧版只计算刷新期间的消耗。加入首格采时并严格向上取整后，300 秒预算、4 tick、313 Spread 由 6195 变 6200。700 Spread 由 12000 变 12009，12007 格短线差 2 格，12131 格线通过。</p>
-<h2>复核范围</h2><p>对照 254 份逐矿 CSV，按每条路线去重后合计 310008 格。核对矿量、矿色和跳数。独立有理数实现与网页对照 2420 组，另测整 tick 边界、换站滑条不改变准入、440 组装备导出与玩家配置码。没有在真实大厅重跑。<a href="math.html#skill">数学推导</a> · <a href="audit-kit.zip">复核脚本</a></p></article></main></html>
+<h2>复核范围</h2><p>复核包提供有理数脚本、单人排序和多人配线复算。仓库测试覆盖逐色 tick 分界、换站倍数和容量上限。实际技能相位、连锁目标与大厅结构会改变结果。</p><p><a href="math.html#skill">数学推导</a> · <a href="audit-kit.zip">复核脚本</a></p></article></main></html>

@@ -835,3 +835,24 @@ body .top nav a.repoLink:hover,body .top nav a.repoLink:focus-visible{background
 }
 
 .terminal .card>.fitStatus{display:block;font-size:13px;line-height:1.5;margin:4px 0 0}.terminal .fitStatus.pass{color:#87e6c4}.terminal .fitStatus.fail{color:#ffc680}
+
+.terminal #effectiveSpeed{font-size:13px;line-height:1.6;color:#90e8ce;margin-top:6px}
+.terminal #effectiveSpeed:empty{display:none}
+.terminal #boostBox .gearHelp,.terminal #boostBox .gearTravel small,.terminal #legacyInfo{display:block;color:var(--muted);line-height:1.65;font-size:13px}
+.terminal #boostBox .gearTravel{border-top:1px dashed var(--line);margin-top:12px;padding-top:12px}
+.terminal #boostBox .gearTravel label{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:14px}
+.terminal #boostBox #gearTravel{width:100%;margin:12px 0;accent-color:#edb2d7;cursor:pointer}
+.terminal #boostBox #gearExamples,.terminal #gearTravelOut{color:#91e9ce}
+.terminal #legacyGear{padding:9px;border-left:2px solid #ffca88;margin-top:12px}
+.terminal .card>.fitStatus.paced{color:#ffd58a}
+.terminal .fitStatus .zeroNote{display:block;color:var(--muted);font-size:12px;line-height:1.6}
+.terminal #boostBox label{cursor:pointer}
+
+.terminal #boostBox table{width:100%;table-layout:fixed}
+.terminal #boostBox th{width:auto;overflow-wrap:anywhere}
+.terminal #boostBox td{width:76px;text-align:right}
+.terminal #boostBox td select{box-sizing:border-box;width:72px;min-width:72px;padding:5px 4px;font-size:14px}
+.terminal #gearPanel>summary>span,.terminal #gearTag{white-space:nowrap}
+.terminal #boostBox #gearTravel{appearance:none;height:5px;border:none;border-radius:0;padding:0;background:linear-gradient(to right,#edb2d7 0 var(--fill),#463951 var(--fill) 100%)}
+.terminal #gearTravel::-webkit-slider-thumb{appearance:none;width:16px;height:20px;border:1px solid #15111d;border-radius:0;background:#edb2d7;outline:1px solid #edb2d7}
+.terminal #gearTravel::-moz-range-thumb{width:16px;height:20px;border:1px solid #15111d;border-radius:0;background:#edb2d7;outline:1px solid #edb2d7}

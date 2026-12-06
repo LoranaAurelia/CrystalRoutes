@@ -85,15 +85,18 @@
   if(state?.page!=='index.html')return;
   const q=new URLSearchParams(state.q),team=q.get('mode')==='team';
   if(team&&!state.player)return;
-  const ms=team?state.player.ms:Number(q.get('ms'));
   const F=window.RouteFit,s=team?state.player.skill:F.fromQuery(q);
+  const input=Number((q.get('ms')||'').replace(/[,，\s]/g,''));
+  const ms=team?state.player.ms:input?input+(s.bonus||0):0;
+  const d=Number(team?(state.player.d??4):(q.get('travel')??4));
+  if(!Number.isInteger(d)||d<0||d>8)return;
   if(!Number.isSafeInteger(ms)||ms<1||ms>9999999999||!F.validSkill(s,ms))return;
   const r=JSON.parse(panel.dataset.fit);
-  const a=F.computeCycle(r,ms,0,s);
+  const a=F.computeCycle(r,ms,d,s);
   const box=document.createElement('div');
-  box.style.cssText='border-left:2px solid '+(a.ok?'#64e5ba':'#ffc680')+';padding:5px 9px;margin:8px 0;font-size:13px;line-height:1.6;white-space:pre-line';
+  box.style.cssText='border-left:2px solid '+(a.zeroOK?'#64e5ba':'#ffc680')+';padding:5px 9px;margin:8px 0;font-size:13px;line-height:1.6;white-space:pre-line';
   const status=!s.level?'未开技能':s.realCD?'实测冷却':s.sky?'含 Sky Mall −20%':'无 Sky Mall 减免';
-  box.textContent=ms.toLocaleString('en-US')+' MS · '+status+'\n'+F.marginText(r,a)+'（至少 '+a.minimum+'）\n'+F.limitText(r,s)+'\n零换站平均 '+a.ideal.toFixed(2)+' 秒 · 刷新需超过 '+(a.ideal-a.margin).toFixed(2)+' 秒';
+  box.textContent=ms.toLocaleString('en-US')+' 有效 MS · '+status+' · 连锁 '+s.spread+'%\n'+F.marginText(r,a)+'（至少 '+a.minimum+'）\n'+F.limitText(r,s,d)+'\n换站 '+(a.transfer/r.hops).toFixed(2)+' 秒/次 · 平均 '+a.lap.toFixed(2)+' 秒/圈\n'+F.zeroText(r,a)+' · '+F.paceText(a);
   ref.hidden=true;summary.append(box);
  }catch{/* A direct or malformed link keeps the labelled reference values. */}
  }

@@ -7,7 +7,7 @@
 <meta name="description" content="按矿速选择 Hypixel SkyBlock 水晶矿洞单矿或全 MF 混矿路线。比较矿物密度、每跳矿量，逐站预览并下载路点。">
 <title>桃枝矿路台 · CrystalRoutes</title>
 <link rel="icon" href="favicon.svg">
-<link rel="stylesheet" href="style.css?v=fit1">
+<link rel="stylesheet" href="style.css?v=gear1">
 <style>
 .fields .gemHead{display:flex;align-items:center;justify-content:flex-start;gap:14px;white-space:nowrap}
 .fields .mixToggle{display:inline-flex;align-items:center;gap:5px;font-size:14px;cursor:pointer}
@@ -16,8 +16,8 @@
 
 <script defer src="exposure.js?v=mfprice2"></script>
 <script defer src="routes.js?v=fit1"></script>
-<script defer src="capacity.js?v=fit1"></script><script defer src="app.js?v=fit1"></script>
-<script src="cards.js?v=fit1"></script><link rel="stylesheet" href="waypointer.css?v=mfprice2"><script src="waypointer.js?v=mfprice2"></script><script defer src="wp-routes.js?v=fit1"></script><link rel="stylesheet" href="duo.css?v=1"><script src="duo-data.js?v=1"></script><script src="duo.js?v=party1"></script></head>
+<script defer src="capacity.js?v=gear1"></script><script defer src="app.js?v=gear1"></script>
+<script src="cards.js?v=gear1"></script><link rel="stylesheet" href="waypointer.css?v=mfprice2"><script src="waypointer.js?v=mfprice2"></script><script defer src="wp-routes.js?v=fit1"></script><link rel="stylesheet" href="duo.css?v=1"><script src="duo-data.js?v=1"></script><script src="duo.js?v=party1"></script></head>
 <body class="terminal">
 <header class="shell top">
  <a class="brand" href="index.html"><span>✳</span>桃枝矿路台</a>
@@ -32,9 +32,9 @@
  <div class="intro">
  <div class="planModes" role="group" aria-label="选线方式"><button id="normalMode" aria-pressed="true">按矿种选线</button><button id="bestMode" aria-pressed="false">收益计算</button><button id="teamMode" aria-pressed="false">多人配线</button></div>
  <div class="fields">
-    <div class="speedField"><label for="speed">Mining Speed <small>不含技能</small>
+    <div class="speedField"><label for="speed">面板矿速 <small>未开技能、未叠 Flowstate</small>
      <input id="speed" aria-describedby="promptLine" type="text" inputmode="numeric" autocomplete="off" maxlength="10" enterkeyhint="go" placeholder="例如 11000">
-    </label><p id="tickReadout" role="status" hidden></p></div>
+    </label><div id="effectiveSpeed" role="status"></div><p id="tickReadout" role="status" hidden></p></div>
     <div class="gemField">
      <div class="gemHead"><strong id="gemLabel">目标宝石</strong><button class="link" id="gemClear" hidden>全部混矿</button>
       <label class="mixToggle"><input type="checkbox" id="mixedMode" aria-controls="minerals mix">混矿</label>
@@ -65,7 +65,7 @@
  <div id="prices"></div>
  <small>手填行情，仅在本地计算。<a href="https://api.hypixel.net/v2/resources/skyblock/items">NPC 价格来源 ↗</a> · <a href="https://hypixelskyblock.minecraft.wiki/w/Bazaar">税率来源 ↗</a></small></div>
  <div id="pacePanel" class="toolPane" hidden><div class="sliders">
-  <div><label for="travel">换站用时 <output id="travelOut"></output></label><input id="travel" type="range" min="2" max="8" value="4" step="1"><small id="travelExamples"></small><small>从停挖到下一站开挖用多久？按常态挖一格的时间估算，混矿按矿量加权。只影响收益，容量按零换站时间验算。</small></div>
+  <div><label for="travel">换站用时 <output id="travelOut"></output></label><input id="travel" type="range" min="0" max="8" value="4" step="1"><small id="travelExamples"></small><small>从停挖到下一站开挖用多久？按常态挖一格的时间估算，混矿按矿量加权。容量和收益都计入换站。设为 0 可按最快连续挖掘筛选。</small></div>
   <div><label for="tradeoff">为缩小占地可让出的收益 <output id="tradeOut"></output></label><input id="tradeoff" type="range" min="0" max="15" value="3" step="0.5"><small>能接受大范围就往左调。0% 优先收益，往右更看重紧凑度和历史保留。</small></div>
  </div>
 </div>
@@ -101,8 +101,11 @@
   <button id="toggle-quotaPanel" aria-controls="quotaPanel" aria-expanded="false">容量 <small>反推表</small></button>
  </div>
  <details id="gearPanel" class="rack"><summary><span><b>GEAR</b> / 技能与装备</span><small id="gearTag"></small></summary><section id="boostBox" aria-label="技能与装备">
- <div class="gearHead"><span>按实际生效项目勾选</span><button class="link" id="maxGear">恢复满配</button></div>
+ <div class="gearHead"><span>技能与常驻加成</span><button class="link" id="maxGear">全选满配</button></div>
  <table><tbody>
+ <tr><th><label for="flow">Flowstate III <small>满层 +600 MS</small></label></th><td><input id="flow" type="checkbox"></td></tr>
+ <tr><th><label for="professional">Professional 满级 <small id="proGain">+755 MS</small></label></th><td><input id="professional" type="checkbox"></td></tr>
+ <tr><th><label for="gemzie">Hunting · Gemzie 满级 <small>+2.5 宝石连锁</small></label></th><td><input id="gemzie" type="checkbox"></td></tr>
  <tr><th><label for="boostOn">Mining Speed Boost</label></th><td><input id="boostOn" type="checkbox" checked></td></tr>
  <tr><th><label for="core">Core of the Mountain II <small>+5 秒</small></label></th><td><input id="core" type="checkbox" checked></td></tr>
  <tr><th><label for="blue">蓝蛋 · Blue Cheese <small>+5 秒</small></label></th><td><input id="blue" type="checkbox" checked></td></tr>
@@ -110,18 +113,13 @@
  <tr><th><label for="hunt">Hunting · Abyssal Miner</label></th><td><select id="hunt"></select></td></tr>
  <tr><th><label for="sky">Sky Mall 本次生效 <small>−20%</small></label></th><td><input id="sky" type="checkbox" checked></td></tr>
  </tbody></table>
- <details><summary>实测覆盖、专属矿速和宝石连锁</summary>
- <label>技能中总矿速<input id="boostMS" type="number" min="1" max="9999999999" placeholder="留空按技能倍率估计"></label>
- <label>常态中不吃倍率的矿速<input id="flatMS" type="number" min="0" max="9999999999" placeholder="默认 0，已填实测爆发时忽略"></label>
- <label>有效 Gemstone Spread<input id="gemSpread" type="number" min="0" max="10000" step="any" placeholder="默认 0，例如 5"></label>
- <small>每手平均额外清掉的圈内矿格数 × 100。填 5 表示每 100 手多清 5 格。若不确定，可填面板值估算高消耗。请勿填 Mining Spread。</small>
- <label>实测冷却 (秒)<input id="realCD" type="number" min="20" max="3600" step="0.01" placeholder="覆盖油箱、Hunting 和 Sky Mall"></label>
- <label>冷却结束后平均迟开 (秒)<input id="delay" type="number" min="0" max="3600" step="0.1" placeholder="默认 0"></label>
- </details>
+ <small class="gearHelp">填目标区域内的面板矿速，计入宠物和 Heated。只勾需要补上的加成。Flowstate III 按连续挖满 200 格计算，停挖 10 秒会掉层。Professional 只加一次，不随技能放大。</small>
+ <div id="legacyGear" hidden><small id="legacyInfo"></small><button type="button" class="link" id="clearLegacy">改用勾选项</button></div>
+ <div class="gearTravel"><label for="gearTravel">换站用时 <output id="gearTravelOut"></output></label><input id="gearTravel" type="range" min="0" max="8" value="4" step="1"><small id="gearExamples"></small><small>按常态单格采时折算，混矿按矿量加权。所有选线模式共用。设为 0 可只看零换站也够挖的路线。</small></div>
 </section><div id="boostStats" role="status"></div></details>
  <details id="avoidPanel" class="rack"><summary><span><b>LOBBY</b> / 同厅避让</span><small id="avoidTag"></small></summary><div id="avoidBox"></div></details>
  <details id="quotaPanel" class="rack"><summary><span><b>QUOTA</b> / 容量反推</span><small>装备对照 · CSV</small></summary><div id="capacityHints"></div></details>
- <div class="rack notes"><div><b>GUIDE</b> / 选线提示</div><p>填常态矿速，不含技能爆发。默认按满配估算，装备不同请修改上方表格。容量按平均技能覆盖和 100% 连续挖掘计算。</p><p>点两张卡上的「对比」，就能并排看矿量、占地和同厅冲突。切换筛选后仍保留。</p><button class="link" id="instructions">如何加载路线 ↗</button><p><a class="link" href="attributes.html">属性与计算核对 ↗</a></p></div>
+ <div class="rack notes"><div><b>GUIDE</b> / 选线提示</div><p>填未开技能、未叠 Flowstate 的面板矿速。在装备栏补上适用的加成。换站越快，需要的矿量越多。担心提前回到起点时，优先选「零换站也够」。</p><p>点两张卡上的「对比」，就能并排看矿量、占地和同厅冲突。切换筛选后仍保留。</p><button class="link" id="instructions">如何加载路线 ↗</button><p><a class="link" href="attributes.html">属性与计算核对 ↗</a></p></div>
 </aside>
 <section id="results" hidden>
   <div class="barHead"><div class="resultHead"><h2 id="heading"></h2><span id="summary" aria-live="polite"></span></div>

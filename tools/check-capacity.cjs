@@ -13,10 +13,22 @@ const defaults=F.referenceSkill;
 for(const [sky,min,next] of [[true,989,1041],[false,953,1009]]){
  const s={...defaults,sky};
  assert.equal(F.limitMS(sample,s),11538);
- assert.equal(F.computeCycle(sample,11000,4,s).minimum,min);
+ assert.equal(F.computeCycle(sample,11000,0,s).minimum,min);
  assert.equal(F.computeCycle(sample,11539,0,s).minimum,next);
 }
-const profiles=[{}, {sky:false},{level:0},{level:1,flatMS:450,spread:5},
+const full=F.fromQuery(new URLSearchParams('flow=1&professional=1&gemzie=1'));
+assert.equal(full.bonus,1355);
+assert.equal(F.ability(11000,full).high,41735);
+assert.equal(F.fromQuery(new URLSearchParams('professional=1&blue=0')).bonus,750);
+for(const [d,min] of [[0,1014],[1,969],[4,834]]){
+ const a=F.computeCycle(sample,11000,d,full);
+ assert.equal(a.minimum,min);assert.equal(a.zeroMinimum,1014);
+ assert.equal(a.ok,d>0);assert.equal(a.zeroOK,false);
+}
+assert.equal(F.limitMS(sample,full,4),13636);
+const edge={amounts:{Topaz:561},count:561,hops:10};
+assert.equal(F.computeCycle(edge,11000,4,{...defaults,level:0}).ok,false); // exactly 300.5 s
+const profiles=[{},full, {sky:false},{level:0},{level:1,flatMS:450,spread:5},
  {level:2,tank:6,hunt:4,delay:2.4,flatMS:1820},{boostMS:28000,realCD:92},{boostMS:9000,spread:8}];
 let checked=0;
 for(const change of profiles){
@@ -31,7 +43,7 @@ for(const change of profiles){
   prev=sig;
  }
  ends.push(last);
- for(const r of rows){
+ for(const r of rows)for(const d of [0,1,4,8]){
   const parts=Object.entries(r.amounts);
   let max=0;
   for(const m of ends){
@@ -39,12 +51,12 @@ for(const change of profiles){
    for(const [g,n] of parts){
     const v=ticks(g,m);a+=n*v;b+=n*ticks(g,high(m));t=Math.max(t,v);
    }
-   const required=r.count*(6000+t)*((1-u)/a+u/b)*(1+s.spread/100);
+   const required=r.count*(6000+t-d*r.hops*a/r.count)*((1-u)/a+u/b)*(1+s.spread/100);
    if(r.count>required+1e-9)max=m;
   }
-  assert.equal(F.limitMS(r,s),max,r.id+' '+JSON.stringify(change));
-  if(max)assert.equal(F.computeCycle(r,max,8,s).ok,true);
-  if(max>=first&&max<last)assert.equal(F.computeCycle(r,max+1,0,s).ok,false);
+  assert.equal(F.limitMS(r,s,d),max,r.id+' '+JSON.stringify(change));
+  if(max)assert.equal(F.computeCycle(r,max,d,s).ok,true);
+  if(max>=first&&max<last)assert.equal(F.computeCycle(r,max+1,d,s).ok,false);
   checked++;
  }
 }

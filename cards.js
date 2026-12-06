@@ -133,7 +133,7 @@ const RouteCards=(()=>{
   url.searchParams.set('v','fit1');
   const seat=a.closest('[data-player]')?.dataset.player;
   if(seat!==undefined&&typeof partyCache!=='undefined'&&partyCache?.players?.[seat]){
-   const {ms,skill}=partyCache.players[seat];s.player={ms,skill};
+   const {ms,skill,d}=partyCache.players[seat];s.player={ms,skill,d};
   }
   url.hash='from='+encodeURIComponent(JSON.stringify({page,...s}));
   a.href=url.href.replace(new URL('.',location.href).href,'');

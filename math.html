@@ -6,9 +6,8 @@
 <meta name="theme-color" content="#100e17">
 <title>从玩家属性推到路线推荐 · CrystalRoutes</title>
 <link rel="icon" href="favicon.svg">
-<link rel="stylesheet" href="style.css?v=fit1">
+<link rel="stylesheet" href="style.css?v=gear1">
 <link rel="stylesheet" href="reading-v2.css?v=docsLive1">
-
 </head>
 <body>
 <header class="shell top">
@@ -21,12 +20,12 @@
   <a href="math.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4H5l8 8-8 8h14v-3"/></svg>数学推导与证明</a>
 </nav>
 <article class="paper">
-<div class="terminalBar"><i aria-hidden="true"></i><b>guest@crystal</b><span>~/math</span><em>SKYBLOCK / CH</em></div><header class="cover"><div class="eyebrow">CRYSTAL ROUTES　 /　 LIVE MODEL</div><h1>从玩家属性推到路线推荐</h1></header><div class="lead"><p>这里给出网页正在执行的判定。先按满效率平均回访验矿量，再算含换站的收益。两次计算共享矿速与技能输入，只有后一次使用换站滑条。</p><p>主算例贯穿容量、收益和多人分配，可在网页和复核包中重放。想改进地图搜索，请看<a href="construction.html">建库研究存档</a>。</p></div><nav class="shortcuts"><a href="#refresh">直接看容量</a><a href="#example">看完整算例</a><a href="#replay">复算与测试</a><a href="audit-kit.zip">下载复核包 ↓</a></nav><nav class="toc" id="chapters" aria-label="章节目录"><a href="#model">01　从已验证的闭环选到玩家可用的路线</a><a href="#map">02　坐标、区域和计数对象</a><a href="#reach">03　从潜行眼位证明一个矿格够得到</a><a href="#warp">04　整束传送射线与回跳</a><a href="#speed">05　从常态 Mining Speed 到逐色 tick</a><a href="#skill">06　技能等级、冷却与有效连锁</a><a href="#refresh">07　唯一容量判据及其严格下界</a><a href="#mixed">08　单色、混矿与最小整数格数</a><a href="#m20">09　矿种、标签与候选集</a><a href="#rank">10　换站怎样改变收益</a><a href="#risk">11　占地、结构接触与样本保留</a><a href="#balance">12　普通选线的均衡分</a><a href="#planner">13　收益计算的两步选择</a><a href="#example">14　实算 · 同一设置下的三条路线</a><a href="#conflict">15　同厅冲突的双向判定</a><a href="#duo">16　2–4 人同厅分配与分厅判定</a><a href="#mithril">17　非 MF 秘银的单独模型</a><a href="#bound">18　哪些结论可以证明</a><a href="#replay">19　如何复算网页结果</a><a href="#source">20　数据和实现索引</a></nav>
+<div class="terminalBar"><i aria-hidden="true"></i><b>guest@crystal</b><span>~/math</span><em>SKYBLOCK / CH</em></div><header class="cover"><div class="eyebrow">CRYSTAL ROUTES　 /　 LIVE MODEL</div><h1>从玩家属性推到路线推荐</h1></header><div class="lead"><p>这里给出网页正在执行的判定。先把面板值换算为有效矿速，再按各色 tick、技能覆盖、连锁和实际换站时间计算平均回访与收益。零换站结果同时列作对照。</p><p>主算例贯穿容量、收益和多人分配，可在网页和复核包中重放。想改进地图搜索，请看<a href="construction.html">建库研究存档</a>。</p></div><nav class="shortcuts"><a href="#refresh">直接看容量</a><a href="#example">看完整算例</a><a href="#replay">复算与测试</a><a href="audit-kit.zip">下载复核包 ↓</a></nav><nav class="toc" id="chapters" aria-label="章节目录"><a href="#model">01　从已验证的闭环选到玩家可用的路线</a><a href="#map">02　坐标、区域和计数对象</a><a href="#reach">03　从潜行眼位证明一个矿格够得到</a><a href="#warp">04　整束传送射线与回跳</a><a href="#speed">05　从常态 Mining Speed 到逐色 tick</a><a href="#skill">06　技能等级、冷却与有效连锁</a><a href="#refresh">07　含换站回访与零换站对照</a><a href="#mixed">08　单色、混矿与最小整数格数</a><a href="#m20">09　矿种、标签与候选集</a><a href="#rank">10　换站怎样改变收益</a><a href="#risk">11　占地、结构接触与样本保留</a><a href="#balance">12　普通选线的均衡分</a><a href="#planner">13　收益计算的两步选择</a><a href="#example">14　实算 · 同一设置下的三条路线</a><a href="#conflict">15　同厅冲突的双向判定</a><a href="#duo">16　2–4 人同厅分配与分厅判定</a><a href="#mithril">17　非 MF 秘银的单独模型</a><a href="#bound">18　哪些结论可以证明</a><a href="#replay">19　如何复算网页结果</a><a href="#source">20　数据和实现索引</a></nav>
 <h2 id="model"><a class="jump" href="#chapters">目录 ↑</a>01　从已验证的闭环选到玩家可用的路线</h2>
 <p>在线问题的输入是一组已有站序和逐矿证据的闭环。输出取决于玩家属性、矿种限制、同厅冲突和排序偏好。网页不会临时改站、拼接两条线或在地图上重新求环。下面所有最优性结论都要指明候选集合。</p>
 <div class="scroll" tabindex="0" role="region" aria-label="从已验证的闭环选到玩家可用的路线"><table><thead><tr><th scope="col">入口</th><th scope="col">候选域</th><th scope="col">选择规则</th></tr></thead><tbody><tr><td>按矿种选线</td><td>242 条宝石线中符合矿种和区域的部分</td><td>填矿速后验容量，再按指定指标排序</td></tr><tr><td>收益计算</td><td>218 条全 MF 宝石线</td><td>先按价值速率找最高，再在允许让利范围内选空间表现好的线</td></tr><tr><td>多人配线</td><td>每人各自筛过的 MF 候选集</td><td>联合分配互不冲突的路线，检查每人损失，必要时分厅</td></tr><tr><td>纯秘银</td><td>12 条非 MF 秘银线</td><td>按最快矿估容量，合格者先比体积再比跳数</td></tr></tbody></table></div>
 <p>宝石库包含 52 条单矿，其中 28 条在 MF。另有 190 条全 MF 混矿。全篇统一用 Q 表示一圈去重格数，K 表示主环跳数，g 表示矿种，Q_g 表示该色去重格数。所有时长用秒，除非明确写 tick。对数均为自然对数。</p>
-<p>本文依次计算矿量、两种状态的挖掘时间、满效率容量、含换站的价值速率和排序。<strong>容量检查是收益计算之前的独立步骤。</strong>换站滑条不改变最低矿量，价格也不能让一条缺矿线通过。手动开放需复核路线是明确的筛选例外。</p>
+<p>本文依次计算矿量、两种状态的挖掘时间、含换站的容量与价值速率和排序。<strong>容量检查是收益计算之前的独立步骤。</strong>换站滑条会改变最低矿量和估算收益。单改价格不会让缺矿线通过。手动开放需复核路线是明确的筛选例外。</p>
 <p id="audit"><a href="attributes.html">核对属性与来源 ↗</a>　<a href="construction.html">查阅离线建库过程 ↗</a></p>
 <h2 id="map"><a class="jump" href="#chapters">目录 ↑</a>02　坐标、区域和计数对象</h2>
 <p><a href="https://github.com/Campionnn/CleanCH/tree/1.20.1">CleanCH 1.20.1</a> 提供基础体素。各大厅共享基础矿位，结构可覆盖目标、落脚点或视线。区域名称按地图方位标注，实际是否属于 <a href="https://hypixelskyblock.minecraft.wiki/w/Magma_Fields">Magma Fields</a> 按玩家脚层判定，Y=64 包含在内。跨界 BP7 可以站在 MF 挖 Y≥65 的目标。物品与宠物加成应按实际区域填写。</p>
@@ -41,7 +40,6 @@
 <p>对朝向眼位的面，令法向深度 d>0。把障碍截到眼位与该面之间，将截后顶点的横向坐标 u 投到 Eᵤ+d(u−Eᵤ)/深度。正深度域内，凸盒投影是这些投影点的凸包，因透视把线段映到线段。用单位面减去全部阴影，逐片找距眼位投影最近的点。手长球在面上的截面半径是 √(4.49²−d²)。保留交集中的可重放瞄点，并重新检验线段。</p>
 <p>沿线段收集穿越整数坐标面的参数，检查事件本身和相邻事件中点。开区间内所触格不变，面、棱、角事件同时计入两侧。除目标外遇保护格即失败。代码使用浮点裁剪、微小内缩和面积阈值，极窄缝可能漏解。实现按 0.03、0.002、10⁻⁶、10⁻⁹、0 的顺序试内缩。可行证据是最终瞄点。没有找到瞄点不能证明连续空间无解。</p>
 <p>每轮只移除当前有合法瞄点的目标，直到无变化，保存层号。固定平台且移除只会减少障碍，故已经可见的剩余矿不会因先挖别格而失去可见性。归纳可知任意合法逐格顺序都包含于穷尽剥离得到的闭包。这个结论假设精确可见判定且剥离期间没有刷新。</p>
-
 <h2 id="warp"><a class="jump" href="#chapters">目录 ↑</a>04　整束传送射线与回跳</h2>
 <p>平台方向是有向的。第 i 跳只假设 Fᵢ 已清空，其他站可能已刷新。目标是下一垫脚的几何中心，容差盒在三个世界轴上各向两侧延伸 0.30 格。55 格是本库验收距离。<a href="https://hypixelskyblock.minecraft.wiki/w/Etherwarp_Conduit">物品距离</a>随装备而异，网页不据此扩展站序。</p>
 <p>设出发眼位为 E，目标中心为 c，盒的下角 l=c−0.30，上角 u=c+0.30。最远角距离为 √Σₐ(|cₐ−Eₐ|+0.30)²，因为每个轴上的最远端可以同时取到。先查它不超过 55，再查整束遮挡。</p>
@@ -49,9 +47,8 @@
 <p class="formula">t(lₐ−Eₐ) ≤ qₐ+1−Eₐ　且　t(Eₐ−uₐ) ≤ Eₐ−qₐ</p>
 <p>将六个半区间与 [0,1] 相交。正系数给上界，负系数给下界，零系数且右端负则无解。端点相等仍相交。证明充分性只需在相交盒内逐轴选点，t>0 时反解目标点即可。目的垫脚允许命中。只测中心和八角可能漏掉中间遮挡。容差只作用于目标，未覆盖站偏、网络和鼠标角误差。</p>
 <p>预计算可跳位 Vᵢⱼ 和会挡此跳的平台位集 Xᵢⱼ。选站掩码为 Z 时要求 Vᵢⱼ=1 且 Xᵢⱼ∩Z 为空。反向眼位和清空集都变了，不能借用正向结果。位集加速试环，最终还要放回平台重算采掘和每条边，包括末站回起点。</p>
-
 <h2 id="speed"><a class="jump" href="#chapters">目录 ↑</a>05　从常态 Mining Speed 到逐色 tick</h2>
-<p>S 是玩家填写的正整数常态有效矿速，包含在当前区域实际生效的常驻、专属和 Heated 部分。H_g 是方块强度，BP 是工具最低破坏力。网站没有读取背包，需自行满足 BP。数据可对照<a href="https://hypixel.net/threads/hypixel-skyblock-0-27-3-magic-find-rework-accessory-bag-revamp-and-more.6169127/">正式服更新说明</a>、<a href="https://hypixelskyblock.minecraft.wiki/w/Gemstone">宝石表</a>与<a href="https://hypixelskyblock.minecraft.wiki/w/Mining_Speed">矿速规则</a>。</p>
+<p>设输入面板值为 B，Flowstate III 满层增量为 E，满级 Professional 增量为 F。未勾选的增量取零。常态有效矿速 S=B+E+F。面板应包含实际宠物、区域与 Heated。H_g 是方块强度，BP 是工具最低破坏力。网站没有读取背包，需自行满足 BP。数据可对照<a href="https://hypixel.net/threads/hypixel-skyblock-0-27-3-magic-find-rework-accessory-bag-revamp-and-more.6169127/">正式服更新说明</a>、<a href="https://hypixelskyblock.minecraft.wiki/w/Gemstone">宝石表</a>与<a href="https://hypixelskyblock.minecraft.wiki/w/Mining_Speed">矿速规则</a>。</p>
 <div class="scroll" tabindex="0" role="region" aria-label="从常态 Mining Speed 到逐色 tick"><table><thead><tr><th scope="col">矿种</th><th scope="col">H_g</th><th scope="col">最低 BP</th><th scope="col">11000 MS</th></tr></thead><tbody><tr><td>Ruby</td><td>2500</td><td>6</td><td>7 tick</td></tr><tr><td>Topaz</td><td>3500</td><td>8</td><td>10 tick</td></tr><tr><td>Jade、Amber、Sapphire、Amethyst</td><td>3000</td><td>7</td><td>8 tick</td></tr></tbody></table></div>
 <div class="formula">n(H,S) = 1，若 S &gt; 60H<br>其余 n(H,S) = max(4, floor((60H+S)/(2S)))</div>
 <p>采用 20 tick/s，恰好半 tick 向慢档取整。推导普通 n≥5 的整数速度区间时，从 n−0.5 ≤ 30H/S < n+0.5 出发。因 S>0，等价于 60H/(2n+1) < S ≤ 60H/(2n−1)。</p>
@@ -60,43 +57,46 @@
 <h2 id="skill"><a class="jump" href="#chapters">目录 ↑</a>06　技能等级、冷却与有效连锁</h2>
 <p>设 ℓ 为技能等级。开启 Mining Speed Boost 从 I 开始，Core of the Mountain II 与蓝蛋各加一级。表中 b 是额外倍率。参考<a href="https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Mountain">HotM</a>和<a href="https://hypixelskyblock.minecraft.wiki/w/Blue_Cheese_Goblin_Omelette">Blue Cheese</a>。</p>
 <div class="scroll" tabindex="0" role="region" aria-label="技能等级、冷却与有效连锁"><table><thead><tr><th scope="col">等级</th><th scope="col">持续 L</th><th scope="col">额外 b</th><th scope="col">全部吃倍率时的总矿速</th></tr></thead><tbody><tr><td>I</td><td>10 秒</td><td>2</td><td>3S</td></tr><tr><td>II</td><td>15 秒</td><td>2.5</td><td>3.5S</td></tr><tr><td>III</td><td>20 秒</td><td>3</td><td>4S</td></tr></tbody></table></div>
-<p>若有 F 点常态矿速不吃倍率，爆发估计 S₁=⌊S+b(S−F)⌋。实测爆发总矿速优先。S=11000、F=2000、III 级时 S₁=38000。令 t_g=n(H_g,S)，f_g=n(H_g,S₁)。先在两种状态分别取整，直接对平均矿速取整会跨错断点。</p>
-<div class="formula">CD = 120(1−r油箱)(1−rHunting)(1−rSkyMall)<br>T = CD + 平均迟开秒数　　u = L/T</div>
-<p>冷却从启动时计。油箱可取 0、2%、4%、6%、10%，Abyssal Miner 取 0 至 10%，本次 Sky Mall 减免生效才取 20%。实测 CD 覆盖三项。若输入的是启动到下次启动的间隔，迟开填 0。不开技能时 u=0。<a href="https://hypixelskyblock.minecraft.wiki/w/Bal_Pet">Bal</a>不再额外减冷却。满配对照为 20/77.76≈0.257201646。</p>
-<p>令 σ 为有效 <a href="https://hypixelskyblock.minecraft.wiki/w/Gemstone_Spread">Gemstone Spread</a>，m=1+σ/100。m 表示一手平均清掉多少个尚未计入的圈内目标。额外清到圈外矿不抵扣圈内耗时。面板值相当于假定触发都有合适目标。网页默认 σ=0。为简化混矿，假定两种状态下清掉的颜色比例都与 Q_g/Q 一致。</p>
-<h2 id="refresh"><a class="jump" href="#chapters">目录 ↑</a>07　唯一容量判据及其严格下界</h2>
+<p>参见 <a href="https://hypixelskyblock.minecraft.wiki/w/Flowstate">Flowstate</a>、<a href="https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Mountain">Professional</a> 和<a href="https://hypixelskyblock.minecraft.wiki/w/Mining_Speed">矿速倍率</a>。E=600 对应 III 级连续挖满 200 格并保持层数。F=750，带蓝蛋 F=755。模型把 E 作为一般矿速，F 作为只加一次的宝石专属矿速。爆发 S₁=⌊S+b(S−F)⌋。例如 B=9645，E=600，F=755，b=3 时，S=11000，S₁=41735。令 t_g=n(H_g,S)，f_g=n(H_g,S₁)。分两种状态独立取整。</p>
+<div class="formula">CD = 120(1−r油箱)(1−rHunting)(1−rSkyMall)<br>u = L/CD</div>
+<p>冷却从启动计，按可用即开估算。油箱 0、2%、4%、6%、10%，Abyssal Miner 0 至 10%，Sky Mall 仅本次减冷却生效才取 20%。关闭技能令 u=0。旧链接和 P1 码中的实测冷却、迟开或实测爆发仍可复算，页面会标明旧参数。</p>
+<p>令 σ 为有效宝石连锁，m=1+σ/100。勾选满级 <a href="https://hypixelskyblock.minecraft.wiki/w/Gemzie_Shard">Gemzie</a> 时 σ=2.5，否则默认 0。假定每次额外采集均命中尚未计入的圈内目标。若连锁打空或落在圈外，实际圈内消耗较低。此模型只取期望。</p>
+<h2 id="refresh"><a class="jump" href="#chapters">目录 ↑</a>07　含换站回访与零换站对照</h2>
 <p>每格从挖完起固定 300 秒刷新。先考虑每圈同序、每格恰好采一次且时序完全重复的情形。设 q 的起挖相位为 a(q)，完成相位为 b(q)，圈长 P。下一次起挖时刻是 P+a(q)。该格不等刷等价于 P+a(q)≥b(q)+300。</p>
 <div class="formula">P ≥ 300 + max_q [b(q)−a(q)]</div>
 <p>必要性由耗时最长的格得到，充分性由逐格代回得到。相位 a(q) 在式中消去，故不能只给 300 秒而漏算第一格采时。网页采用最慢常态格并要求严格正余量。记 W=300+max_g(t_g)/20。</p>
 <p>实际技能跨圈，下面使用长期平均。假定在两种状态中都按全圈配比推进。设全圈手挖常态、爆发耗时分别为 D₀、D₁，先不计连锁。计连锁后为 A₀、A₁。</p>
 <div class="formula">D₀ = Σ_g Q_g t_g / 20　　D₁ = Σ_g Q_g f_g / 20<br>A₀ = D₀/m　　A₁ = D₁/m<br>v₀ = (1−u)/A₀ + u/A₁　　P₀ = 1/v₀</div>
 <p>证明可取长时间 h。常态段贡献 h(1−u)/A₀ 圈，爆发段贡献 hu/A₁ 圈。两者相加除以 h 得 v₀。u 是时间份额，若直接把 A₀、A₁ 按 u 做算术平均，就把时间份额当成了完成量份额。</p>
-<div class="formula">满效率余量 = P₀−W　　容量比 C = P₀/W　　通过条件 C &gt; 1</div>
-<p>这里假设零换站、零空挥、全程挖掘。不另加经验安全系数，不假设技能总集中在最不利的矿色上。上述相位证明严格适用于周期重复的时间表。把 P₀ 代入后，得到的是平均回访判据，无法由均值推出每一次回访都通过。</p>
+<p>设 K 为闭环总跳数，含末站回跳。换站耗时按常态手挖一格的平均时间 D₀/Q 的 d 倍估算，默认 d=4，可设 0 至 8。令 J 为每圈换站总秒数。假定换站和技能相位无系统关联，因此在真正挖掘的时间里，技能覆盖率的期望仍为 u。技能在换站期间照常计时。常态与爆发按挖掘时间加权，整圈再加一次 J。</p>
+<div class="formula">J = KdD₀/Q　　P_run = P₀ + J<br>平均余量 = P_run − W　　容量比 C = P_run/W<br>通过条件 P_run &gt; W</div>
+<p>若 P₀ 已严格超过 W，连续挖掘也够。否则要求每次平均换站严格超过 (W−P₀)/K。界面临界秒数取近似，判定使用未舍入值。技能偏向某些矿种、连锁随机性和操作波动都会影响单圈。上述逐格相位证明只适用于严格周期重复的时序，长期均值不能保证每圈都无需等待。</p>
 <h2 id="mixed"><a class="jump" href="#chapters">目录 ↑</a>08　单色、混矿与最小整数格数</h2>
-<p>单色时可把上式化简。窗口 W 内按两种状态的平均采速所能消耗的格数为 (6000+t)m[(1−u)/t+u/f]。欲严格超过，最小整数为</p>
-<div class="formula">Q_min = floor((6000+t)m[(1−u)/t+u/f]) + 1</div>
-<p>例如不开技能、无连锁、每格 10 tick。601 格用时 300.5 秒，余量恰为零。网站要求至少 602 格。单纯向上取整会在整除时少一格。</p>
-<p>对混矿，保持比例，把每个 Q_g 同乘 k>0。D₀、D₁ 和 P₀ 同乘 k，W 不变。因此 k>W/P₀ 是充要条件。</p>
-<div class="formula">Q_min = floor(Q·W/P₀) + 1</div>
-<p>这里 Q_min 表示最低总格数。这个整数是按比例连续缩放后的等效门槛。若还要求每色严格保持有理比例，令 h=gcd(Q_g)，最小配比单元含 Q/h 格，实际最小总量是 (Q/h)·(floor(hW/P₀)+1)。网页只检查已经存在的整数路线，故使用等效门槛判断当前 Q 足够。不能随意替换颜色后沿用门槛。</p>
+<p>单色零换站时，W 内的期望消耗为 (6000+t)m[(1−u)/t+u/f]。严格超过要求向下取整再加 1。例如不开技能、无连锁、每格 10 tick，601 格恰好用时 300.5 秒，故需要 602 格。</p>
+<p>对任意单矿或混矿，保持配比和站数，将各色数量同乘 k&gt;0。D₀、D₁、P₀ 同乘 k，D₀/Q 不变，所以 J 和 W 不变。由 kP₀+J&gt;W 可得</p>
+<div class="formula">Q_min = max(1, floor[Q(W−J)/P₀] + 1)<br>Q_zero = floor(QW/P₀) + 1</div>
+<p>这是连续比例折算的格数门槛。若要求每色严格保持整数配比，令 h=gcd(Q_g)，最少总量为 (Q/h)·max(1, floor[h(W−J)/P₀]+1)。若改变站数、配比或跳过空站，必须重算 J。不能把一条路线的含换站下限直接套给另一条。</p>
 <p>实现用 Math.floor(目标+1e−9)+1 缓解浮点数落到整数下侧。极接近整数时会向保守一侧多留一格。百分比只在展示时舍入。独立脚本可用有理数检查等号。</p>
 <h2 id="m20"><a class="jump" href="#chapters">目录 ↑</a>09　矿种、标签与候选集</h2>
 <p>普通选线允许单色或混矿。自选混矿时，未勾额外矿种要求颜色集合完全相等，勾选后要求所选集合是路线颜色集合的子集。预设组合另有独立筛选。所有混矿主站在 MF。Ruby、Topaz 至少一种，可再含最多两种四色。四色合计 B=Q_Jade+Q_Amber+Q_Sapphire+Q_Amethyst。两成条件直接检查 5B≥Q，分子不含 Ruby 和 Topaz。</p>
 <p>填写 S 后，每个区域和矿种组合只保留通过当前容量的路线。其余放入「其他路线与需复核项」。空矿速展示全部，不判通过。组合内先按 Q、再按水平面积取最小者标注最低可用容量。此标签不控制排序。</p>
 <h3>由实际容量反推最高常态矿速</h3>
-<p>固定路线、技能配置和有效连锁，寻找使满效率平均回访严格通过的最大正整数矿速。是否通过按输入点直接复算。矿速留空时只列上限。秘银独立计算。挖粉提示保留建库时的低速参考值，不参与准入。</p>
+<p>固定路线、技能配置、有效连锁和换站倍数，寻找使含换站平均回访严格通过的最大正整数矿速。是否通过按输入点直接复算。矿速留空时只列上限。秘银独立计算。挖粉提示保留建库时的低速参考值，不参与准入。</p>
 <p>对强度 H、速度 S，令 t 为按前文规则取到的 tick 数。若 t=1，当前区间左端为 60H+1。否则左端为 ⌊60H/(2t+1)⌋+1。这来自 30H/S &lt; t+1/2，也覆盖下限 4 tick 的区间。技能矿速写成 ⌊(kS−(k−2)F)/2⌋，其中 F 为不吃倍率的矿速，k 为倍率的两倍。若技能 tick 区间左端为 B，反解可得 S ≥ ⌈(2B+(k−2)F)/k⌉。</p>
-<p>从所有矿种都能瞬挖的常态速度开始向下扫描。此速度以上常态与技能都已饱和，本库所有宝石线都不够支撑瞬挖。手填实测爆发时，将其当作固定值，只在常态不超过实测值的域内搜索，技能端无需反解。常态至少为 1 且不低于 F。</p>
+<p>从所有矿种都能瞬挖的常态速度开始向下扫描。此速度以上常态与技能都已饱和，本库所有宝石线都不够支撑瞬挖。旧配置含实测爆发时，将其当作固定值，只在常态不超过实测值的域内搜索，技能端无需反解。常态至少为 1 且不低于 F。</p>
 <p>将各色常态、技能和定义域的左端取最大值 B*。从 B* 到当前速度，所有 tick、回访门槛和平均圈时都不变。若不通过，直接跳到 B*−1。逐段下降首次通过处就是最大解，耗时与跨过的不同断点数成正比。这个证明不要求回访余量随矿速严格单调。</p>
-<p>例 ZHYQ65 含 Ruby 589、Amber 306、Sapphire 106。11,000 MS 时常态圈时 370.95 秒，满技能圈时 200.20 秒。含 Sky Mall 时长期平均 304.215 秒，高于 300.40 秒门槛。按配比需 989 格。到 11,539 MS，Ruby 由 7 tick 降为 6 tick，需求升至 1,041 格。上限是 11,538 MS。按相同配比估计的余量不能保证任意缺矿位置都安全。</p>
+<p><a href="index.html?mode=best&amp;ms=9645&amp;flow=1&amp;professional=1&amp;gemzie=1">试算 ZHYQ65 的装备 ↗</a>。面板 9,645，勾 Flowstate III、满级 Professional、蓝蛋和 Gemzie，得到常态 11,000、技能中 41,735 MS。该线 1,001 格、36 跳。</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>换站</th><th>每次</th><th>平均圈时</th><th>最低格数</th><th>结果</th></tr></thead><tbody>
+<tr><td>0 倍</td><td>0 秒</td><td>296.80 秒</td><td>1,014</td><td>缺 13 格</td></tr>
+<tr><td>1 倍</td><td>0.37 秒</td><td>310.14 秒</td><td>969</td><td>余 32 格</td></tr>
+<tr><td>4 倍</td><td>1.48 秒</td><td>350.16 秒</td><td>834</td><td>余 167 格</td></tr></tbody></table></div>
+<p>临界换站时间约为每次 0.1001 秒。操作更快、跳过部分站点或缺矿时，实际回访可能提前。余量假定跳数不变且按原比例减少矿量。它不能保证任意结构覆盖后仍能跑通。</p><p>该例零换站的有效上限为 10,588 MS，按 4 倍换站则为 13,636 MS。两者都指 S。有补充加成时，卡片自动扣除 E、F，显示可直接与输入值 B 比较的面板上限。展开计算依据可看有效上限。</p>
 <p>R3、R4、MX、M20 用于识别建库批次。M20 表示该批底图配比达到两成。按占比筛选时对每条线重新计数，其他批次也可以入选。</p>
-<p>容量面板按单色公式显示门槛。满配对照按全部矿速参与、无额外连锁、20/77.76 计算。CSV 有 2×2×5×11×2=440 个装备组合，另附当前和不开技能。组合行沿用有效连锁和仍在使用的不吃倍率部分，按装备计算爆发和冷却，迟开为零。最低单色档考虑同厅避让，不套用卖价、跳数和面积限制。</p>
+<p>容量面板逐线代入实际 K，列出通过的最小 MF 单矿环，同时列出不依赖站数的零换站下限。CSV 的 440 种装备组合另计当前和不开技能两行。对照组沿用所选 Flowstate 与连锁，切换蓝蛋会联动已勾选的 Professional。最低单色线只叠加同厅避让。</p>
 <h2 id="rank"><a class="jump" href="#chapters">目录 ↑</a>10　换站怎样改变收益</h2>
-<p>每跳折 d 格常态手挖时间，含末站回跳。普通 d=4，收益和多人各自选 2 至 8。每次换站耗时为 dD₀/Q 秒，混矿按各色格数加权。令 J 为每圈换站总时间。固定秒数的传送不会随技能变快，也不会因连锁缩短。</p>
-<div class="formula">J = dK D₀/Q<br>P_run = 1 / [(1−u)/(A₀+J) + u/(A₁+J)]<br>P = max(P_run, W)</div>
-<p>这里继续采用均匀推进近似，相当于在两种状态各自摊入完整换站时间。一般 P_run 不等于 P₀+J。因为 J≥0，所以 P_run≥P₀。对已通过路线，必有 P=P_run。只有手动开放需复核项时才可能补等待。补到 W 只估平均等待，实际损失可能更大。</p>
-<p>还可以验证两个方向。固定矿速时，J 随 d 单调增加，两项倒数随之减小，所以 P 不会下降，V 不会因调慢换站而提高。固定 d 时，若 A₁&lt;A₀，提高 u 会增加平均消耗速度，因此容量门槛不下降。若两种状态每色都已是相同 tick，调整覆盖率不会改变门槛。</p><p>对每色取有效卖价 p_g，价值速率记 V。若每格平均产出相同的 Flawless 等价量 k，收入率就是 kV，做比值时 k 消去。</p>
+<p>使用同一条线的 P_run 估算周转。允许复核路线时，若 P_run&lt;W，补到 W 作为估计周期 P。默认只比较通过的路线。补等待忽略单站波动，可能低估损失。</p>
+<div class="formula">P = max(P_run, W)</div>
+<p>固定矿量和矿速时，d 增大会使 J 和 P_run 线性增加，更多小路线能赶上刷新。同一条线的单位时间收益只会持平或下降。把换站设慢只适合模拟真实操作。</p>
 <div class="formula">V = Σ_g Q_g p_g / P</div>
 <p>连锁已缩短采时。分子对同一格只计一次。V 的数值不能直接当金币每秒。不同宠物、区域、掉落、Pristine 或成交条件若改变 k，需重新比较。同一区域、相同装备下的比值更有解释力。</p>
 <h2 id="risk"><a class="jump" href="#chapters">目录 ↑</a>11　占地、结构接触与样本保留</h2>
@@ -109,7 +109,7 @@
 <p>若已知合法锚点域 L 且锚点均匀，单结构接触概率才等于 |Ω∩L|/|L|。现实还涉及放置偏好、互斥、结构空洞、地图边界和通道。这些探针不代表真实刷新分布，接触也不一定断环。</p>
 <p>三份历史大厅分别按坐标与同色计 qⱼ，同色板块互换仍算保留。样本参与过候选选择，未独立证明每厅几何可行。定义 s=ln(max(0.01,minⱼ(qⱼ/Q)))，越接近零表示最差样本保留越多。</p>
 <h2 id="balance"><a class="jump" href="#chapters">目录 ↑</a>12　普通选线的均衡分</h2>
-<p>普通选线固定使用示例价，单位为每颗 Flawless 的百万金币。红 2.50，黄 2.56，四色各 2.80。换站按常态单格采时的 4 倍。未填矿速时，价值对照用 11000 MS，容量检查仍跳过。</p>
+<p>普通选线固定使用示例价，单位为每颗 Flawless 的百万金币。红 2.50，黄 2.56，四色各 2.80。换站沿用个人设置，默认按常态单格采时的 4 倍。未填矿速时，价值对照用 11000 MS，容量检查仍跳过。</p>
 <p>以 Topaz_R3_930 为固定对照。该线 Q=952、K=28、每跳 34 格、A=3096、H=33。R=V/V₉₃₀ 在同矿速和同技能设置下计算。含 Ruby 的混矿还可看相对 R4_MF_Ruby_1150 的比值，这一额外比值不参与排序。</p>
 <div class="formula">F = −0.13 ln(A/3096) − 0.04 ln(H/33) − 0.30 ln X − 0.10 ln Y<br>G = F + 1.5s　　　 h = ln((Q/K)/34)<br>单矿得分 = G + 0.30h<br>混矿得分 = G + 0.16h + 0.90 ln R</div>
 <p>按分数降序，同分先取小面积。G 越大，表示越符合本站对空间和历史保留的偏好。平面扩张同时影响 A 与 X，混矿跳数同时影响 h 与 P。这些系数是偏好权重，分数差不等于金币百分比。</p>
@@ -124,12 +124,12 @@
 <p><strong>保证。</strong>只要 E 非空，收益最高的线就在 Eτ 里，所以推荐一定存在且价值速率不低于 (1−τ)V*。若另有一条在 V 和 G 上都不差且至少一项严格更好，它也在 Eτ 内，按 G、V 的顺序会胜出，矛盾。因此推荐在这两维上非支配。该证明不保证最少跳、最小面积或真实市场利润最大。</p>
 <p>要判断某个价格何时让 A 线胜过 B 线，固定装备、矿量和其余价格。令 δ_g=Q_Ag/P_A−Q_Bg/P_B。A 胜出当且仅当 Σp_g δ_g>0。若 δ_j>0，则 p_j>−Σ_{g≠j}p_gδ_g/δ_j，负号情形反向，零时调该色价格无影响。再检查 NPC 下限、扣费和是否比较的是收益第一或让利后的推荐。</p>
 <h2 id="example"><a class="jump" href="#chapters">目录 ↑</a>14　实算 · 同一设置下的三条路线</h2>
-<p><a href="index.html?mode=best&amp;ms=11000">打开相同设置 ↗</a>。S=11000，满配，所有矿速参与倍率，S₁=44000，u=20/77.76，σ=0，d=4，τ=3%。不排除矿种，不允许需复核项。下表最后一列用收益计算的 NPC 默认价。</p>
-<div class="scroll" tabindex="0" role="region" aria-label="实算 · 同一设置下的三条路线"><table><thead><tr><th scope="col">路线</th><th scope="col">Q / K</th><th scope="col">最低量</th><th scope="col">P₀ 秒</th><th scope="col">P 秒</th><th scope="col">V</th></tr></thead><tbody><tr><td><a href="preview/R4_MF_Topaz_850.html">纯黄 858</a></td><td>858 / 23</td><td>833</td><td>309.57</td><td>364.20</td><td>6.03105</td></tr><tr><td><a href="preview/Topaz_R3_930.html">纯黄 952</a></td><td>952 / 28</td><td>833</td><td>343.48</td><td>409.82</td><td>5.94676</td></tr><tr><td><a href="preview/M20_Ruby_Topaz_Sapphire_925_B220e.html">红黄蓝</a></td><td>1040 / 28</td><td>922</td><td>339.11</td><td>391.30</td><td>5.39740</td></tr></tbody></table></div>
-<p>对纯黄，t=10、f=4，W=300.5。代入单色公式得 833。952 线 D₀=476、D₁=190.4，满效率余量约 42.98 秒。J=4×28×476/952=56，代入含换站公式得 P≈409.82。858 线平均余量只有约 9.07 秒。若有效连锁改成 5，门槛升至 875，858 不通过，952 仍通过。</p>
-<p>218 条 MF 线中有 133 条通过，858 的 V 最高。952 的 x≈98.60%，在允许的 3% 内。共 16 条进入 Eτ。952 的 X=Y=1，三份历史保留 951、952、952，G≈−0.001576。858 的 X≈1.09384、Y≈0.96493，G≈−0.053351。枚举全部 16 条后，952 的 G 最高。把 τ 改为 0，推荐回到 858。</p>
-<p>对红黄蓝，Q_g 依次为 426、391、223，四色占比 21.44%。常态逐色为 7、10、8 tick，爆发均为 4 tick。D₀=433.8、D₁=208、J≈46.7169。P₀/W≈1.1285024，最低量 floor(1040/1.1285024)+1=922。NPC 价值分子为 426×1.536+391×2.56+223×2.048。</p>
-<p>若切回普通选线，同一三色环的分子改用示例价。V≈6.875448，R≈1.156168。外包 38×42×68，X≈0.856589、Y≈0.958201，三份均保留 1040 格。G≈0.064563、h≈0.088411，混矿均衡分约 0.209308。这里的 R 高于 1 与 NPC 表中的排名并不矛盾，价格和分母都变了。</p>
+<p><a href="index.html?mode=best&amp;ms=11000">复现默认估值 ↗</a>。面板和有效矿速均为 11000，三个额外加成均未勾，技能 III，S₁=44000，u=20/77.76，σ=0，d=4，空间让利 3%。按 NPC 价，不排除矿种，不放宽容量。</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>路线</th><th>格 / 跳数</th><th>零换站需</th><th>含换站需</th><th>每圈秒</th><th>V</th></tr></thead><tbody>
+<tr><td>R4_MF_Topaz_750</td><td>759 / 20</td><td>833</td><td>723</td><td>313.849</td><td>6.191012</td></tr>
+<tr><td>Topaz_R3_930</td><td>952 / 28</td><td>833</td><td>678</td><td>399.483</td><td>6.100681</td></tr>
+<tr><td>MX_Topaz_Amber_4</td><td>801 / 23</td><td>855</td><td>730</td><td>325.617</td><td>6.008138</td></tr></tbody></table></div>
+<p>218 条 MF 线中 188 条通过，18 条在 3% 让利范围内。759 格纯黄的 V 最高，801 格混矿在让利内的空间分最高。后者水平占地 2,911 格²。若不想依赖换站，设 d=0 重新排序。952 格纯黄此时仍通过。</p>
 <h2 id="conflict"><a class="jump" href="#chapters">目录 ↑</a>15　同厅冲突的双向判定</h2>
 <p>一条路线的主环记录可采集合 U、主平台集合 P，以及必须留空的体素索引 D。D 包括脚和头净空、逐矿瞄点线段以及全部传送束，并保留对应站号。两条不同路线 a、b 可以一起分配，当且仅当以下冲突均不存在。</p>
 <div class="formula">共矿　Uₐ ∩ Uᵦ ≠ ∅　　　 共平台　Pₐ ∩ Pᵦ ≠ ∅<br>b 挡 a　(Pᵦ ∖ Pₐ) ∩ Dₐ ≠ ∅<br>a 挡 b　(Pₐ ∖ Pᵦ) ∩ Dᵦ ≠ ∅</div>
@@ -152,7 +152,7 @@
 <h3>分厅为什么能用最少的厅</h3>
 <p>依编号将下一人放入已有任一组，或新开一组。每个无标签划分按组内最小编号确定出现顺序，故恰好生成一次。四人只有 15 个划分，含全员同厅。每组仅合并组内避让，不同厅允许同路线。每个非空玩家子集的保底解最多算一次。因不同厅的约束独立，固定划分可行当且仅当各组的 F* 都过线。保留可行划分，先最少厅，再最大化全员最低保留，再比较这些组内保底解的保留率之和。这最后一步只在各组已选解之间破平。只要所有人单挖有解，全部分开必能达标。</p>
 <p>分厅是假设能找到相应空位的建议。未计入找厅和开线时间、临时支撑、结构覆盖、可选散热台及玩家碰撞。P1- 码含个人条件与有效卖价，接收方不会再次扣税。CRC16 检查误输。全队链接包含个人设置，分享前请留意。</p>
-<p><a href="index.html?mode=team&amp;ms=11000&amp;peer=P1-qEYAAABwQA&amp;peer=P1--FUAAADlCQ&amp;peer=P1--FUAAADlCQ">复现四人算例 ↗</a>。矿速依次 11000、9000、11000、11000，默认 NPC 与技能。默认推荐最低保留约 94.52%，同厅保底可达约 97.36%。调低损失上限即可比较分厅。</p>
+<p><a href="index.html?mode=team&amp;ms=11000&amp;peer=P1-qEYAAABwQA&amp;peer=P1--FUAAADlCQ&amp;peer=P1--FUAAADlCQ">复现四人算例 ↗</a>。矿速依次 11000、9000、11000、11000，默认 NPC 与技能。默认推荐最低保留约 94.26%，同厅保底可达约 97.05%。</p>
 <h2 id="mithril"><a class="jump" href="#chapters">目录 ↑</a>17　非 MF 秘银的单独模型</h2>
 <p><a href="mithril.html">秘银页</a>按体积和跳数选线，不参与宝石估值。体积取直接矿和主平台的包围盒。工具至少 BP4。灰、绿、蓝强度为 500、800、1500。灰绿分别从 30001、48001 起按理论瞬挖。蓝矿按<a href="https://hypixelskyblock.minecraft.wiki/w/Mithril">秘银专页</a>注明的例外保留 4 tick。</p>
 <p>每色先算常态 tick，取最快值 t。勾全程 4 tick 预留后，取 min(t,4)，也可在没有常态输入时直接用 4。若填爆发总矿速，令 f 为爆发最快值与 t 的较小者，u 为持续秒数除以启动间隔。未填爆发时 u=0。此处用最快色估全圈最高消耗，通常会高估混有慢色时的矿量需求。</p>
@@ -162,16 +162,16 @@
 <h2 id="bound"><a class="jump" href="#chapters">目录 ↑</a>18　哪些结论可以证明</h2>
 <p>本页证明的是在所列假设下的整数门槛、给定地图证据下的可达性，以及有限路线库中的最优选择。若要证明某条新路线在全图最少跳，还要证明所有可能的站集和站序都没有更好的可行环。</p>
 <p>可以直接用现行容量公式构造安全剪枝。先固定允许颜色集合，并为每站构造忽略遮挡的可采超集。按每色分别取前 k 大单站数量之和，截到该色全图总量，得到 Q_g 的分量上界。允许不同颜色选择不同站、允许重叠重复计数，都会放宽约束。</p>
-<p>在颜色集合固定且每色都出现时，W 固定。增加任一 Q_g 都不会降低 D₀、D₁，因而也不会降低 P₀。若连这个乐观向量都满足 P₀≤W，则任何至多 k 站的真实环都不可能通过。允许缺色时应逐个非空颜色子集处理，或对 W 使用安全下界，避免错误剪枝。</p>
-<p><strong>将当前判据直接写进求解器。</strong>固定矿色集合、玩家和有效连锁后，A₀、A₁ 都是 Q_g 的线性函数。令 a=W(1−u)，b=Wu。对正采时，P₀&gt;W 等价于 a/A₀+b/A₁&lt;1。两边乘正数 A₀A₁，配方可得下式。</p><div class="formula">A₀ &gt; a，A₁ &gt; b，(A₀−a)(A₁−b) &gt; ab</div><p>前两个必要条件来自两个非负分项各自小于 1。反向展开并除回 A₀A₁ 即可。连续放松可用旋转二阶锥的闭包做下界。最终整数解仍需检查严格不等号。若所有参数有理，可先清分母，再将整数严格大于转换成至少多 1。注意检查乘积溢出。u=0 时直接要求 A₀&gt;W。</p><p>若图含所有可能的有向边，可再拆强连通分量。任意环上两点互相可达，因此全环属于同一分量。只保留近邻边、限定窗口或截断站池后，求解器的无解证明只适用于缩小后的域。有关原始地图、候选生成和建库搜索的代码，见<a href="construction.html">独立建库研究页</a>。</p>
+<p>固定颜色集合且每色都出现时 W 固定。增加任一 Q_g 不会降低 P₀，但会改变 J 中的加权均值。安全上界可取 J_max=kd·max(t_g)/20，其中 k 是允许的最多站数。若乐观矿量向量的 P₀ 加 J_max 仍不超过 W，则真实环必不通过。允许缺色时对每个非空子集分别检验。</p>
+<p><strong>写入求解器。</strong>令 A₀、A₁ 为正采时，P₀=A₀A₁/[(1−u)A₁+uA₀]。乘以正分母和 Q，可将回访条件精确写成 Q A₀A₁ &gt; (WQ−KdD₀)[(1−u)A₁+uA₀]。配比可变时右侧也随矿量变化。用零换站判据剪枝会漏掉计入换站后才达标的路线。</p>
 <p id="windows">需要改进地图搜索时，依次阅读<a href="construction.html#windows">窗口枚举</a>、<a id="ring" href="construction.html#ring">有向环搜索</a>和<a href="construction.html#rank">局部规划</a>。请用本页容量与排序重新评价新候选。</p>
 <h2 id="replay"><a class="jump" href="#chapters">目录 ↑</a>19　如何复算网页结果</h2>
 <p><a href="audit-kit.zip">下载现行复核包 ↓</a>。解压后在该目录运行，无需联网。先确认数据版本。versions.txt 列出依赖文件的 SHA-256。若换了路线库，示例数量和名次可能改变。</p>
-<p><strong>独立检查容量。</strong>Python 3.11 标准库按有理数算等号边界。默认 4 倍技能、20/77.76、零额外连锁。传入真实跳数才能复算收益圈时。</p>
-<div class="formula">python capacity.py 11000 Topaz=952 --hops 28<br>python capacity.py 11000 Ruby=426 Topaz=391 Sapphire=223 --hops 28</div>
+<p>独立脚本用 Python 有理数检查等号边界。传有效矿速和实际跳数，若有专属加成请给出正确的爆发值。省略跳数即按零换站。默认覆盖 20/77.76。</p>
+<div class="formula">python capacity.py 11000 Topaz=952 --hops 28<br>python capacity.py 11000 Ruby=589 Amber=306 Sapphire=106 --high 41735 --spread 2.5 --hops 36 --cost 4</div>
 <p><strong>复现选择。</strong>Node.js 18 及以上，使用随包数据和网页数值函数。数字输入使用默认属性，也可以把矿速替换成页面复制的完整 P1- 配置码。</p>
 <div class="formula">node runner.cjs route D5JYHP 11000<br>node runner.cjs rank 11000<br>node runner.cjs party 11000 9000 11000 11000 --cap=10</div>
-<p>route 输出普通选线口径，scores 批量输出所有宝石线的分数和容量标志，未应用普通页面的颜色与区域筛选。rank 应返回 133 条、让利内 16 条、推荐 Topaz_R3_930。party 的 recommended 每项对应一个大厅，可对照第 16 节。JavaScript 复算用于核对版本、输入和排序，与独立数学实现的验证作用不同。</p>
+<p>route 输出普通选线口径，scores 批量输出所有宝石线的分数和容量标志，未应用普通页面的颜色与区域筛选。rank 应返回 188 条、让利内 18 条、推荐 MX_Topaz_Amber_4。party 的 recommended 每项对应一个大厅，可对照第 16 节。JavaScript 复算用于核对版本、输入和排序，与独立数学实现的验证作用不同。</p>
 <p><strong>检查几何和接触。</strong>另取<a href="downloads/Topaz_R3_930.zip">完整路线 ZIP</a>和部署目录 preview 中同名 HTML，放在脚本旁边。请使用原文件名。几何脚本只检查导出体素可见的主环证据，不能据此确认某个实际大厅一定通畅。</p>
 <div class="formula">python audit.py Topaz_R3_930.zip<br>python contacts.py Topaz_R3_930.html</div>
 <p>期望 28 站、952 格，六个接触数与上表一致。提交改进时请附地图与数据版本、玩家参数、路线 ID、改动前后未舍入结果、反例坐标和可运行脚本。建议把地图几何测试、容量边界测试和排序测试分开。</p>
@@ -198,7 +198,7 @@ function ticksAt(g,ms){
   if(ms&gt;60*h)return 1;
   return Math.max(4,Math.floor((60*h+ms)/(2*ms)));
 }
-const skillDefaults={boostOn:true,core:true,blue:true,tank:&#x27;10&#x27;,hunt:&#x27;10&#x27;,sky:true,delay:&#x27;&#x27;,boostMS:&#x27;&#x27;,realCD:&#x27;&#x27;,flatMS:&#x27;&#x27;,gemSpread:&#x27;&#x27;};
+const skillDefaults={boostOn:true,core:true,blue:true,tank:&#x27;10&#x27;,hunt:&#x27;10&#x27;,sky:true,flow:false,professional:false,gemzie:false};
 const referenceSkill={level:3,tank:10,hunt:10,sky:true,delay:0,boostMS:0,realCD:0,flatMS:0,spread:0};
 function ability(ms,s){
  const duration=[0,10,15,20][s.level];
@@ -228,19 +228,33 @@ function computeCycle(r,ms,d,s){
  const window=300+longest/20;
  const slow=normal/factor,fast=boost/factor;
  const ideal=1/((1-a.u)/slow+a.u/fast);
- const capacity=ideal/window,minimum=Math.floor(r.count/capacity+1e-9)+1;
- const ok=r.count&gt;=minimum;
- // A warp costs d normal manual hits. Extra breaks shorten mining only.
+ // Skill uptime is averaged over the mining portion of the lap. Each warp
+ // takes wall time, even if it happens during the boost. Keep K fixed when
+ // solving for a smaller ore count with the same composition.
  const transfer=normal*d*r.hops/r.count;
- const lap=1/((1-a.u)/(slow+transfer)+a.u/(fast+transfer));
- const period=Math.max(lap,window);
- return {lap,period,wait:period-lap,capacity,ideal,margin:ideal-window,ok,normal,boost,transfer,
-  u:a.u,high:a.high,cycle:a.cycle,spread:s.spread||0,
-  minimum,mixed:colors.length&gt;1};
+ const lap=ideal+transfer,period=Math.max(lap,window);
+ const required=seconds=&gt;Math.max(1,Math.floor(r.count*seconds/ideal+1e-9)+1);
+ const minimum=required(window-transfer),zeroMinimum=required(window);
+ const ok=r.count&gt;=minimum,zeroOK=r.count&gt;=zeroMinimum;
+ return {lap,period,wait:period-lap,capacity:lap/window,ideal,margin:lap-window,ok,normal,boost,transfer,
+  window,zeroMinimum,zeroOK,zeroMargin:ideal-window,criticalHop:Math.max(0,(window-ideal)/r.hops),
+  u:a.u,high:a.high,cycle:a.cycle,spread:s.spread||0,minimum,mixed:colors.length&gt;1};
 }
-function skillFrom(raw){
- const spread=raw.gemSpread;
- return raw.boostOn?{...raw,spread,flatMS:raw.boostMS?0:raw.flatMS,level:1+Number(raw.core)+Number(raw.blue)}:{...referenceSkill,level:0,spread};
+const legacyKeys=[&#x27;delay&#x27;,&#x27;boostMS&#x27;,&#x27;realCD&#x27;,&#x27;flatMS&#x27;,&#x27;gemSpread&#x27;];
+function legacyFrom(q){
+ const old=Object.fromEntries(legacyKeys.map(k=&gt;[k,Number(q.get(k)||0)]));
+ return Object.values(old).some(v=&gt;v!==0)?old:null;
+}
+function skillFrom(raw,old=null){
+ const pro=!old&amp;&amp;raw.professional?(raw.blue?755:750):0;
+ const bonus=pro+(!old&amp;&amp;raw.flow?600:0);
+ const s={...referenceSkill,...raw,bonus,level:raw.boostOn?1+Number(raw.core)+Number(raw.blue):0,
+  flatMS:pro,spread:raw.gemzie?2.5:0};
+ if(old){
+  s.spread=old.gemSpread;
+  if(s.level)Object.assign(s,old,{flatMS:old.boostMS?0:old.flatMS});
+ }
+ return s;
 }
 // Descend through intervals where every normal and boosted tick count is fixed.
 // The refresh guard changes at tick boundaries too. Do not assume monotonicity.
@@ -248,14 +262,14 @@ function intervalStart(g,ms){
  const t=ticksAt(g,ms),h=60*strength(g);
  return t===1?h+1:Math.floor(h/(2*t+1))+1;
 }
-function limitMS(r,s){
+function limitMS(r,s,d=0){
  const colors=Object.keys(r.amounts).filter(g=&gt;r.amounts[g]&gt;0);
  const floor=Math.max(1,s.flatMS||0);
  const ceiling=s.boostMS||Math.max(floor,...colors.map(g=&gt;60*strength(g)+1));
  const k=[2,6,7,8][s.level]; // twice the speed multiplier
  for(let m=ceiling;m&gt;=floor;){
-  const a=computeCycle(r,m,0,s);
-  if(a.ok)return m;
+  const a=computeCycle(r,m,d,s);
+  if(a.ok)return m===ceiling&amp;&amp;!s.boostMS?Infinity:m;
   let first=floor;
   for(const g of colors){
    first=Math.max(first,intervalStart(g,m));
@@ -268,20 +282,26 @@ function limitMS(r,s){
  }
  return 0;
 }
-function limitText(r,s){
- const m=limitMS(r,s);
+function limitText(r,s,d=0){
+ const m=limitMS(r,s,d);
  if(!m)return &#x27;当前参数下无合格矿速&#x27;;
- return m===s.boostMS?&#x27;通过至 &#x27;+m.toLocaleString(&#x27;en-US&#x27;)+&#x27; MS（实测爆发边界）&#x27;:&#x27;矿速上限 &#x27;+m.toLocaleString(&#x27;en-US&#x27;)+&#x27; MS&#x27;;
+ if(!Number.isFinite(m))return &#x27;换站已覆盖刷新，无矿速上限&#x27;;
+ const label=m===s.boostMS?&#x27;实测范围至 &#x27;:&#x27;有效上限 &#x27;;
+ return label+m.toLocaleString(&#x27;en-US&#x27;)+&#x27; MS&#x27;;
 }
+function gap(n){return (n&lt;0?&#x27;缺 &#x27;:&#x27;余 &#x27;)+Math.abs(n).toLocaleString(&#x27;en-US&#x27;)+&#x27; 格&#x27;}
 function marginText(r,a){
- const n=r.count-a.minimum;
- return (a.ok?&#x27;容量通过 · 余 &#x27;:&#x27;容量不足 · 缺 &#x27;)+Math.abs(n).toLocaleString(&#x27;en-US&#x27;)+&#x27; 格&#x27;;
+ return (!a.ok?&#x27;容量不足&#x27;:a.zeroOK?&#x27;零换站也够&#x27;:&#x27;计入换站可用&#x27;)+&#x27; · &#x27;+gap(r.count-a.minimum);
+}
+function zeroText(r,a){return &#x27;零换站&#x27;+gap(r.count-a.zeroMinimum)}
+function paceText(a){
+ return a.zeroOK?&#x27;无需依赖换站时间&#x27;:(&#x27;换站临界约 &#x27;+a.criticalHop.toFixed(4)+&#x27; 秒/次&#x27;);
 }
 function fromQuery(q){
  const raw=Object.fromEntries(Object.entries(skillDefaults).map(([k,v])=&gt;[k,typeof v===&#x27;boolean&#x27;?(q.has(k)?q.get(k)===&#x27;1&#x27;:v):Number(q.get(k)??v)]));
- return skillFrom(raw);
+ return skillFrom(raw,legacyFrom(q));
 }
-return {strength,ticksAt,skillDefaults,referenceSkill,skillFrom,ability,validSkill,needFor,computeCycle,limitMS,limitText,marginText,fromQuery};
+return {strength,ticksAt,skillDefaults,referenceSkill,skillFrom,ability,validSkill,needFor,computeCycle,limitMS,limitText,marginText,zeroText,paceText,legacyFrom,fromQuery};
 })();
 </code></pre></details><details><summary>数值函数、冲突与多人分配 · engine.cjs</summary><pre><code>&#x27;use strict&#x27;;
 const snapshot=require(&#x27;./snapshot.json&#x27;),window={exposure:snapshot.exposure,CRIndex:snapshot.index};
@@ -297,6 +317,7 @@ let current,skillOK=true;
 const speed=()=&gt;current.ms,skillInput=()=&gt;current.skill,setProfile=p=&gt;{current=p};
 const area=r=&gt;r.width*r.depth;
 &#x27;use strict&#x27;;
+&#x27;use strict&#x27;;
 window.RouteFit=(()=&gt;{
 const strength=g=&gt;g===&#x27;Ruby&#x27;?2500:g===&#x27;Topaz&#x27;?3500:3000;
 function ticksAt(g,ms){
@@ -304,7 +325,7 @@ function ticksAt(g,ms){
   if(ms&gt;60*h)return 1;
   return Math.max(4,Math.floor((60*h+ms)/(2*ms)));
 }
-const skillDefaults={boostOn:true,core:true,blue:true,tank:&#x27;10&#x27;,hunt:&#x27;10&#x27;,sky:true,delay:&#x27;&#x27;,boostMS:&#x27;&#x27;,realCD:&#x27;&#x27;,flatMS:&#x27;&#x27;,gemSpread:&#x27;&#x27;};
+const skillDefaults={boostOn:true,core:true,blue:true,tank:&#x27;10&#x27;,hunt:&#x27;10&#x27;,sky:true,flow:false,professional:false,gemzie:false};
 const referenceSkill={level:3,tank:10,hunt:10,sky:true,delay:0,boostMS:0,realCD:0,flatMS:0,spread:0};
 function ability(ms,s){
  const duration=[0,10,15,20][s.level];
@@ -334,19 +355,33 @@ function computeCycle(r,ms,d,s){
  const window=300+longest/20;
  const slow=normal/factor,fast=boost/factor;
  const ideal=1/((1-a.u)/slow+a.u/fast);
- const capacity=ideal/window,minimum=Math.floor(r.count/capacity+1e-9)+1;
- const ok=r.count&gt;=minimum;
- // A warp costs d normal manual hits. Extra breaks shorten mining only.
+ // Skill uptime is averaged over the mining portion of the lap. Each warp
+ // takes wall time, even if it happens during the boost. Keep K fixed when
+ // solving for a smaller ore count with the same composition.
  const transfer=normal*d*r.hops/r.count;
- const lap=1/((1-a.u)/(slow+transfer)+a.u/(fast+transfer));
- const period=Math.max(lap,window);
- return {lap,period,wait:period-lap,capacity,ideal,margin:ideal-window,ok,normal,boost,transfer,
-  u:a.u,high:a.high,cycle:a.cycle,spread:s.spread||0,
-  minimum,mixed:colors.length&gt;1};
+ const lap=ideal+transfer,period=Math.max(lap,window);
+ const required=seconds=&gt;Math.max(1,Math.floor(r.count*seconds/ideal+1e-9)+1);
+ const minimum=required(window-transfer),zeroMinimum=required(window);
+ const ok=r.count&gt;=minimum,zeroOK=r.count&gt;=zeroMinimum;
+ return {lap,period,wait:period-lap,capacity:lap/window,ideal,margin:lap-window,ok,normal,boost,transfer,
+  window,zeroMinimum,zeroOK,zeroMargin:ideal-window,criticalHop:Math.max(0,(window-ideal)/r.hops),
+  u:a.u,high:a.high,cycle:a.cycle,spread:s.spread||0,minimum,mixed:colors.length&gt;1};
 }
-function skillFrom(raw){
- const spread=raw.gemSpread;
- return raw.boostOn?{...raw,spread,flatMS:raw.boostMS?0:raw.flatMS,level:1+Number(raw.core)+Number(raw.blue)}:{...referenceSkill,level:0,spread};
+const legacyKeys=[&#x27;delay&#x27;,&#x27;boostMS&#x27;,&#x27;realCD&#x27;,&#x27;flatMS&#x27;,&#x27;gemSpread&#x27;];
+function legacyFrom(q){
+ const old=Object.fromEntries(legacyKeys.map(k=&gt;[k,Number(q.get(k)||0)]));
+ return Object.values(old).some(v=&gt;v!==0)?old:null;
+}
+function skillFrom(raw,old=null){
+ const pro=!old&amp;&amp;raw.professional?(raw.blue?755:750):0;
+ const bonus=pro+(!old&amp;&amp;raw.flow?600:0);
+ const s={...referenceSkill,...raw,bonus,level:raw.boostOn?1+Number(raw.core)+Number(raw.blue):0,
+  flatMS:pro,spread:raw.gemzie?2.5:0};
+ if(old){
+  s.spread=old.gemSpread;
+  if(s.level)Object.assign(s,old,{flatMS:old.boostMS?0:old.flatMS});
+ }
+ return s;
 }
 // Descend through intervals where every normal and boosted tick count is fixed.
 // The refresh guard changes at tick boundaries too. Do not assume monotonicity.
@@ -354,14 +389,14 @@ function intervalStart(g,ms){
  const t=ticksAt(g,ms),h=60*strength(g);
  return t===1?h+1:Math.floor(h/(2*t+1))+1;
 }
-function limitMS(r,s){
+function limitMS(r,s,d=0){
  const colors=Object.keys(r.amounts).filter(g=&gt;r.amounts[g]&gt;0);
  const floor=Math.max(1,s.flatMS||0);
  const ceiling=s.boostMS||Math.max(floor,...colors.map(g=&gt;60*strength(g)+1));
  const k=[2,6,7,8][s.level]; // twice the speed multiplier
  for(let m=ceiling;m&gt;=floor;){
-  const a=computeCycle(r,m,0,s);
-  if(a.ok)return m;
+  const a=computeCycle(r,m,d,s);
+  if(a.ok)return m===ceiling&amp;&amp;!s.boostMS?Infinity:m;
   let first=floor;
   for(const g of colors){
    first=Math.max(first,intervalStart(g,m));
@@ -374,20 +409,26 @@ function limitMS(r,s){
  }
  return 0;
 }
-function limitText(r,s){
- const m=limitMS(r,s);
+function limitText(r,s,d=0){
+ const m=limitMS(r,s,d);
  if(!m)return &#x27;当前参数下无合格矿速&#x27;;
- return m===s.boostMS?&#x27;通过至 &#x27;+m.toLocaleString(&#x27;en-US&#x27;)+&#x27; MS（实测爆发边界）&#x27;:&#x27;矿速上限 &#x27;+m.toLocaleString(&#x27;en-US&#x27;)+&#x27; MS&#x27;;
+ if(!Number.isFinite(m))return &#x27;换站已覆盖刷新，无矿速上限&#x27;;
+ const label=m===s.boostMS?&#x27;实测范围至 &#x27;:&#x27;有效上限 &#x27;;
+ return label+m.toLocaleString(&#x27;en-US&#x27;)+&#x27; MS&#x27;;
 }
+function gap(n){return (n&lt;0?&#x27;缺 &#x27;:&#x27;余 &#x27;)+Math.abs(n).toLocaleString(&#x27;en-US&#x27;)+&#x27; 格&#x27;}
 function marginText(r,a){
- const n=r.count-a.minimum;
- return (a.ok?&#x27;容量通过 · 余 &#x27;:&#x27;容量不足 · 缺 &#x27;)+Math.abs(n).toLocaleString(&#x27;en-US&#x27;)+&#x27; 格&#x27;;
+ return (!a.ok?&#x27;容量不足&#x27;:a.zeroOK?&#x27;零换站也够&#x27;:&#x27;计入换站可用&#x27;)+&#x27; · &#x27;+gap(r.count-a.minimum);
+}
+function zeroText(r,a){return &#x27;零换站&#x27;+gap(r.count-a.zeroMinimum)}
+function paceText(a){
+ return a.zeroOK?&#x27;无需依赖换站时间&#x27;:(&#x27;换站临界约 &#x27;+a.criticalHop.toFixed(4)+&#x27; 秒/次&#x27;);
 }
 function fromQuery(q){
  const raw=Object.fromEntries(Object.entries(skillDefaults).map(([k,v])=&gt;[k,typeof v===&#x27;boolean&#x27;?(q.has(k)?q.get(k)===&#x27;1&#x27;:v):Number(q.get(k)??v)]));
- return skillFrom(raw);
+ return skillFrom(raw,legacyFrom(q));
 }
-return {strength,ticksAt,skillDefaults,referenceSkill,skillFrom,ability,validSkill,needFor,computeCycle,limitMS,limitText,marginText,fromQuery};
+return {strength,ticksAt,skillDefaults,referenceSkill,skillFrom,ability,validSkill,needFor,computeCycle,limitMS,limitText,marginText,zeroText,paceText,legacyFrom,fromQuery};
 })();
 
 const {strength,ticksAt,referenceSkill,ability,validSkill,needFor,computeCycle,limitMS}=window.RouteFit;
@@ -396,7 +437,7 @@ const volume=r=&gt;area(r)*r.height;
 const npc={Topaz:2.56,Ruby:1.536,Jade:2.048,Amber:2.048,Sapphire:2.048,Amethyst:2.048};
 const teamFields=[&#x27;Topaz&#x27;,&#x27;Ruby&#x27;,&#x27;Jade&#x27;,&#x27;Amber&#x27;,&#x27;Sapphire&#x27;,&#x27;Amethyst&#x27;];
 function valueRate(r){
- const cycle=computeCycle(r,speed()||11000,4,skillOK?skillInput():referenceSkill);
+ const cycle=computeCycle(r,speed()||11000,current.d??4,skillOK?skillInput():referenceSkill);
  return Object.entries(r.amounts).reduce((v,[g,n])=&gt;v+n*Math.max(npc[g],g===&#x27;Topaz&#x27;||g===&#x27;Ruby&#x27;?2.5:2.8),0)/cycle.period;
 }
 function relativeValue(r){return valueRate(r)/valueRate(byId.get(&#x27;Topaz_R3_930&#x27;))}
@@ -438,8 +479,8 @@ function encodeTeam(p){
  }
  put(p.ms);
  const values=[...teamFields.map(g=&gt;p.prices[g]===npc[g]?0:p.prices[g]),p.maxArea,p.maxHops,p.minBP,p.tax,3-p.skill.level,10-p.skill.tank,10-p.skill.hunt,+!p.skill.sky,p.skill.delay,p.skill.boostMS,p.skill.realCD,p.skill.flatMS||0,p.skill.spread||0];
- const flags=values.reduce((v,x,i)=&gt;v+(x?2**i:0),0);
- const settings=(p.d-2)+8*([&#x27;all&#x27;,&#x27;pure&#x27;,&#x27;mix&#x27;].indexOf(p.kind)+4*(+p.relax+2*(p.tol*2)));
+ const flags=values.reduce((v,x,i)=&gt;v+(x?2**i:0),p.d&lt;2?524288:0);
+ const settings=(p.d&lt;2?p.d:p.d-2)+8*([&#x27;all&#x27;,&#x27;pure&#x27;,&#x27;mix&#x27;].indexOf(p.kind)+4*(+p.relax+2*(p.tol*2)));
  put(settings===386?0:settings+1);
  put(p.exclude);put(flags);
  values.forEach((v,i)=&gt;{if(v){if(Number.isSafeInteger(v)&amp;&amp;v&lt;1e12)put(2*v+1);else {put(0);number(v)}}});
@@ -455,8 +496,9 @@ function decodeTeam(text){
  let pos=0;
  function get(){let n=0,m=1;for(;;){check(pos&lt;end&amp;&amp;m&lt;=2**49);const v=bytes[pos++];n+=(v&amp;127)*m;if(v&lt;128){check(Number.isSafeInteger(n));return n}m*=128}}
  function number(){const k=get();if(k)return (k-1)/1e6;check(pos+8&lt;=end);const n=new DataView(bytes.buffer).getFloat64(pos,true);pos+=8;return n}
- const ms=get(),s=get()||387,code=s-1,d=2+code%8,kind=[&#x27;all&#x27;,&#x27;pure&#x27;,&#x27;mix&#x27;][Math.floor(code/8)%4],relax=!!(code&amp;32),tol=Math.floor(code/64)/2,exclude=get(),flags=get();
- check(ms&gt;0&amp;&amp;ms&lt;=9999999999&amp;&amp;d&lt;=8&amp;&amp;kind&amp;&amp;tol&lt;=15&amp;&amp;exclude&lt;64&amp;&amp;flags&lt;524288);
+ const ms=get(),s=get()||387,code=s-1,kind=[&#x27;all&#x27;,&#x27;pure&#x27;,&#x27;mix&#x27;][Math.floor(code/8)%4],relax=!!(code&amp;32),tol=Math.floor(code/64)/2,exclude=get(),flags=get();
+ const d=(flags&amp;524288?0:2)+code%8;
+ check(ms&gt;0&amp;&amp;ms&lt;=9999999999&amp;&amp;d&lt;=8&amp;&amp;kind&amp;&amp;tol&lt;=15&amp;&amp;exclude&lt;64&amp;&amp;flags&lt;1048576);
  const values=Array.from({length:19},(_,i)=&gt;{if(!(flags&amp;(1&lt;&lt;i)))return 0;const v=get();return v?(v-1)/2:number()});
  check(values.every(n=&gt;Number.isFinite(n)&amp;&amp;n&gt;=0&amp;&amp;n&lt;=1e12));
  const [maxArea,maxHops,minBP,tax]=values.slice(6);
@@ -469,7 +511,6 @@ function decodeTeam(text){
  const p={ms,d,kind,relax,tol,exclude,maxArea,maxHops,minBP,tax,prices,avoid,skill};
  check(encodeTeam(p)===text);return p;
 }
-
 function optionsFor(p,avoid){
  const busy=[...new Set(avoid)];
  return catalogue.filter(r=&gt;r.zone===&#x27;MF&#x27;&amp;&amp;Object.keys(r.amounts).every(g=&gt;!(p.exclude&amp;(1&lt;&lt;teamFields.indexOf(g))))&amp;&amp;
@@ -614,7 +655,7 @@ function ranking(p){
 }
 function ordinary(r,p){
  setProfile(p);
- return {id:r.id,amounts:r.amounts,contact:contact(r),...computeCycle(r,p.ms,4,p.skill),ordinaryValue:valueRate(r),relativeTo930:relativeValue(r),balance:balance(r)};
+ return {id:r.id,amounts:r.amounts,contact:contact(r),...computeCycle(r,p.ms,p.d,p.skill),ordinaryValue:valueRate(r),relativeTo930:relativeValue(r),balance:balance(r)};
 }
 function run([cmd,a,b,...rest]){
  if(cmd===&#x27;route&#x27;){
@@ -658,10 +699,13 @@ def estimate(q,s,high,u,spread=0,k=0,d=4):
  t=max(ticks(g,s) for g in q)
  a,b=[F(sum(ticks(g,v)*n for g,n in q.items()),20) for v in (s,high)]
  need=300+F(t,20)
- def period(j):
-  return 1/((1-u)/(a/factor+j)+u/(b/factor+j))
- ideal=period(0);n=sum(q.values());floor=int(n*need/ideal)+1
- return dict(minimum=floor,passed=ideal&gt;need,ideal=float(ideal),margin=float(ideal-need),period=float(max(need,period(a*d*k/n))))
+ ideal=1/((1-u)/(a/factor)+u/(b/factor))
+ n=sum(q.values())
+ travel=a*d*k/n
+ lap=ideal+travel
+ floor=max(1,n*(need-travel)//ideal+1)
+ return dict(minimum=floor,zeroMinimum=n*need//ideal+1,passed=lap&gt;need,
+             ideal=float(ideal),travel=float(travel),margin=float(lap-need),period=float(max(need,lap)))
 if __name__==&#x27;__main__&#x27;:
  p=argparse.ArgumentParser(description=__doc__)
  p.add_argument(&#x27;speed&#x27;,type=int)
@@ -675,7 +719,6 @@ if __name__==&#x27;__main__&#x27;:
  a=p.parse_args()
  q={g:int(n) for g,n in (s.split(&#x27;=&#x27;) for s in a.ores)}
  print(estimate(q,a.speed,a.high or 4*a.speed,F(a.duration)/a.interval,a.spread,a.hops,a.cost))
-
 
 </code></pre></details><details><summary>秘银需求 · 页面实际函数</summary><pre><code>function draw(){
  const ms=+val(&#x27;speed&#x27;),sp=+val(&#x27;spread&#x27;),burst=$(&#x27;burst&#x27;).checked
@@ -692,5 +735,4 @@ if __name__==&#x27;__main__&#x27;:
  $(&#x27;result&#x27;).textContent=match?&#x27;推荐 &#x27;+fmt(match.count)+&#x27; 格&#x27;:need?&#x27;当前没有足量路线&#x27;:&#x27;全部秘银路线&#x27;
  $(&#x27;note&#x27;).textContent=match?&#x27;已将满足预算且体积最小的一条置顶，其余路线供比较。&#x27;:need?&#x27;最大路线也低于预算。手长外的连锁收益未计入。&#x27;:&#x27;共 &#x27;+sorted.length+&#x27; 条，按三维体积排列。&#x27;
  if(!sorted.length)$(&#x27;note&#x27;).textContent=&#x27;没有通过同厅避让的秘银路线。&#x27;;
-
 }</code></pre></details></article></main><footer class="shell"><a href="index.html">返回选线</a><a href="algorithm.html">普通说明</a><a href="math.html">数学推导与证明</a></footer></body></html>
