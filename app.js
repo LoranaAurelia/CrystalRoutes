@@ -447,12 +447,12 @@ function skillInput(){
 function refreshSkill(){
  const ms=speed(),s=skillInput(),a=ability(ms,s),d=hopCost();
  for(const k of ['core','tank','hunt','sky'])$(k).disabled=!s.level;
- for(const k of ['flow','professional','gemzie'])$(k).disabled=!!legacyGear;
+ for(const k of ['flow','professional','lapidary','gemzie'])$(k).disabled=!!legacyGear;
  $('legacyGear').hidden=!legacyGear;
  if(legacyGear)$('legacyInfo').textContent='旧链接保留手填值。按已含加成的矿速计算，连锁 '+s.spread+'%，专属 '+s.flatMS+' MS，冷却 '+a.cooldown.toFixed(2)+' 秒，迟开 '+s.delay+' 秒。';
  $('proGain').textContent='+'+($('blue').checked?755:750)+' MS';
  const ok=validSkill(s,ms)&&ms<=9999999999;
- const bonuses=[s.flow&&!legacyGear?'Flowstate +600':'',s.professional&&!legacyGear?'Professional +'+s.flatMS:'',s.spread?'宝石连锁 +'+s.spread+'':''].filter(Boolean);
+ const bonuses=[s.flow&&!legacyGear?'Flowstate +600':'',s.professional&&!legacyGear?'Professional +'+(s.blue?755:750):'',s.lapidary&&!legacyGear?'Lapidary V +100':'',s.spread?'宝石连锁 +'+s.spread+'':''].filter(Boolean);
  showTicks(ms,s,a,ok,bonuses);
  $('gearTravel').value=d;$('gearTravelOut').textContent=d?'单格采时 × '+d:'零换站';
  $('gearTravel').setAttribute('aria-valuetext',$('gearTravelOut').textContent);
@@ -474,7 +474,7 @@ $('maxGear').onclick=()=>{
  update();
 };
 function variant(core,blue,tank,hunt,sky){
- const current=skillInput(),pro=current.professional&&!legacyGear?(blue?755:750):current.flatMS;
+ const current=skillInput(),pro=legacyGear?current.flatMS:skillFrom({...current,blue}).flatMS;
  return {...referenceSkill,level:1+Number(core)+Number(blue),tank,hunt,sky,flatMS:pro,spread:current.spread,
   effective:speed()+pro-current.flatMS};
 }
@@ -494,7 +494,7 @@ function hints(){
   const r=single.filter(r=>r.zone==='MF'&&r.gem===g&&Duo.allows(r.id)&&computeCycle(r,ms,d,s).ok).sort((a,b)=>a.count-b.count||area(a)-area(b))[0];
   return `<div>${g}<strong>${r?fmt(r.count)+' 格':'暂无'}</strong>${r?'<small>'+r.hops+' 跳 · 需 '+computeCycle(r,ms,d,s).minimum+' 格</small>':''}<small>零换站需 ${needFor(g,ms,0,s)} 格</small></div>`;
  }).join('')+'</div><small>不同路线跳数不同，计入换站后逐条验算。这里只应用同厅避让。</small>'+
- '<details'+(opened?' open':'')+'><summary>零换站对照 · 16 种装备与不开技能</summary><small>表中是连续挖掘的保守需求。首列为蓝蛋、油箱 %、Hunting 减冷却 %、Sky Mall。对照组有 Core II，沿用选中的 Flowstate、Professional 和连锁，切换蓝蛋时联动专精。CSV 另列计入换站后的实际可用路线。</small><div class="gearScroll"><table><thead><tr><th>装备</th><th>有效 MS</th><th>覆盖</th><th>红</th><th>黄</th><th>BP7</th></tr></thead><tbody>'+row('当前',s)+scenarios.join('')+row('不开技能',{...s,level:0})+'</tbody></table></div><p><button class="link" id="gearCSV">下载 440 种装备对照 · CSV ↓</button></p></details>';
+ '<details'+(opened?' open':'')+'><summary>零换站对照 · 16 种装备与不开技能</summary><small>表中是连续挖掘的保守需求。首列为蓝蛋、油箱 %、Hunting 减冷却 %、Sky Mall。对照组有 Core II，沿用选中的 Flowstate、Professional、Lapidary 和连锁，切换蓝蛋时联动专精。CSV 另列计入换站后的实际可用路线。</small><div class="gearScroll"><table><thead><tr><th>装备</th><th>有效 MS</th><th>覆盖</th><th>红</th><th>黄</th><th>BP7</th></tr></thead><tbody>'+row('当前',s)+scenarios.join('')+row('不开技能',{...s,level:0})+'</tbody></table></div><p><button class="link" id="gearCSV">下载 440 种装备对照 · CSV ↓</button></p></details>';
 }
 
 function recommendTier(group,map,ms){

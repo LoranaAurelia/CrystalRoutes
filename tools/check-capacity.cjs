@@ -26,6 +26,14 @@ for(const [d,min] of [[0,1014],[1,969],[4,834]]){
  assert.equal(a.ok,d>0);assert.equal(a.zeroOK,false);
 }
 assert.equal(F.limitMS(sample,full,4),13636);
+const lap=F.fromQuery(new URLSearchParams('flow=1&professional=1&lapidary=1'));
+assert.equal(lap.bonus,1455);
+assert.equal(lap.flatMS,855);
+assert.equal(F.ability(11100,lap).high,41835);
+assert.equal(F.ticksAt('Topaz',11100),9);
+assert.equal(F.skillFrom({...lap,blue:false}).flatMS,850);
+assert.equal(F.fromQuery(new URLSearchParams('lapidary=1')).bonus,100);
+assert.equal(F.fromQuery(new URLSearchParams('lapidary=1&flatMS=750')).bonus,0);
 const edge={amounts:{Topaz:561},count:561,hops:10};
 assert.equal(F.computeCycle(edge,11000,4,{...defaults,level:0}).ok,false); // exactly 300.5 s
 const profiles=[{},full, {sky:false},{level:0},{level:1,flatMS:450,spread:5},

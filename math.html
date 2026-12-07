@@ -48,7 +48,7 @@
 <p>将六个半区间与 [0,1] 相交。正系数给上界，负系数给下界，零系数且右端负则无解。端点相等仍相交。证明充分性只需在相交盒内逐轴选点，t>0 时反解目标点即可。目的垫脚允许命中。只测中心和八角可能漏掉中间遮挡。容差只作用于目标，未覆盖站偏、网络和鼠标角误差。</p>
 <p>预计算可跳位 Vᵢⱼ 和会挡此跳的平台位集 Xᵢⱼ。选站掩码为 Z 时要求 Vᵢⱼ=1 且 Xᵢⱼ∩Z 为空。反向眼位和清空集都变了，不能借用正向结果。位集加速试环，最终还要放回平台重算采掘和每条边，包括末站回起点。</p>
 <h2 id="speed"><a class="jump" href="#chapters">目录 ↑</a>05　从常态 Mining Speed 到逐色 tick</h2>
-<p>设输入面板值为 B，Flowstate III 满层增量为 E，满级 Professional 增量为 F。未勾选的增量取零。常态有效矿速 S=B+E+F。面板应包含实际宠物、区域与 Heated。H_g 是方块强度，BP 是工具最低破坏力。网站没有读取背包，需自行满足 BP。数据可对照<a href="https://hypixel.net/threads/hypixel-skyblock-0-27-3-magic-find-rework-accessory-bag-revamp-and-more.6169127/">正式服更新说明</a>、<a href="https://hypixelskyblock.minecraft.wiki/w/Gemstone">宝石表</a>与<a href="https://hypixelskyblock.minecraft.wiki/w/Mining_Speed">矿速规则</a>。</p>
+<p>设输入面板值为 B，Flowstate III 满层增量为 E，宝石专属增量合计为 F。未勾选的增量取零。常态有效矿速 S=B+E+F。面板应包含实际宠物、区域与 Heated。H_g 是方块强度，BP 是工具最低破坏力。网站没有读取背包，需自行满足 BP。数据可对照<a href="https://hypixel.net/threads/hypixel-skyblock-0-27-3-magic-find-rework-accessory-bag-revamp-and-more.6169127/">正式服更新说明</a>、<a href="https://hypixelskyblock.minecraft.wiki/w/Gemstone">宝石表</a>与<a href="https://hypixelskyblock.minecraft.wiki/w/Mining_Speed">矿速规则</a>。</p>
 <div class="scroll" tabindex="0" role="region" aria-label="从常态 Mining Speed 到逐色 tick"><table><thead><tr><th scope="col">矿种</th><th scope="col">H_g</th><th scope="col">最低 BP</th><th scope="col">11000 MS</th></tr></thead><tbody><tr><td>Ruby</td><td>2500</td><td>6</td><td>7 tick</td></tr><tr><td>Topaz</td><td>3500</td><td>8</td><td>10 tick</td></tr><tr><td>Jade、Amber、Sapphire、Amethyst</td><td>3000</td><td>7</td><td>8 tick</td></tr></tbody></table></div>
 <div class="formula">n(H,S) = 1，若 S &gt; 60H<br>其余 n(H,S) = max(4, floor((60H+S)/(2S)))</div>
 <p>采用 20 tick/s，恰好半 tick 向慢档取整。推导普通 n≥5 的整数速度区间时，从 n−0.5 ≤ 30H/S < n+0.5 出发。因 S>0，等价于 60H/(2n+1) < S ≤ 60H/(2n−1)。</p>
@@ -57,7 +57,7 @@
 <h2 id="skill"><a class="jump" href="#chapters">目录 ↑</a>06　技能等级、冷却与有效连锁</h2>
 <p>设 ℓ 为技能等级。开启 Mining Speed Boost 从 I 开始，Core of the Mountain II 与蓝蛋各加一级。表中 b 是额外倍率。参考<a href="https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Mountain">HotM</a>和<a href="https://hypixelskyblock.minecraft.wiki/w/Blue_Cheese_Goblin_Omelette">Blue Cheese</a>。</p>
 <div class="scroll" tabindex="0" role="region" aria-label="技能等级、冷却与有效连锁"><table><thead><tr><th scope="col">等级</th><th scope="col">持续 L</th><th scope="col">额外 b</th><th scope="col">全部吃倍率时的总矿速</th></tr></thead><tbody><tr><td>I</td><td>10 秒</td><td>2</td><td>3S</td></tr><tr><td>II</td><td>15 秒</td><td>2.5</td><td>3.5S</td></tr><tr><td>III</td><td>20 秒</td><td>3</td><td>4S</td></tr></tbody></table></div>
-<p>参见 <a href="https://hypixelskyblock.minecraft.wiki/w/Flowstate">Flowstate</a>、<a href="https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Mountain">Professional</a> 和<a href="https://hypixelskyblock.minecraft.wiki/w/Mining_Speed">矿速倍率</a>。E=600 对应 III 级连续挖满 200 格并保持层数。F=750，带蓝蛋 F=755。模型把 E 作为一般矿速，F 作为只加一次的宝石专属矿速。爆发 S₁=⌊S+b(S−F)⌋。例如 B=9645，E=600，F=755，b=3 时，S=11000，S₁=41735。令 t_g=n(H_g,S)，f_g=n(H_g,S₁)。分两种状态独立取整。</p>
+<p>参见 <a href="https://hypixelskyblock.minecraft.wiki/w/Flowstate">Flowstate</a>、<a href="https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Mountain">Professional</a> 和<a href="https://hypixelskyblock.minecraft.wiki/w/Mining_Speed">矿速倍率</a>。E=600 对应 III 级连续挖满 200 格并保持层数。满级 Professional 加 750，带蓝蛋加 755。<a href="https://hypixelskyblock.minecraft.wiki/w/Lapidary">Lapidary V</a> 另加 100，与蓝蛋无关。F 为两项之和。模型把 E 作为一般矿速，F 作为只加一次的宝石专属矿速。爆发 S₁=⌊S+b(S−F)⌋。例如 B=9645，E=600，F=755，b=3 时，S=11000，S₁=41735。再勾 Lapidary V，F=855，S=11100，S₁=41835，Topaz 常态从 10 tick 变为 9 tick。令 t_g=n(H_g,S)，f_g=n(H_g,S₁)。分两种状态独立取整。</p>
 <div class="formula">CD = 120(1−r油箱)(1−rHunting)(1−rSkyMall)<br>u = L/CD</div>
 <p>冷却从启动计，按可用即开估算。油箱 0、2%、4%、6%、10%，Abyssal Miner 0 至 10%，Sky Mall 仅本次减冷却生效才取 20%。关闭技能令 u=0。旧链接和 P1 码中的实测冷却、迟开或实测爆发仍可复算，页面会标明旧参数。</p>
 <p>令 σ 为有效宝石连锁，m=1+σ/100。勾选满级 <a href="https://hypixelskyblock.minecraft.wiki/w/Gemzie_Shard">Gemzie</a> 时 σ=2.5，否则默认 0。假定每次额外采集均命中尚未计入的圈内目标。若连锁打空或落在圈外，实际圈内消耗较低。此模型只取期望。</p>
@@ -92,7 +92,7 @@
 <tr><td>4 倍</td><td>1.48 秒</td><td>350.16 秒</td><td>834</td><td>余 167 格</td></tr></tbody></table></div>
 <p>临界换站时间约为每次 0.1001 秒。操作更快、跳过部分站点或缺矿时，实际回访可能提前。余量假定跳数不变且按原比例减少矿量。它不能保证任意结构覆盖后仍能跑通。</p><p>该例零换站的有效上限为 10,588 MS，按 4 倍换站则为 13,636 MS。两者都指 S。有补充加成时，卡片自动扣除 E、F，显示可直接与输入值 B 比较的面板上限。展开计算依据可看有效上限。</p>
 <p>R3、R4、MX、M20 用于识别建库批次。M20 表示该批底图配比达到两成。按占比筛选时对每条线重新计数，其他批次也可以入选。</p>
-<p>容量面板逐线代入实际 K，列出通过的最小 MF 单矿环，同时列出不依赖站数的零换站下限。CSV 的 440 种装备组合另计当前和不开技能两行。对照组沿用所选 Flowstate 与连锁，切换蓝蛋会联动已勾选的 Professional。最低单色线只叠加同厅避让。</p>
+<p>容量面板逐线代入实际 K，列出通过的最小 MF 单矿环，同时列出不依赖站数的零换站下限。CSV 的 440 种装备组合另计当前和不开技能两行。对照组沿用所选 Flowstate、Lapidary 与连锁，切换蓝蛋会联动已勾选的 Professional。最低单色线只叠加同厅避让。</p>
 <h2 id="rank"><a class="jump" href="#chapters">目录 ↑</a>10　换站怎样改变收益</h2>
 <p>使用同一条线的 P_run 估算周转。允许复核路线时，若 P_run&lt;W，补到 W 作为估计周期 P。默认只比较通过的路线。补等待忽略单站波动，可能低估损失。</p>
 <div class="formula">P = max(P_run, W)</div>
@@ -198,7 +198,7 @@ function ticksAt(g,ms){
   if(ms&gt;60*h)return 1;
   return Math.max(4,Math.floor((60*h+ms)/(2*ms)));
 }
-const skillDefaults={boostOn:true,core:true,blue:true,tank:&#x27;10&#x27;,hunt:&#x27;10&#x27;,sky:true,flow:false,professional:false,gemzie:false};
+const skillDefaults={boostOn:true,core:true,blue:true,tank:&#x27;10&#x27;,hunt:&#x27;10&#x27;,sky:true,flow:false,professional:false,lapidary:false,gemzie:false};
 const referenceSkill={level:3,tank:10,hunt:10,sky:true,delay:0,boostMS:0,realCD:0,flatMS:0,spread:0};
 function ability(ms,s){
  const duration=[0,10,15,20][s.level];
@@ -247,9 +247,10 @@ function legacyFrom(q){
 }
 function skillFrom(raw,old=null){
  const pro=!old&amp;&amp;raw.professional?(raw.blue?755:750):0;
- const bonus=pro+(!old&amp;&amp;raw.flow?600:0);
+ const flat=pro+(!old&amp;&amp;raw.lapidary?100:0);
+ const bonus=flat+(!old&amp;&amp;raw.flow?600:0);
  const s={...referenceSkill,...raw,bonus,level:raw.boostOn?1+Number(raw.core)+Number(raw.blue):0,
-  flatMS:pro,spread:raw.gemzie?2.5:0};
+  flatMS:flat,spread:raw.gemzie?2.5:0};
  if(old){
   s.spread=old.gemSpread;
   if(s.level)Object.assign(s,old,{flatMS:old.boostMS?0:old.flatMS});
@@ -325,7 +326,7 @@ function ticksAt(g,ms){
   if(ms&gt;60*h)return 1;
   return Math.max(4,Math.floor((60*h+ms)/(2*ms)));
 }
-const skillDefaults={boostOn:true,core:true,blue:true,tank:&#x27;10&#x27;,hunt:&#x27;10&#x27;,sky:true,flow:false,professional:false,gemzie:false};
+const skillDefaults={boostOn:true,core:true,blue:true,tank:&#x27;10&#x27;,hunt:&#x27;10&#x27;,sky:true,flow:false,professional:false,lapidary:false,gemzie:false};
 const referenceSkill={level:3,tank:10,hunt:10,sky:true,delay:0,boostMS:0,realCD:0,flatMS:0,spread:0};
 function ability(ms,s){
  const duration=[0,10,15,20][s.level];
@@ -374,9 +375,10 @@ function legacyFrom(q){
 }
 function skillFrom(raw,old=null){
  const pro=!old&amp;&amp;raw.professional?(raw.blue?755:750):0;
- const bonus=pro+(!old&amp;&amp;raw.flow?600:0);
+ const flat=pro+(!old&amp;&amp;raw.lapidary?100:0);
+ const bonus=flat+(!old&amp;&amp;raw.flow?600:0);
  const s={...referenceSkill,...raw,bonus,level:raw.boostOn?1+Number(raw.core)+Number(raw.blue):0,
-  flatMS:pro,spread:raw.gemzie?2.5:0};
+  flatMS:flat,spread:raw.gemzie?2.5:0};
  if(old){
   s.spread=old.gemSpread;
   if(s.level)Object.assign(s,old,{flatMS:old.boostMS?0:old.flatMS});

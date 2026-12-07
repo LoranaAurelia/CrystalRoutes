@@ -6,7 +6,7 @@ function ticksAt(g,ms){
   if(ms>60*h)return 1;
   return Math.max(4,Math.floor((60*h+ms)/(2*ms)));
 }
-const skillDefaults={boostOn:true,core:true,blue:true,tank:'10',hunt:'10',sky:true,flow:false,professional:false,gemzie:false};
+const skillDefaults={boostOn:true,core:true,blue:true,tank:'10',hunt:'10',sky:true,flow:false,professional:false,lapidary:false,gemzie:false};
 const referenceSkill={level:3,tank:10,hunt:10,sky:true,delay:0,boostMS:0,realCD:0,flatMS:0,spread:0};
 function ability(ms,s){
  const duration=[0,10,15,20][s.level];
@@ -55,9 +55,10 @@ function legacyFrom(q){
 }
 function skillFrom(raw,old=null){
  const pro=!old&&raw.professional?(raw.blue?755:750):0;
- const bonus=pro+(!old&&raw.flow?600:0);
+ const flat=pro+(!old&&raw.lapidary?100:0);
+ const bonus=flat+(!old&&raw.flow?600:0);
  const s={...referenceSkill,...raw,bonus,level:raw.boostOn?1+Number(raw.core)+Number(raw.blue):0,
-  flatMS:pro,spread:raw.gemzie?2.5:0};
+  flatMS:flat,spread:raw.gemzie?2.5:0};
  if(old){
   s.spread=old.gemSpread;
   if(s.level)Object.assign(s,old,{flatMS:old.boostMS?0:old.flatMS});

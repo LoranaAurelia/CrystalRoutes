@@ -16,7 +16,7 @@
 
 <script defer src="exposure.js?v=mfprice2"></script>
 <script defer src="routes.js?v=fit1"></script>
-<script defer src="capacity.js?v=gear1"></script><script defer src="app.js?v=ticks1"></script>
+<script defer src="capacity.js?v=lap1"></script><script defer src="app.js?v=lap1"></script>
 <script src="cards.js?v=gear1"></script><link rel="stylesheet" href="waypointer.css?v=mfprice2"><script src="waypointer.js?v=mfprice2"></script><script defer src="wp-routes.js?v=fit1"></script><link rel="stylesheet" href="duo.css?v=1"><script src="duo-data.js?v=1"></script><script src="duo.js?v=party1"></script></head>
 <body class="terminal">
 <header class="shell top">
@@ -120,6 +120,7 @@
  <table><tbody>
  <tr><th><label for="flow">Flowstate III <small>满层 +600 MS</small></label></th><td><input id="flow" type="checkbox"></td></tr>
  <tr><th><label for="professional">Professional 满级 <small id="proGain">+755 MS</small></label></th><td><input id="professional" type="checkbox"></td></tr>
+ <tr><th><label for="lapidary">Lapidary V <small>宝石 +100 MS</small></label></th><td><input id="lapidary" type="checkbox"></td></tr>
  <tr><th><label for="gemzie">Hunting · Gemzie 满级 <small>+2.5 宝石连锁</small></label></th><td><input id="gemzie" type="checkbox"></td></tr>
  <tr><th><label for="boostOn">Mining Speed Boost</label></th><td><input id="boostOn" type="checkbox" checked></td></tr>
  <tr><th><label for="core">Core of the Mountain II <small>+5 秒</small></label></th><td><input id="core" type="checkbox" checked></td></tr>
@@ -128,7 +129,7 @@
  <tr><th><label for="hunt">Hunting · Abyssal Miner</label></th><td><select id="hunt"></select></td></tr>
  <tr><th><label for="sky">Sky Mall 本次生效 <small>−20%</small></label></th><td><input id="sky" type="checkbox" checked></td></tr>
  </tbody></table>
- <small class="gearHelp">填目标区域内的面板矿速，计入宠物和 Heated。只勾需要补上的加成。Flowstate III 按连续挖满 200 格计算，停挖 10 秒会掉层。Professional 只加一次，不随技能放大。</small>
+ <small class="gearHelp">填目标区域内的面板矿速，计入宠物和 Heated。只勾需要补上的加成。Flowstate III 按连续挖满 200 格计算，停挖 10 秒会掉层。Professional 和 Lapidary 只加一次，不随技能放大。</small>
  <div id="legacyGear" hidden><small id="legacyInfo"></small><button type="button" class="link" id="clearLegacy">改用勾选项</button></div>
  <div class="gearTravel"><label for="gearTravel">换站用时 <output id="gearTravelOut"></output></label><input id="gearTravel" type="range" min="0" max="8" value="4" step="1"><small id="gearExamples"></small><small>按常态单格采时折算，混矿按矿量加权。所有选线模式共用。设为 0 可只看零换站也够挖的路线。</small></div>
 </section><div id="boostStats" role="status"></div></details>
