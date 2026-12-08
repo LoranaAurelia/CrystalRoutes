@@ -735,6 +735,12 @@ html:has(.hasTray){scroll-padding-bottom:calc(74px + env(safe-area-inset-bottom)
 .terminal .winners button .oreMix span{grid-column:auto;line-height:1.4}
 .terminal .winners button .oreMix .orePct{font-size:13px}
 .terminal .winners button>.oreMix.pureOre{display:none}
+/* Reserve the widest return/status label once for the whole comparison. */
+@media(min-width:631px){
+ .terminal .verdict .winners{display:grid;grid-template-columns:90px minmax(0,1fr) max-content;gap:0 12px}
+ .terminal .verdict .winners button{grid-column:1/-1;grid-template-columns:90px minmax(0,1fr) 11em;grid-template-columns:subgrid;column-gap:12px}
+ .terminal .verdict .winners button>b{text-align:right}
+}
 .terminal .winners button:has(.oreMix:not(.pureOre))>strong{font-weight:500;font-size:13px;color:var(--muted)}
 .terminal .duoSides section .oreMix .oreName,.terminal .duoSides section .oreMix .orePct{color:var(--ore)}
 .sideTable .oreMix .oreItem{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1px 3px}
