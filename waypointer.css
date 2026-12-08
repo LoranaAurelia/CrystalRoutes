@@ -1,6 +1,8 @@
-.formats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:16px 0 12px}
+.formats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:16px 0 12px}
 .formats button{display:grid;justify-items:center;align-content:center;gap:5px;min-width:0;padding:13px 1px;background:var(--bar);border:1px solid var(--line);border-radius:11px;color:var(--ink);line-height:1.35}
 .formats b{font-size:clamp(12px,3.5vw,15px)}
+.formats:has(.lmtCopy) button{border-radius:0}
+.formats .lmtCopy b{color:#95e3cd}
 .formats span{font-size:12px;color:var(--pink)}
 .formats button:hover,.formats button:focus-visible{background:var(--soft);border-color:var(--pink)}
 dialog.importGuide{width:min(460px,94vw);padding:clamp(18px,5vw,28px);overflow-wrap:anywhere}
@@ -20,6 +22,8 @@ dialog.importGuide{width:min(460px,94vw);padding:clamp(18px,5vw,28px);overflow-w
 .importGuide .outline,.importGuide .primary{padding:9px 12px;border-radius:8px}
 .importFoot{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
 .importFoot a{margin-right:auto}
-@media(max-width:370px){.formats{gap:4px}.formats b,.formats span{font-size:11px}.importFoot{gap:6px}}
+@media(max-width:370px){.formats{gap:4px}.formats b,.formats:has(.lmtCopy) button{border-radius:0}
+.formats .lmtCopy b{color:#95e3cd}
+.formats span{font-size:11px}.importFoot{gap:6px}}
 
 .importGuide li code{white-space:nowrap}

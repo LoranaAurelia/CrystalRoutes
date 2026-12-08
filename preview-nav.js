@@ -1,4 +1,14 @@
 (()=>{
+ // Load the shared short-code index only after the scene script. This also
+ // works when a downloaded preview is opened directly from the file system.
+ const css=document.createElement('link');
+ css.rel='stylesheet';css.href='../duo.css?v=lmt22';document.head.append(css);
+ for(const name of ['duo-data.js','duo.js']){
+  const script=document.createElement('script');
+  script.async=false;script.src='../'+name+'?v=lmt22';
+  if(name==='duo.js')script.onload=()=>window.Duo?.preview();
+  document.head.append(script);
+ }
  const brand=document.querySelector('header .brand');
  try{
   const state=JSON.parse(decodeURIComponent(location.hash.slice(6)));

@@ -4,6 +4,8 @@
 
 当前收录 **52 条单色宝石线、190 条混矿线和 12 条纯秘银线**。整个站点可以静态部署。选线、估值和多人配线均在浏览器中完成。
 
+[下载 Lorana’s Mining Tweaks](https://github.com/LoranaAurelia/LoranaMiningTweaks/releases/latest) 后，在游戏中输入 `/loranamt profit`，从本地聊天打开已填行情的收益计算页。报价是生成链接时的快照。
+
 ## 怎么选线
 
 - **按矿种选线**。先看容量能否撑到刷新，再比较占地、每跳矿量和各色比例。按需勾选 Flowstate III、满级 Professional 和 Gemzie。每条宝石线按有效矿速、技能、连锁和实际换站时间计算容量，同时展示零换站余缺。换站默认折合常态挖一格所需时间的 4 倍，设为 0 可按连续挖掘筛选。

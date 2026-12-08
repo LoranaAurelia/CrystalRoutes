@@ -1030,7 +1030,7 @@ function compactCard(r,reason){
   ${RouteCards.thumb(r.id,r.padBounds[1][1]-r.padBounds[1][0])}
   <div class="metrics"><div><small>每跳矿量</small><b>${r.perHop}</b></div><div><small>水平占地</small><b>${r.width} × ${r.depth}</b></div><div><small>${r.isMixed?'BP7 占比':'高度跨度'}</small><b>${r.isMixed?(pctBP(r)*100).toFixed(1)+'%':r.height+' 格'}</b></div></div>
   <small class="where">${locationText(r)} · 脚底 Y ${feet(r)}</small>
-  <div class="lineTools">${Duo.badge(r.id)}<a class="compare" href="lobby.html?route=${r.id}">同厅对照 · ${r.overlapCount} 条共矿 ↗</a></div>
+  <div class="lineTools">${Duo.badge(r.id)}${Duo.lmt(r.id)}<a class="compare" href="lobby.html?route=${r.id}">同厅对照 · ${r.overlapCount} 条共矿 ↗</a></div>
   <details id="detail-${r.id}" data-route-detail><summary>坐标、密度与计算依据</summary>
    ${planning?planMetric(r):gearMetric(r)+bpInfo(r)}
    ${exposureLabel(r)}<small class="coords">整脉与平台 · ${coordinates(r.bounds)}</small>
@@ -1129,7 +1129,7 @@ function compareDialog(){
   ${row('回访',(_,i)=>cycle[i]?(cycle[i].zeroOK?'零换站也够':cycle[i].ok?'计入换站可用':'需复核')+'<br>'+cycle[i].period.toFixed(1)+' 秒/圈':'未计算')}
   ${canRate?row('两线收益',(_,i)=>ratio(rates[i])):''}
   ${row('配比',r=>RouteCards.composition(r,true))}
-  ${row('操作',r=>`<button class="primary" data-take="${r.id}">下载路线</button><button data-remove-pin="${r.id}">移除</button>`)}
+  ${row('操作',r=>`<button class="primary" data-take="${r.id}">下载路线</button>${Duo.lmt(r.id)}<button data-remove-pin="${r.id}">移除</button>`)}
   </tbody></table>
   <small>平面接触指数越小，结构可能接触的位置越少。历史最低为三份样本中同色矿的最低保留比例。${both?comparison:''}</small>
 `;

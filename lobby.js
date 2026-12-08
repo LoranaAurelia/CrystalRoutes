@@ -121,7 +121,7 @@ function shareURL(){
 function render(){
   $('base').value=members[0].id;
   $('members').innerHTML=members.map((r,i)=>`<section class="member">${i?'<button class="link remove" data-remove="'+r.id+'">移除</button>':''}
-    <b>${label(r)}</b>${RouteCards.composition(r,true)}${locationInfo(r)}<div class="rowLinks">${Duo.badge(r.id)}${links(r)}</div></section>`).join('');
+    <b>${label(r)}</b>${RouteCards.composition(r,true)}${locationInfo(r)}<div class="rowLinks">${Duo.badge(r.id)}${Duo.lmt(r.id)}${links(r)}</div></section>`).join('');
   for(let i=1;i<members.length;i++){
     for(const a of members.slice(0,i)){
       const pair=compare(a,members[i]);
@@ -150,7 +150,7 @@ function render(){
     <details><summary>${place(r)} · 坐标范围</summary>${locationInfo(r)}</details>
     ${checks.map(describe).join('')}
     <div class="rowLinks"><button class="outline" data-map="${r.id}">地图对照 ↑</button>
-    ${Duo.badge(r.id)}${links(r)}${safe?'<button class="primary" data-add="'+r.id+'">加入大厅</button>':''}</div></article>`).join('');
+    ${Duo.badge(r.id)}${Duo.lmt(r.id)}${links(r)}${safe?'<button class="primary" data-add="'+r.id+'">加入大厅</button>':''}</div></article>`).join('');
   if(location.protocol!=='file:')history.replaceState(null,'',shareURL());
 }
 Duo.mount(render);

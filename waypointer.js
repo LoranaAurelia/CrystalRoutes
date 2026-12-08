@@ -1,6 +1,7 @@
 'use strict';
 function routeFormats(id){
  return `<div class="formats" role="group" aria-label="选择路点格式" data-route="${id}">
+ ${Duo.lmt(id,true)}
  <button type="button" data-format="Melody"><b>Melody</b><span>↓ 下载 TXT</span></button>
  <button type="button" data-format="SCT"><b>SCT</b><span>↓ 下载 JSON</span></button>
  <button type="button" data-format="Waypointer"><b>Waypointer</b><span>复制导入码</span></button></div>`;

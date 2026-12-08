@@ -7,7 +7,7 @@
 <meta name="description" content="按矿速选择 Hypixel SkyBlock 水晶矿洞单矿或全 MF 混矿路线。比较矿物密度、每跳矿量，逐站预览并下载路点。">
 <title>桃枝矿路台 · CrystalRoutes</title>
 <link rel="icon" href="favicon.svg">
-<link rel="stylesheet" href="style.css?v=ticks1">
+<link rel="stylesheet" href="style.css?v=lmt22">
 <style>
 .fields .gemHead{display:flex;align-items:center;justify-content:flex-start;gap:14px;white-space:nowrap}
 .fields .mixToggle{display:inline-flex;align-items:center;gap:5px;font-size:14px;cursor:pointer}
@@ -16,8 +16,8 @@
 
 <script defer src="exposure.js?v=mfprice2"></script>
 <script defer src="routes.js?v=fit1"></script>
-<script defer src="capacity.js?v=lap1"></script><script defer src="app.js?v=lap1"></script>
-<script src="cards.js?v=gear1"></script><link rel="stylesheet" href="waypointer.css?v=mfprice2"><script src="waypointer.js?v=mfprice2"></script><script defer src="wp-routes.js?v=fit1"></script><link rel="stylesheet" href="duo.css?v=1"><script src="duo-data.js?v=1"></script><script src="duo.js?v=party1"></script></head>
+<script defer src="capacity.js?v=lap1"></script><script defer src="app.js?v=lmt22"></script>
+<script src="cards.js?v=gear1"></script><link rel="stylesheet" href="waypointer.css?v=lmt22"><script src="waypointer.js?v=lmt22"></script><script defer src="wp-routes.js?v=fit1"></script><link rel="stylesheet" href="duo.css?v=lmt22"><script src="duo-data.js?v=1"></script><script src="duo.js?v=lmt22"></script></head>
 <body class="terminal">
 <header class="shell top">
  <a class="brand" href="index.html"><span>✳</span>桃枝矿路台</a>
@@ -78,7 +78,7 @@
  <p id="taxHelp">填每颗 Flawless 的税前卖价，2.65 即 265 万。按领取时生效的税率选择模式。留空或税后不如卖店时，自动用 NPC 价。</p>
  <p id="taxLegacy" hidden></p>
  <div id="prices"></div>
- <small>手填行情，仅在本地计算。<a href="https://api.hypixel.net/v2/resources/skyblock/items">NPC 价格来源 ↗</a> · <a href="https://hypixelskyblock.minecraft.wiki/w/Bazaar">税率来源 ↗</a></small></div>
+ <small>可手填，或用 <a href="https://github.com/LoranaAurelia/LoranaMiningTweaks/releases/latest" target="_blank" rel="noopener noreferrer">LMT</a> 的 <code>/lmt profit</code> 带入一次行情。价格随链接保存，计算在本地完成。<a href="https://api.hypixel.net/v2/resources/skyblock/items">NPC 价格来源 ↗</a> · <a href="https://hypixelskyblock.minecraft.wiki/w/Bazaar">税率来源 ↗</a></small></div>
  <div id="pacePanel" class="toolPane" hidden><div class="sliders">
   <div><label for="travel">换站用时 <output id="travelOut"></output></label><input id="travel" type="range" min="0" max="8" value="4" step="1"><small id="travelExamples"></small><small>从停挖到下一站开挖用多久？按常态挖一格的时间估算，混矿按矿量加权。容量和收益都计入换站。设为 0 可按最快连续挖掘筛选。</small></div>
   <div><label for="tradeoff">为缩小占地可让出的收益 <output id="tradeOut"></output></label><input id="tradeoff" type="range" min="0" max="15" value="3" step="0.5"><small>能接受大范围就往左调。0% 优先收益，往右更看重紧凑度和历史保留。</small></div>
@@ -108,6 +108,10 @@
 
  </div>
  <div id="activeFilters" role="group" aria-label="生效条件，点击取消"></div><div class="terminalFoot"><span id="promptLine" role="status">选择宝石开始</span><button id="jumpList" class="link" hidden>查看结果 ↓</button></div>
+ <div class="lmtDownload">
+  <div><strong>Lorana’s Mining Tweaks</strong><small><code>/lmt profit</code> 带入六种宝石行情</small></div>
+  <a href="https://github.com/LoranaAurelia/LoranaMiningTweaks/releases/latest" target="_blank" rel="noopener noreferrer" aria-label="从 GitHub 下载最新版 Lorana’s Mining Tweaks">下载模组 ↓</a>
+ </div>
 </section>
 <aside class="rail">
  <div id="quickSettings" role="group" aria-label="常用设置">
@@ -165,6 +169,9 @@
  <h3>先预览，再施工</h3>
  <p>和朋友在同一个大厅挖矿时，点卡片上的「同厅对照」。在下载弹窗点「避开此线」可直接排除与它冲突的路线。可以查看重合矿格、双方占比，以及对方放置的圆石会影响哪些站。</p>
  <p>打开「三维预览」，用左右键换站。「站内采矿」查看潜行眼位，「瞄下一跳」查看清完本站后的传送方向。绿色起点 M01 的坐标指垫脚块。先清通道，再放圆石。末站回到第一站。</p>
+ <h3>用 Lorana’s Mining Tweaks 选线和加载</h3>
+ <p><a href="https://github.com/LoranaAurelia/LoranaMiningTweaks/releases/latest" target="_blank" rel="noopener noreferrer">下载最新版 LMT ↗</a>，按发布页说明安装前置。输入 <code>/loranamt profit</code>，点本地聊天中的「打开收益计算」，再填面板矿速。链接记录生成时的 Flawless 税前报价，需要更新时重新生成。别名可用时也可以输入 <code>/lmt profit</code>。</p>
+ <p>在路线卡片上点「复制 LMT 命令」，或在下载面板选 LMT。回游戏打开聊天栏，粘贴并执行 <code>/loranamt 短码 self</code>。</p>
  <h3>用 Waypointer 加载</h3><p>使用 <a href="https://modrinth.com/mod/waypointer">Waypointer</a> 时，点「复制 Waypointer 导入码」，进游戏手打 <code>/wp import</code>。也可下载 .wp.txt，复制全文后执行同一命令。请保留原坐标，不选 relative。</p><p>在 Crystal Hollows 启用导入的路线。想连续跑圈，请开启 <code>Restart route after last waypoint</code>。到点半径为 1.5 格，关闭跳站，末站回第一站。已用 1.15.1 验证导入码。</p><h3>用 Melody 加载</h3>
  <p>点「下载路线」选择 Melody TXT，放进游戏实例的 <code>MelodySky/ARWayPoints/</code>。复制弹窗里的 <code>.ar load</code> 命令，在游戏中执行。</p>
  <h3>使用 SCT 或查看逐矿数据</h3>

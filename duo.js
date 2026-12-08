@@ -7,6 +7,12 @@ window.Duo=(()=>{
  }
  const conflict=(a,b)=>!ids.has(a)||!ids.has(b)||ids.get(a).bad.has(b);
  const badge=id=>ids.has(id)?`<button type="button" class="routeKey" data-keycopy="${ids.get(id).key}" title="复制路线码" aria-label="复制路线码 ${ids.get(id).key}">⧉ 路线码 ${ids.get(id).key}</button>`:'';
+ function lmt(id,format=false){
+  const code=ids.get(id)?.key;
+  if(!code||!/[A-Z0-9]{6}/.test(code)||code.length!==6)return '';
+  const cmd='/loranamt '+code+' self';
+  return `<button type="button" class="lmtCopy${format?'':' routeKey'}" data-keycopy="${cmd}" title="${cmd}" aria-label="复制 LMT 导入命令 ${code}">${format?'<b>LMT</b><span>复制命令</span>':'复制 LMT 命令'}</button>`;
+ }
  async function copy(text,button,label){
   let ok=false;
   try{await navigator.clipboard.writeText(text);ok=true}catch{
@@ -50,7 +56,7 @@ window.Duo=(()=>{
   const spot=document.querySelector('aside .hero')||document.querySelector('aside');
   if(!spot)return;
   const page=id.startsWith('CH_Mithril')?'mithril':'index';
-  spot.insertAdjacentHTML('beforeend','<div class="previewKey">'+badge(id)+' <a href="../'+page+'.html?avoid='+ids.get(id).key+'">避开此线选路 ↗</a></div>');
+  spot.insertAdjacentHTML('beforeend','<div class="previewKey">'+badge(id)+lmt(id)+' <a href="../'+page+'.html?avoid='+ids.get(id).key+'">避开此线选路 ↗</a></div>');
  }
- return {ids,codes,conflict,badge,copy,parse,allows,load,save,mount,preview,get active(){return active}};
+ return {ids,codes,conflict,badge,lmt,copy,parse,allows,load,save,mount,preview,get active(){return active}};
 })();

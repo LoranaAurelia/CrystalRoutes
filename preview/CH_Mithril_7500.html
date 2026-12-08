@@ -161,4 +161,4 @@ canvas.onlostpointercapture=()=>drag=null
 canvas.onpointermove=e=>{if(!drag)return;yaw+=(drag[0]-e.clientX)*.006;pitch=Math.max(-1.56,Math.min(1.56,pitch+(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY];draw()}
 canvas.onwheel=e=>{zoom=Math.min(6,Math.max(.62,zoom*Math.exp(-e.deltaY*.001)));draw()}
 for(const [id,f] of [['plus',1.2],['minus',1/1.2]])$(id).onclick=()=>{zoom=Math.min(6,Math.max(.62,zoom*f));draw()};onresize=draw;rebuild()
-</script><script src="../preview-nav.js?v=gallery1"></script></body></html>
+</script><script src="../preview-nav.js?v=lmt22"></script></body></html>

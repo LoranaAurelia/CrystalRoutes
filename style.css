@@ -910,3 +910,12 @@ body .top nav a.repoLink:hover,body .top nav a.repoLink:focus-visible{background
 }
 #trayContext.showTicks span{color:var(--ore);font-size:11px;min-width:0}
 #trayContext.showTicks b{display:block;font-size:12px}
+
+/* Keep the download next to the selector without widening the mobile navbar. */
+.terminal .lmtDownload{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid #493952;background:#191521;color:#efe3f6}
+.terminal .lmtDownload strong{font:600 15px/1.45 ui-monospace,monospace}
+.terminal .lmtDownload small{display:block;margin:3px 0 0;color:#c6bad3;font-size:13px;line-height:1.6}
+.terminal .lmtDownload code{color:#95e3cd;white-space:nowrap}
+.terminal .lmtDownload a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 12px;border:1px solid #996982;color:#ffc5df;text-decoration:none;font-weight:600;white-space:nowrap}
+.terminal .lmtDownload a:hover,.terminal .lmtDownload a:focus-visible{background:#ffc5df;color:#17121d}
+@media(max-width:480px){.terminal .lmtDownload{padding:10px;gap:8px;flex-wrap:wrap}.terminal .lmtDownload div{flex:1 1 190px}.terminal .lmtDownload a{flex:1 0 auto;padding:0 9px;font-size:14px}}
