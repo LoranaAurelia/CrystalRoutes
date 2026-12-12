@@ -2,10 +2,10 @@
  // Load the shared short-code index only after the scene script. This also
  // works when a downloaded preview is opened directly from the file system.
  const css=document.createElement('link');
- css.rel='stylesheet';css.href='../duo.css?v=lmt22';document.head.append(css);
+ css.rel='stylesheet';css.href='../duo.css?v=ch37';document.head.append(css);
  for(const name of ['duo-data.js','duo.js']){
   const script=document.createElement('script');
-  script.async=false;script.src='../'+name+'?v=lmt22';
+  script.async=false;script.src='../'+name+'?v=ch37';
   if(name==='duo.js')script.onload=()=>window.Duo?.preview();
   document.head.append(script);
  }
@@ -61,11 +61,7 @@
  document.head.append(sheet);
 })();
 
-(()=>{
- const css=document.createElement('link');css.rel='stylesheet';css.href='../duo.css?v=1';document.head.append(css);
- const load=(name,done)=>{const s=document.createElement('script');s.src='../'+name+'.js?v=1';s.onload=done;document.head.append(s)};
- load('duo-data',()=>load('duo',()=>Duo.preview()));
-})();
+
 
 (()=>{const sheet=document.createElement('style');sheet.textContent='\nbody *,body *::before,body *::after{border-radius:0!important}\nbody{font-family:Consolas,"Liberation Mono","Microsoft YaHei UI",monospace}\nbody button,body select,body .download{box-shadow:none}\nbody .modes button.active,body .download{background:#edb9dd;color:#241526}\nbody aside .hero{border-bottom:1px solid #493951}\nbody .previewKey .routeKey{background:transparent;border:1px solid #594163}\n';document.head.append(sheet)})();
 
@@ -92,7 +88,7 @@
  summary.replaceChildren();ref.hidden=false;
  try{
   const state=location.hash.startsWith('#from=')?JSON.parse(decodeURIComponent(location.hash.slice(6))):null;
-  if(state?.page!=='index.html')return;
+  if(state?.page!=='index.html'){ref.textContent='居中潜行，清完本站后瞄下一垫脚中心。返回选线可核对个人矿速和压力余量。';return;}
   const q=new URLSearchParams(state.q),team=q.get('mode')==='team';
   if(team&&!state.player)return;
   const F=window.RouteFit,s=team?state.player.skill:F.fromQuery(q);
@@ -106,7 +102,8 @@
   const box=document.createElement('div');
   box.style.cssText='border-left:2px solid '+(a.zeroOK?'#64e5ba':'#ffc680')+';padding:5px 9px;margin:8px 0;font-size:13px;line-height:1.6;white-space:pre-line';
   const status=!s.level?'未开技能':s.realCD?'实测冷却':s.sky?'含 Sky Mall −20%':'无 Sky Mall 减免';
-  box.textContent=ms.toLocaleString('en-US')+' 有效 MS · '+status+' · 连锁 '+s.spread+'%\n'+F.marginText(r,a)+'（至少 '+a.minimum+'）\n'+F.limitText(r,s,d)+'\n换站 '+(a.transfer/r.hops).toFixed(2)+' 秒/次 · 平均 '+a.lap.toFixed(2)+' 秒/圈\n'+F.zeroText(r,a)+' · '+F.paceText(a);
+  box.textContent=ms.toLocaleString('en-US')+' 有效 MS · '+status+' · 连锁 '+s.spread+'%\n'+'压力 '+a.peak.toLocaleString('en-US')+' MS · '+F.marginText(r,a)+'（至少 '+a.minimum+'）\n'+F.limitText(r,s,d)+'\n换站 '+(a.transfer/r.hops).toFixed(2)+' 秒/次 · 压力圈时 '+a.lap.toFixed(2)+' 秒/圈\n'+F.zeroText(r,a)+' · '+F.paceText(a);
+  box.textContent+='\n'+Object.keys(r.amounts).map(g=>g+' '+F.tickText(g,ms)+(s.level?' → '+F.tickText(g,a.high):'')+' t').join(' · ');
   ref.hidden=true;summary.append(box);
  }catch{/* A direct or malformed link keeps the labelled reference values. */}
  }

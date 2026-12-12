@@ -33,6 +33,7 @@ function importGuide(id,format){
  const status=modal.querySelector('.notice'),field=modal.querySelector('textarea');
  function tell(msg,kind=''){status.textContent=msg;status.dataset.kind=kind}
  async function write(){
+  if(wp&&id.startsWith('CH37_')&&!window.wpRoutes?.[id]){try{await Ore37.get(id)}catch{}}
   const value=wp?window.wpRoutes?.[id]:cmd;
   if(!value){tell('导入码未加载。请下载 TXT，打开后复制全文。','warn');return}
   const btn=modal.querySelector('[data-copy]');btn.disabled=true;

@@ -1,26 +1,25 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>属性与计算核对 · CrystalRoutes</title><link rel="stylesheet" href="style.css?v=gear1"><link rel="stylesheet" href="reading-v2.css">
-<header class="shell top"><a class="brand" href="index.html">✳ 桃枝矿路台</a><nav><a href="math.html#skill">公式</a><a href="index.html">选线 →</a><a class="repoLink" href="https://github.com/LoranaAurelia/CrystalRoutes" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看 CrystalRoutes 仓库" title="查看 GitHub 仓库"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="4" cy="3" r="1.75"/><circle cx="4" cy="13" r="1.75"/><circle cx="12" cy="3" r="1.75"/><path d="M4 5v6m8-6v1c0 4-8 1-8 5"/></svg>GitHub <span aria-hidden="true">↗</span></a></nav></header>
-<main class="shell"><article class="paper"><div class="eyebrow">CRYSTAL ROUTES　 /　 PLAYER STATS</div><h1>属性与计算核对</h1>
-<h2>按面板值补齐宝石加成</h2><p>带上实际宠物，拿好工具，在要挖的区域看面板。填未开技能、Flowstate 还没叠层时的 Mining Speed。Heated 随热量变化时，可取较快一端。页面会列出补完加成的有效矿速。</p>
-<ul><li><a href="https://hypixelskyblock.minecraft.wiki/w/Flowstate">Flowstate III</a> 按连续挖满 200 格的 +600 计算。停挖 10 秒会掉层。若填的是满层面板，别再勾它。</li>
-<li><a href="https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Mountain">Professional</a> 按满级 +750 计算，勾蓝蛋后为 +755。它只在挖宝石时生效，<a href="https://hypixelskyblock.minecraft.wiki/w/Mining_Speed">不随 Mining Speed Boost 放大</a>。未满级可把实际加成计入输入并留空此项，爆发会略高估，接近 tick 分界时留余量。</li>
-<li><a href="https://hypixelskyblock.minecraft.wiki/w/Lapidary">Lapidary V</a> 挖宝石时额外 +100 MS。页面按宝石专属矿速计入，开技能仍只加 100。面板已含这项时请勿重复勾选。它提供的 +50 宝石时运不影响 tick。</li>
-<li><a href="https://hypixelskyblock.minecraft.wiki/w/Gemzie_Shard">Hunting · Gemzie</a> 满级加 2.5 Gemstone Spread。勾选时假定额外清掉的都是路线内矿，平均每 100 手多消耗 2.5 格。Abyssal Miner 单独影响冷却。</li></ul>
-<p>三个补充项初始都不勾，避免重复加入。技能默认开启，Core II 和蓝蛋各提升一级。满级持续 20 秒，油箱、Abyssal Miner 各减 10%，Sky Mall 本次减 20% 时，启动间隔为 77.76 秒。没刷到就取消勾选。关闭技能后，常驻加成和宝石连锁仍生效。</p>
-<h2>正式服参数</h2>
-<div class="scroll"><table><tr><th>目标</th><th>BP</th><th>强度</th><th>Flawless NPC</th><th>11000 MS 常态</th></tr>
-<tr><td>Ruby</td><td>6</td><td>2500</td><td>1.536M</td><td>7 tick</td></tr>
-<tr><td>Topaz</td><td>8</td><td>3500</td><td>2.560M</td><td>10 tick</td></tr>
-<tr><td>Jade / Amber / Sapphire / Amethyst</td><td>7</td><td>3000</td><td>2.048M</td><td>8 tick</td></tr></table></div>
-<p>来源为<a href="https://hypixel.net/threads/hypixel-skyblock-0-27-3-magic-find-rework-accessory-bag-revamp-and-more.6169127/">正式服 0.27.3</a>、<a href="https://api.hypixel.net/v2/resources/skyblock/items">官方物品 API</a>、<a href="https://hypixelskyblock.minecraft.wiki/w/Gemstone">宝石表及 5 分钟刷新</a>和<a href="https://hypixelskyblock.minecraft.wiki/w/Mining_Speed">矿速断点</a>。仍按整 tick 计算，不加延迟修正。</p>
-<p><a href="https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Mountain">技能</a>冷却从开启起算，减免相乘。Core II 与蓝蛋各升一级，满配 20 秒，冷却 120×0.9×0.9×0.8=77.76 秒。Sky Mall 只在对应增益生效时勾选。<a href="https://hypixelskyblock.minecraft.wiki/w/Bal_Pet">Bal</a> 不额外减冷却。<a href="https://hypixelskyblock.minecraft.wiki/w/Magma_Fields">MF</a> 包含脚部 Y=64。4.49 手长、55 格传送和 ±0.30 瞄准盒是本站几何验收参数。</p>
-<h2>计入换站以后</h2><p><a href="index.html?mode=best&amp;ms=9645&amp;flow=1&amp;professional=1&amp;gemzie=1">试算 ZHYQ65 的装备 ↗</a>。面板 9,645，勾 Flowstate III、满级 Professional、蓝蛋和 Gemzie，得到常态 11,000、技能中 41,735 MS。该线 1,001 格、36 跳。</p>
-<div class="scroll" tabindex="0"><table><thead><tr><th>换站</th><th>每次</th><th>平均圈时</th><th>最低格数</th><th>结果</th></tr></thead><tbody>
-<tr><td>0 倍</td><td>0 秒</td><td>296.80 秒</td><td>1,014</td><td>缺 13 格</td></tr>
-<tr><td>1 倍</td><td>0.37 秒</td><td>310.14 秒</td><td>969</td><td>余 32 格</td></tr>
-<tr><td>4 倍</td><td>1.48 秒</td><td>350.16 秒</td><td>834</td><td>余 167 格</td></tr></tbody></table></div>
-<p>临界换站时间约为每次 0.1001 秒。操作更快、跳过部分站点或缺矿时，实际回访可能提前。余量假定跳数不变且按原比例减少矿量。它不能保证任意结构覆盖后仍能跑通。</p><p>普通、收益、多人模式按同一公式检查。默认换站耗时相当于挖 4 格，设为 0 可以只保留连续挖掘也够的路线。离线规格和同厅地图上的固定参考值按零换站计算。</p>
-<h2>秘银和不确定项</h2>
-<p><a href="https://hypixelskyblock.minecraft.wiki/w/Mithril">秘银专页</a>说明蓝秘银不能瞬挖，与通用表列出的理论阈值有差异。本站保留蓝矿 4 tick 下限，灰、绿分别按 30001、48001 起理论瞬挖。全圈用最快灰矿估计消耗，通常偏高。<a href="https://hypixelskyblock.minecraft.wiki/w/Mining_Spread">Mining Spread</a>按邻矿足够时的期望值处理。300 秒仅为可改预算，尚未确认整个 CH 的秘银都按该时长刷新。</p>
-<p>旧版只计算刷新期间的消耗。加入首格采时并严格向上取整后，300 秒预算、4 tick、313 Spread 由 6195 变 6200。700 Spread 由 12000 变 12009，12007 格短线差 2 格，12131 格线通过。</p>
-<h2>复核范围</h2><p>复核包提供有理数脚本、单人排序和多人配线复算。仓库测试覆盖逐色 tick 分界、换站倍数和容量上限。实际技能相位、连锁目标与大厅结构会改变结果。</p><p><a href="math.html#skill">数学推导</a> · <a href="audit-kit.zip">复核脚本</a></p></article></main></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100e17">
+<title>面板输入与满配示例 · CrystalRoutes</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css?v=gear1">
+<link rel="stylesheet" href="reading-v2.css?v=docsLive1">
+<style>.paper p,.paper li{overflow-wrap:anywhere}.paper .formula{white-space:pre-wrap}.paper h2{scroll-margin-top:20px}.paper .shortcuts{display:flex;gap:9px 16px;flex-wrap:wrap}.paper code{overflow-wrap:anywhere}.paper h3{margin-top:1.5em}</style></head>
+<body>
+<header class="shell top">
+  <a class="brand" href="index.html"><span>✳</span>桃枝矿路台</a>
+  <nav><a href="index.html">← 返回选线</a><a class="repoLink" href="https://github.com/LoranaAurelia/CrystalRoutes" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看 CrystalRoutes 仓库" title="查看 GitHub 仓库"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="4" cy="3" r="1.75"/><circle cx="4" cy="13" r="1.75"/><circle cx="12" cy="3" r="1.75"/><path d="M4 5v6m8-6v1c0 4-8 1-8 5"/></svg>GitHub <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main class="shell">
+<nav class="reading" aria-label="说明版本">
+  <a href="algorithm.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 6 3.5 2 4.5v14c4-1 7-.5 10 1.5 3-2 6-2.5 10-1.5v-14C18 3.5 15 4 12 6Zm0 0v14"/></svg>普通说明</a>
+  <a href="math.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4H5l8 8-8 8h14v-3"/></svg>数学推导与证明</a>
+</nav>
+<article class="paper"><div class="terminalBar"><i aria-hidden="true"></i><b>guest@crystal</b><span>~/attributes</span><em>CH37 / MF</em></div>
+<header class="cover"><div class="eyebrow">CRYSTAL ROUTES　 /　 CH37</div><h1>面板输入与满配示例</h1></header>
+<div class="lead"><p>默认勾选满配。请按自己的装备取消不适用的加成，面板已经包含的属性只计一次。</p></div><nav id="chapters" class="shortcuts"><a href="#normal">常态属性</a><a href="#skill">技能与冷却</a><a href="#pressure">最大消耗</a></nav><h2 id="normal"><a class="jump" href="#chapters">目录 ↑</a>01　常态属性</h2><p>基础输入 8,715 采用 MF、Bal、Lustrous Divan 钻头的参考配置。Auspicious、Heated 和饰品差异直接反映在输入里。比如 Divine 钻头换成 <a href="https://hypixelskyblock.minecraft.wiki/w/Scorched_Topaz">Heated</a> 后，按实际热量读取面板。不要把最高 Heat 当作常驻。</p><div class="formula">8,715 + 600 + 755 + 100 = 10,170 MS</div><p>Flowstate III 满层加 600 通用矿速，Professional 满级基础 750，有蓝蛋时取 755，Lapidary V 加 100 宝石矿速。后两项不再随技能放大。Gemzie 按宝石连锁 2.5 点计。</p><h2 id="skill"><a class="jump" href="#chapters">目录 ↑</a>02　技能与冷却</h2><p>开启技能后，基础 10 秒，Core II 和蓝蛋分别加 5 秒。三档额外倍率为 200%、250%、300%。已解锁 Sky Mall 的计算固定使用减冷却 20% 效果。满油箱和满 Hunting 时，冷却为 120 × 0.90 × 0.90 × 0.80 = 77.76 秒。未解锁时是 97.20 秒。<a href="https://hypixelskyblock.minecraft.wiki/w/HotM">Heart of the Mountain</a></p><h2 id="pressure"><a class="jump" href="#chapters">目录 ↑</a>03　最大消耗</h2><p>无天气时的技能矿速为 (8,715 + 600) × 4 + 855 = 38,115。余量计算则分别使用 10,845 和 40,065。<a href="https://hypixelskyblock.minecraft.wiki/w/Weather">落石基础加 250</a>，本模型用天气效果放大 30% 和 Quartz Speed X 加 100，得到 425。Front Loaded 另计 250，持续生效属于压力假设。</p><p><a href="math.html#refresh">查看计算与适用范围 ↗</a></p></article>
+</main><footer class="shell"><a href="index.html">返回选线</a><a href="algorithm.html">普通说明</a><a href="math.html">数学推导与证明</a></footer></body></html>

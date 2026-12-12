@@ -2,10 +2,15 @@
 window.Duo=(()=>{
  const el=id=>document.getElementById(id),rows=window.CRIndex||[],ids=new Map(),codes=new Map();
  for(const [id,key,label] of rows){const r={id,key,label,bad:new Set([id])};ids.set(id,r);codes.set(key,r)}
- for(const [id,,,edges] of rows)for(const j of edges){
+ const raw=new Map(rows.map(([id,,,edges],i)=>[id,[i,typeof edges==='string'?atob(edges):null]]));
+ for(const [id,,,edges] of rows)if(Array.isArray(edges))for(const j of edges){
   const other=rows[j][0];ids.get(id).bad.add(other);ids.get(other).bad.add(id);
  }
- const conflict=(a,b)=>!ids.has(a)||!ids.has(b)||ids.get(a).bad.has(b);
+ function conflict(a,b){
+   if(a===b||!raw.has(a)||!raw.has(b))return true;
+   let x=raw.get(a),y=raw.get(b);if(x[0]<y[0])[x,y]=[y,x];
+   return x[1]!==null?!!(x[1].charCodeAt(y[0]>>3)&(1<<(y[0]&7))):ids.get(a).bad.has(b);
+ }
  const badge=id=>ids.has(id)?`<button type="button" class="routeKey" data-keycopy="${ids.get(id).key}" title="复制路线码" aria-label="复制路线码 ${ids.get(id).key}">⧉ 路线码 ${ids.get(id).key}</button>`:'';
  function lmt(id,format=false){
   const code=ids.get(id)?.key;

@@ -16,8 +16,10 @@
 
 <script defer src="exposure.js?v=mfprice2"></script>
 <script defer src="routes.js?v=fit1"></script>
-<script defer src="capacity.js?v=lap1"></script><script defer src="app.js?v=lmt22"></script>
-<script src="cards.js?v=gear1"></script><link rel="stylesheet" href="waypointer.css?v=lmt22"><script src="waypointer.js?v=lmt22"></script><script defer src="wp-routes.js?v=fit1"></script><link rel="stylesheet" href="duo.css?v=lmt22"><script src="duo-data.js?v=1"></script><script src="duo.js?v=lmt22"></script></head>
+<script defer src="routes37.js?v=37"></script><script defer src="ch37.js?v=37"></script>
+<script defer src="speed37.js?v=37"></script><script src="ore37.js?v=37"></script><link rel="stylesheet" href="ch37.css?v=37"><link rel="stylesheet" href="settings37.css?v=37">
+<script defer src="capacity.js?v=ch37"></script><script defer src="app.js?v=ch37"></script>
+<script src="cards.js?v=ch37"></script><link rel="stylesheet" href="waypointer.css?v=ch37"><script src="waypointer.js?v=ch37"></script><script defer src="wp-routes.js?v=fit1"></script><link rel="stylesheet" href="duo.css?v=ch37"><script src="duo-data.js?v=ch37"></script><script src="duo.js?v=ch37"></script></head>
 <body class="terminal">
 <header class="shell top">
  <a class="brand" href="index.html"><span>✳</span>桃枝矿路台</a>
@@ -32,9 +34,8 @@
  <div class="intro">
  <div class="planModes" role="group" aria-label="选线方式"><button id="normalMode" aria-pressed="true">按矿种选线</button><button id="bestMode" aria-pressed="false">收益计算</button><button id="teamMode" aria-pressed="false">多人配线</button></div>
  <div class="fields">
-    <div class="speedField"><label for="speed">面板矿速 <small>未开技能、未叠 Flowstate</small>
-     <input id="speed" aria-describedby="promptLine" type="text" inputmode="numeric" autocomplete="off" maxlength="10" enterkeyhint="go" placeholder="例如 11000">
-    </label>
+    <div class="speedField"><div class="speedLabel37"><label for="speed">面板矿速 <small>不含临时加成</small></label><button class="openGear37" type="button" data-gear37 aria-haspopup="dialog">配置属性 ↗</button></div>
+     <input id="speed" aria-describedby="promptLine" type="text" inputmode="numeric" autocomplete="off" maxlength="10" enterkeyhint="go" placeholder="例如 8715">
     <div id="tickReadout" hidden>
      <table aria-label="按矿种查看单格挖掘时间">
       <colgroup><col class="tickSpeed"><col><col><col></colgroup>
@@ -47,7 +48,7 @@
       <tbody id="tickRows"></tbody>
      </table>
      <div id="tickNotes" hidden></div>
-     <span id="tickSpoken" class="srOnly" role="status" aria-atomic="true"></span>
+     <div id="peak37" class="peak37"></div><span id="tickSpoken" class="srOnly" role="status" aria-atomic="true"></span>
     </div>
     </div>
     <div class="gemField">
@@ -61,7 +62,7 @@
 
  <section id="mix" hidden>
     <label class="mixPreset">组合<select id="preset">
-<option value="">自选矿种</option><option value="double">Topaz + 一种 BP7</option><option value="triple">Topaz + 两种 BP7（不含 Ruby）</option><option value="noRuby">全部不含 Ruby 的混矿</option><option value="rubyOne">Ruby + 一种 BP7（无 Topaz）</option><option value="rubyTwo">Ruby + 两种 BP7（无 Topaz）</option><option value="bothOne">Topaz + Ruby + 一种 BP7</option><option value="bothTwo">Topaz + Ruby + 两种 BP7</option><option value="withRuby">同时含 Topaz 和 Ruby</option><option value="all">全部混矿</option><option value="new">M20 全部精选</option><option value="rubyBatch">本轮新增 · Ruby 混矿</option></select></label>
+<option value="">自选矿种</option><option value="double">Topaz + 一种 BP7</option><option value="triple">Topaz + 两种 BP7（不含 Ruby）</option><option value="noRuby">全部不含 Ruby 的混矿</option><option value="rubyOne">Ruby + 一种 BP7（无 Topaz）</option><option value="rubyTwo">Ruby + 两种 BP7（无 Topaz）</option><option value="bothOne">Topaz + Ruby + 一种 BP7</option><option value="bothTwo">Topaz + Ruby + 两种 BP7</option><option value="withRuby">同时含 Topaz 和 Ruby</option><option value="all">全部混矿</option><option value="new">CH37 新路线</option><option value="rubyBatch">含 Ruby 的混矿</option></select></label>
     <div id="manualMix">
     <label><input type="checkbox" id="flexible"> 允许含其他宝石</label>
     <p class="tip">勾选时，只要包含所选宝石就会列出。取消后只匹配完全相同的组合。</p></div>
@@ -81,7 +82,7 @@
  <small>可手填，或用 <a href="https://github.com/LoranaAurelia/LoranaMiningTweaks/releases/latest" target="_blank" rel="noopener noreferrer">LMT</a> 的 <code>/lmt profit</code> 带入一次行情。价格随链接保存，计算在本地完成。<a href="https://api.hypixel.net/v2/resources/skyblock/items">NPC 价格来源 ↗</a> · <a href="https://hypixelskyblock.minecraft.wiki/w/Bazaar">税率来源 ↗</a></small></div>
  <div id="pacePanel" class="toolPane" hidden><div class="sliders">
   <div><label for="travel">换站用时 <output id="travelOut"></output></label><input id="travel" type="range" min="0" max="8" value="4" step="1"><small id="travelExamples"></small><small>从停挖到下一站开挖用多久？按常态挖一格的时间估算，混矿按矿量加权。容量和收益都计入换站。设为 0 可按最快连续挖掘筛选。</small></div>
-  <div><label for="tradeoff">为缩小占地可让出的收益 <output id="tradeOut"></output></label><input id="tradeoff" type="range" min="0" max="15" value="3" step="0.5"><small>能接受大范围就往左调。0% 优先收益，往右更看重紧凑度和历史保留。</small></div>
+  <div><label for="tradeoff">为缩小占地可让出的收益 <output id="tradeOut"></output></label><input id="tradeoff" type="range" min="0" max="15" value="5" step="0.5"><small>默认 5%。超过 3% 时，保留原推荐中的溢价 BP7，平面和首次触碰指标都不增加。0% 只看收益。</small></div>
  </div>
 </div>
  <div id="limitPanel" class="toolPane" hidden><div class="limits">
@@ -103,7 +104,11 @@
 
  </section>
  
-   <div id="dataError" class="notice" role="alert">路线数据尚未加载。若此提示持续显示，请检查部署包及站点缓存。</div>
+   <div class="lib37">
+ <label for="library"><b>路线库</b></label><select id="library" aria-label="MF 路线库"><option value="whole">CH37 · 整脉完整</option><option value="all37">CH37 · 计量完整</option><option value="old">历史 MF 路线</option></select>
+ <label class="compact37"><input type="checkbox" id="compact37">只看紧凑 <small>≤ 2,806 格² · H ≤ 1</small></label>
+ <details class="search37"><summary>查路线码</summary><form id="find37"><input id="key37" placeholder="六位路线码或十位 ID" autocomplete="off" maxlength="96"><button class="outline" type="submit">打开</button></form><small id="findNote" role="status"></small></details></div>
+ <div id="dataError" class="notice" role="alert">路线数据尚未加载。若此提示持续显示，请检查部署包及站点缓存。</div>
    <div id="powder" class="notice" role="status" hidden></div>
 
  </div>
@@ -115,31 +120,19 @@
 </section>
 <aside class="rail">
  <div id="quickSettings" role="group" aria-label="常用设置">
-  <button id="toggle-gearPanel" aria-controls="gearPanel" aria-expanded="false">装备 <small id="miniGear"></small></button>
+  <button id="toggle-gearPanel" aria-controls="gearPanel" aria-expanded="false">配置 <small id="miniGear"></small></button>
   <button id="toggle-avoidPanel" aria-controls="avoidPanel" aria-expanded="false">避让 <small id="miniAvoid"></small></button>
   <button id="toggle-quotaPanel" aria-controls="quotaPanel" aria-expanded="false">容量 <small>反推表</small></button>
  </div>
- <details id="gearPanel" class="rack"><summary><span><b>GEAR</b> / 技能与装备</span><small id="gearTag"></small></summary><section id="boostBox" aria-label="技能与装备">
- <div class="gearHead"><span>技能与常驻加成</span><button class="link" id="maxGear">全选满配</button></div>
- <table><tbody>
- <tr><th><label for="flow">Flowstate III <small>满层 +600 MS</small></label></th><td><input id="flow" type="checkbox"></td></tr>
- <tr><th><label for="professional">Professional 满级 <small id="proGain">+755 MS</small></label></th><td><input id="professional" type="checkbox"></td></tr>
- <tr><th><label for="lapidary">Lapidary V <small>宝石 +100 MS</small></label></th><td><input id="lapidary" type="checkbox"></td></tr>
- <tr><th><label for="gemzie">Hunting · Gemzie 满级 <small>+2.5 宝石连锁</small></label></th><td><input id="gemzie" type="checkbox"></td></tr>
- <tr><th><label for="boostOn">Mining Speed Boost</label></th><td><input id="boostOn" type="checkbox" checked></td></tr>
- <tr><th><label for="core">Core of the Mountain II <small>+5 秒</small></label></th><td><input id="core" type="checkbox" checked></td></tr>
- <tr><th><label for="blue">蓝蛋 · Blue Cheese <small>+5 秒</small></label></th><td><input id="blue" type="checkbox" checked></td></tr>
- <tr><th><label for="tank">油箱减冷却</label></th><td><select id="tank"><option value="0">无</option><option value="2">2%</option><option value="4">4%</option><option value="6">6%</option><option value="10" selected>10%</option></select></td></tr>
- <tr><th><label for="hunt">Hunting · Abyssal Miner</label></th><td><select id="hunt"></select></td></tr>
- <tr><th><label for="sky">Sky Mall 本次生效 <small>−20%</small></label></th><td><input id="sky" type="checkbox" checked></td></tr>
- </tbody></table>
- <small class="gearHelp">填目标区域内的面板矿速，计入宠物和 Heated。只勾需要补上的加成。Flowstate III 按连续挖满 200 格计算，停挖 10 秒会掉层。Professional 和 Lapidary 只加一次，不随技能放大。</small>
- <div id="legacyGear" hidden><small id="legacyInfo"></small><button type="button" class="link" id="clearLegacy">改用勾选项</button></div>
- <div class="gearTravel"><label for="gearTravel">换站用时 <output id="gearTravelOut"></output></label><input id="gearTravel" type="range" min="0" max="8" value="4" step="1"><small id="gearExamples"></small><small>按常态单格采时折算，混矿按矿量加权。所有选线模式共用。设为 0 可只看零换站也够挖的路线。</small></div>
-</section><div id="boostStats" role="status"></div></details>
+ <details id="gearPanel" class="rack"><summary><span><b>GEAR</b> / 玩家配置</span><small id="gearTag"></small></summary><section id="boostBox" aria-label="技能与装备">
+<div class="gearHead"><span>基础面板不含天气</span><button class="link" type="button" id="maxGear">一键满配</button></div><div id="legacyGear" hidden><small id="legacyInfo"></small><button type="button" class="link" id="clearLegacy">改用勾选项</button></div>
+ 
+<div class="pickTabs37" role="group" aria-label="配置分区"><button type="button" data-goto="1" aria-pressed="true">常态属性</button><button type="button" data-goto="2">技能冷却</button><button type="button" data-goto="3">换站设置</button></div>
+<section class="loadSection" data-set="1" id="load1"><h3><i>01</i>常态属性<small id="baseTag37"></small></h3><label class="setLine" for="flow"><span>Flowstate III</span><small>满层 +600</small><input type="checkbox" id="flow"></label><label class="setLine" for="professional"><span>Professional</span><small><span id="proGain">+755 MS</span></small><input type="checkbox" id="professional"></label><label class="setLine" for="lapidary"><span>Lapidary V</span><small>宝石 +100</small><input type="checkbox" id="lapidary"></label><label class="setLine" for="gemzie"><span>Gemzie</span><small>连锁 +2.5</small><input type="checkbox" id="gemzie"></label><small class="gearHelp">填含宠物、饰品和 Heated 的基础面板。扣除技能、Flowstate、天气和当日额外矿速，已计入的项目不要重复勾选。</small></section><section class="loadSection" data-set="2" id="load2"><h3><i>02</i>技能与冷却<small id="skillTag37"></small></h3><label class="setLine" for="boostOn"><span>速度提升技能</span><small>MS Boost</small><input type="checkbox" id="boostOn"></label><label class="setLine" for="core"><span>山心核心 II</span><small>+5 秒</small><input type="checkbox" id="core"></label><label class="setLine" for="blue"><span>蓝蛋 · Blue Cheese</span><small>+5 秒</small><input type="checkbox" id="blue"></label><label class="setLine choose" for="tank"><span>油箱减冷却</span><select id="tank"><option value="0">无</option><option value="2">2%</option><option value="4">4%</option><option value="6">6%</option><option value="10" selected>10%</option></select></label><label class="setLine choose" for="hunt"><span>Hunting 减冷却</span><select id="hunt"></select></label><label class="setLine" for="sky"><span>Sky Mall 已解锁</span><small>冷却 −20%</small><input type="checkbox" id="sky"></label></section><section class="loadSection" data-set="3" id="load3"><h3><i>03</i>换站与筛选<small id="hopTag37"></small></h3><div class="gearTravel"><label for="gearTravel">换站用时 <output id="gearTravelOut"></output></label><input id="gearTravel" type="range" min="0" max="8" value="4" step="1"><small id="gearExamples"></small><small>按常态单格采时折算，混矿按矿量加权。所有选线模式共用。设为 0 可只看零换站也够挖的路线。</small></div>
+<label class="setLine strict37" for="strict37"><span>附加极限回放</span><small>可选</small><input type="checkbox" id="strict37"></label><small class="gearHelp">默认按换站耗时核对平均回访。打开后，匹配的装备还要通过离线压力回放。</small></section></section><div id="boostStats" role="status"></div></details>
  <details id="avoidPanel" class="rack"><summary><span><b>LOBBY</b> / 同厅避让</span><small id="avoidTag"></small></summary><div id="avoidBox"></div></details>
  <details id="quotaPanel" class="rack"><summary><span><b>QUOTA</b> / 容量反推</span><small>装备对照 · CSV</small></summary><div id="capacityHints"></div></details>
- <div class="rack notes"><div><b>GUIDE</b> / 选线提示</div><p>填未开技能、未叠 Flowstate 的面板矿速。在装备栏补上适用的加成。换站越快，需要的矿量越多。担心提前回到起点时，优先选「零换站也够」。</p><p>点两张卡上的「对比」，就能并排看矿量、占地和同厅冲突。切换筛选后仍保留。</p><button class="link" id="instructions">如何加载路线 ↗</button><p><a class="link" href="attributes.html">属性与计算核对 ↗</a></p></div>
+ <div class="rack notes"><div><b>GUIDE</b> / 选线提示</div><p>填无天气 · 未开技能和 Flowstate 的面板矿速。在装备栏补上适用的加成。换站越快，需要的矿量越多。担心提前回到起点时，优先选「零换站也够」。</p><p>点两张卡上的「对比」，就能并排看矿量、占地和同厅冲突。切换筛选后仍保留。</p><button class="link" id="instructions">如何加载路线 ↗</button><p><a class="link" href="attributes.html">属性与计算核对 ↗</a></p></div>
 </aside>
 <section id="results" hidden>
   <div class="barHead"><div class="resultHead"><h2 id="heading"></h2><span id="summary" aria-live="polite"></span></div>
@@ -157,14 +150,14 @@
 </main>
 <footer class="shell"><span id="total">CrystalRoutes · 6 种宝石</span><button id="all">批量下载</button><a href="algorithm.html">路线怎么选出来的？ ↗</a></footer>
 <div id="actionTray" role="group" aria-label="快速操作" hidden><div>
- <button id="trayUp">↑ 调整筛选</button><span id="trayContext"></span><button id="trayResults">结果 ↓</button>
+ <button id="trayUp">↑ 调整筛选</button><button id="quickGear37" type="button" data-gear37>配置</button><span id="trayContext"></span><button id="trayResults">结果 ↓</button>
  <button id="trayCompare" class="primary" hidden></button><button id="trayClear" aria-label="清空路线对比" hidden>清空</button>
 </div></div><div class="srOnly" role="status" id="flowNotice"></div>
 <dialog id="compareDialog" aria-labelledby="compareTitle"><div class="compareHead"><button class="close" aria-label="关闭对比">×</button><h2 id="compareTitle">路线对比</h2></div><div id="compareBody"></div></dialog>
 <dialog id="download"><button class="close" aria-label="关闭">×</button><div id="details"></div></dialog>
-<dialog id="bulk"><button class="close" aria-label="关闭">×</button><h2>批量下载</h2><a class="primary action" download href="downloads/RubyMix.zip">↓ 本轮新增 · 19 条 Ruby 混矿</a><a class="outline action" download href="downloads/M20.zip">↓ 全部 40 条 M20 混矿</a><a class="primary action" download href="downloads/All-Waypointer.zip">↓ Waypointer · 宝石、混矿与秘银</a><a class="outline action" download href="downloads/Mixed-Waypointer.zip">↓ Waypointer · 仅混矿</a><a class="outline action" download href="downloads/Mithril-Waypointer.zip">↓ Waypointer · 仅秘银</a><a class="primary action" download href="downloads/All-Melody.zip">↓ 全部 Melody 路点 · ZIP</a><a class="outline action" download href="downloads/All-SCT.zip">↓ 全部 SCT 数据 · ZIP</a><a class="outline action" download href="downloads/Mixed-Melody.zip">↓ 仅混矿 · Melody</a><a class="outline action" download href="downloads/Mixed-SCT.zip">↓ 仅混矿 · SCT</a><a class="outline action" download href="downloads/routes.csv">↓ 全库矿量与密度对照表 · CSV</a><p>SCT 在水晶矿洞显示自定义路线需要扩展。</p></dialog>
+<dialog id="bulk"><button class="close" aria-label="关闭">×</button><h2>批量下载</h2><a class="primary action" download href="downloads/CH37-Picks.zip">↓ CH37 精选 · 150 条</a><a class="outline action" download href="downloads/CH37-Full.zip">↓ CH37 全库 · 2,661 条</a><small>精选与全库含 Melody、SCT、计算资料。按十位 ID 对应本站。Waypointer 和 LMT 请在路线卡上取用。</small><h3>历史路线</h3><a class="primary action" download href="downloads/RubyMix.zip">↓ 历史 · 19 条 Ruby 混矿</a><a class="outline action" download href="downloads/M20.zip">↓ 全部 40 条 M20 混矿</a><a class="primary action" download href="downloads/All-Waypointer.zip">↓ Waypointer · 宝石、混矿与秘银</a><a class="outline action" download href="downloads/Mixed-Waypointer.zip">↓ Waypointer · 仅混矿</a><a class="outline action" download href="downloads/Mithril-Waypointer.zip">↓ Waypointer · 仅秘银</a><a class="primary action" download href="downloads/All-Melody.zip">↓ 全部 Melody 路点 · ZIP</a><a class="outline action" download href="downloads/All-SCT.zip">↓ 全部 SCT 数据 · ZIP</a><a class="outline action" download href="downloads/Mixed-Melody.zip">↓ 仅混矿 · Melody</a><a class="outline action" download href="downloads/Mixed-SCT.zip">↓ 仅混矿 · SCT</a><a class="outline action" download href="downloads/routes.csv">↓ 全库矿量与密度对照表 · CSV</a><p>SCT 在水晶矿洞显示自定义路线需要扩展。</p></dialog>
 <dialog id="help"><button class="close" aria-label="关闭">×</button><h2>从选线到开挖</h2>
- <p>点宝石直接选线，矿速留空可看全部路线。上限按当前技能计算。勾选混矿后可多选，默认允许额外矿种。卡片上点「对比」可暂存两条路线，底栏可随时返回筛选。</p><p>在「收益计算」里可改卖价、排除矿种或限制占地。「多人配线」使用同一套个人条件，可给 2–4 人分配路线，超出损失上限时会建议分厅。Waypointer、Melody 和 SCT 的导入说明会在复制或下载时显示。</p><h3>给每格矿留足 5 分钟</h3>
+ <p>点宝石直接选线，矿速留空可看全部路线。满落石下核对余量。已解锁 Sky Mall 一律按冷却缩短 20% 计算。勾选混矿后可多选，默认允许额外矿种。卡片上点「对比」可暂存两条路线，底栏可随时返回筛选。</p><p>在「收益计算」里可改卖价、排除矿种或限制占地。「多人配线」使用同一套个人条件，可给 2–4 人分配路线，超出损失上限时会建议分厅。Waypointer、Melody 和 SCT 的导入说明会在复制或下载时显示。</p><h3>给每格矿留足 5 分钟</h3>
  <p>水晶矿洞的宝石从挖掉时起固定 300 秒刷新。若经常提前回来，选容量更大的路线。想同时挖几种宝石，勾选「混矿」再点选矿种。输入矿速后，点「MS / tick ＋」可看每格秒数和加成。BP7 四色共用一列。下载面板会结合装备表估算圈时和回访余量。</p>
  <h3>先预览，再施工</h3>
  <p>和朋友在同一个大厅挖矿时，点卡片上的「同厅对照」。在下载弹窗点「避开此线」可直接排除与它冲突的路线。可以查看重合矿格、双方占比，以及对方放置的圆石会影响哪些站。</p>
@@ -179,4 +172,10 @@
  <p>完整路线包包含两种路点、离线预览、逐矿瞄点、规格和同厅对照。可选散热台按需往返。每条路线独立使用，避免多套平台互相遮挡。</p>
  <div class="split"><a href="algorithm.html">普通说明 →</a><a href="math.html">数学推导与证明 →</a></div>
 </dialog>
-</body></html>
+<dialog id="settings37" aria-labelledby="heading37">
+ <header><b id="heading37">玩家配置</b><button type="button" id="dismiss37" aria-label="完成配置并关闭">×</button></header>
+ <div class="sheetStatus37"><label for="phoneMS">面板矿速<input id="phoneMS" type="text" inputmode="numeric" maxlength="10" placeholder="8715"></label><div id="phoneTicks"></div></div>
+ <div id="phoneGear"></div>
+ <footer><div id="live37" role="status"></div><button type="button" class="primary" id="finish37">完成</button></footer>
+</dialog>
+<script defer src="settings37.js?v=37"></script></body></html>

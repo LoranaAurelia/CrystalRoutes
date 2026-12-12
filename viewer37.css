@@ -1,0 +1,63 @@
+
+:root{color-scheme:dark;--ink:#f4eefa;--muted:#b9accb;--pink:#f5acce;--line:#3c3149;--panel:#191621;--bar:#231d2e;--grad:linear-gradient(108deg,#f7b6d7,#d2b8ff)}
+*{box-sizing:border-box}
+body{margin:0;background:#100e17;color:var(--ink);font:15px/1.65 'Microsoft YaHei UI','PingFang SC',system-ui,sans-serif}
+header{height:64px;display:flex;align-items:center;gap:20px;padding:0 20px;white-space:nowrap}
+a{color:var(--pink);text-decoration:none}a:hover{text-decoration:underline}
+.brand{margin-right:auto;color:var(--ink);font-size:18px;font-weight:750;letter-spacing:.08em}
+.brand b{color:var(--pink);font:28px/1 monospace;vertical-align:middle;margin-right:10px}
+header a:not(.brand){font-size:14px}
+.download,.modes button.active{background:var(--grad);color:#23152d;font-weight:700}
+.download{padding:8px 16px;border-radius:9px}
+aside,main{position:fixed;border:1px solid var(--line);border-radius:15px;overflow:hidden}
+aside{inset:64px auto 14px 14px;width:354px;overflow:auto;background:var(--panel);scrollbar-width:thin}
+main{inset:64px 14px 14px 380px;background:#100e17}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.hero{padding:19px 20px;background:linear-gradient(115deg,#24172d,#352140 60%,#261b3c);border-bottom:1px solid var(--line)}
+.hero small{color:var(--pink);font:11px/1.4 monospace;letter-spacing:.09em}
+h1{font-size:22px;line-height:1.42;margin:6px 0}
+#stats,.notes,small{color:var(--muted);font-size:14px}
+.tools,.notes{padding:16px 19px}
+.notes{border-top:1px solid var(--line);overflow-wrap:anywhere}
+.notes p{margin:8px 0 14px}
+button,select{font:inherit;color:inherit;background:#100e17;border:1px solid var(--line);border-radius:9px;min-width:0;min-height:42px;cursor:pointer;padding:5px 9px}
+button{background:var(--bar)}
+button:hover,select:hover{border-color:var(--pink)}
+:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.steps{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px}
+.modes{display:grid;grid-template-columns:.75fr 1fr 1fr;gap:4px;background:#100e17;padding:4px;border-radius:12px;margin:12px 0}
+.modes button{background:transparent;border:0;font-size:14px}
+.modes button:hover:not(.active){background:var(--bar)}
+#history{width:100%}
+#info{font-size:14px;margin:12px 0;color:#e2d3ef;font-variant-numeric:tabular-nums}
+.options{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:6px;font-size:14px}
+strong{color:#ffcc60}
+#cross{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;color:white;text-shadow:0 1px 3px black;font:22px monospace}
+#labels{pointer-events:none;position:absolute;inset:0;overflow:hidden}
+#labels span{position:absolute;transform:translate(-50%,-100%);background:#181321ee;color:#f5cae4;padding:1px 5px;font:12px monospace;border:1px solid #705477;border-radius:5px}
+@media(max-width:790px){header{height:52px;gap:12px;padding:0 12px}.brand{font-size:15px}.brand b{font-size:22px;margin-right:5px}header a:not(.brand){font-size:13px}.download{padding:6px 9px}
+main{inset:52px 8px 47%}aside{inset:54% 8px 6px;width:auto;padding-bottom:env(safe-area-inset-bottom)}
+.hero{padding:10px 14px}.hero small{display:none}h1{font-size:17px;margin:0}#stats{font-size:13px}
+.tools,.notes{padding:12px 14px}.modes{margin:8px 0}select{font-size:16px}.steps button{font-size:13px;padding:5px 8px}}
+@media(max-height:490px) and (orientation:landscape){aside{inset:52px auto 5px 6px;width:285px}main{inset:52px 6px 5px 297px}}
+
+
+/* Compact controls with a larger, clickable text label. */
+label:has(>input[type=checkbox]){display:inline-flex;align-items:center;gap:8px;min-height:36px;cursor:pointer;line-height:1.45}
+input[type=checkbox]{
+  appearance:none;-webkit-appearance:none;display:inline-grid;place-content:center;box-sizing:border-box;
+  width:16px;height:16px;flex:0 0 16px;margin:0;padding:0;border-radius:5px;
+  border:1.5px solid #ae91bb;background:#15111e;cursor:pointer;vertical-align:middle
+}
+input[type=checkbox]:checked{background:linear-gradient(125deg,#f7b6d7,#d2b8ff);border-color:transparent;background-origin:border-box}
+input[type=checkbox]:checked::after{content:"";width:8px;height:4px;border:solid #23152d;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+label:hover>input[type=checkbox]{border-color:#f5acce}
+input[type=checkbox]:focus-visible{outline:2px solid #f5acce;outline-offset:3px}
+@media(forced-colors:active){input[type=checkbox]{appearance:auto}input[type=checkbox]:checked::after{display:none}}
+
+
+.zoombar{position:absolute;right:9px;bottom:10px;display:grid;gap:5px}
+.zoombar button{width:37px;min-height:37px;padding:0;font-size:19px;color:var(--pink);background:#201a2aed;touch-action:manipulation}
+@media(max-width:790px){#labels span{font-size:10px;padding:1px 3px}.steps button{min-width:42px}}
+
+body *{border-radius:0!important}#cool{color:#aea3ba;font-size:12px}

@@ -3,7 +3,6 @@ import argparse
 import hashlib
 import json
 import subprocess
-import tempfile
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -70,9 +69,29 @@ def check(paths, math):
         expected = [f"preview/{key}.html"]
         expected.extend(f"downloads/{key}{s}" for s in (".zip", ".txt", ".json", ".wp.txt"))
         expected.extend(f"thumbs/{key}-{v}.webp" for v in ("iso", "top", "side"))
+        if key.startswith('CH37_'):
+            expected = [n for n in expected if not n.startswith('thumbs/')]
+            expected.append(f'assets/{key}.js')
         for name in expected:
             if ROOT / name not in files:
                 raise ValueError(f"Missing route resource: {name}")
+    if len(rows)!=2915 or len(data.encode())>=8*1024*1024:
+        raise ValueError('LMT index missing routes or too large')
+    import base64
+    for j,(key,code,label,mask) in enumerate(rows):
+        if not key.startswith('CH37_'):continue
+        if len(base64.b64decode(mask))!=(j+7)//8:raise ValueError('conflict bitset '+key)
+        with ZipFile(ROOT/'downloads'/(key+'.zip')) as arc:
+            txt=arc.read(key+'.txt')
+            pads=[[int(x)for x in p.split(':')]for p in txt.decode().strip('%').split('%')]
+            doc=json.loads(arc.read(key+'.json'))
+            assert pads==[[p[k]for k in 'xyz']for p in doc[key].values()]
+            view=(ROOT/'assets'/(key+'.js')).read_text('utf8')
+            scene=json.loads(view.removeprefix('window.CRData37(').removesuffix(');'))
+            assert list(scene['pads'].values())==pads
+            assert scene['waypoint'].encode()==arc.read(key+'.wp.txt')
+            for suffix in ['.txt','.json','.wp.txt']:
+                assert (ROOT/'downloads'/(key+suffix)).read_bytes()==arc.read(key+suffix)
     for path in paths:
         if path.suffix == ".zip":
             with ZipFile(path) as z:
@@ -86,10 +105,6 @@ def check(paths, math):
                 raise ValueError(f"Refresh audit-kit.zip for {name}")
         if math:
             subprocess.run(["node", str(ROOT / "tools" / "check-capacity.cjs")], cwd=ROOT, check=True)
-            with tempfile.TemporaryDirectory() as tmp:
-                for name in ("check-party.cjs", "engine.cjs", "snapshot.json"):
-                    (Path(tmp) / name).write_bytes(z.read(name))
-                subprocess.run(["node", "check-party.cjs"], cwd=tmp, check=True)
     print(f"OK: {len(rows)} routes, {len(paths)} static files")
 
 

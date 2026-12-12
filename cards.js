@@ -13,7 +13,7 @@ const RouteCards=(()=>{
   if(batch++===0)queueMicrotask(()=>{batch=0});
   const mode=modes.get(id)||'iso';
   return `<div class="mini" data-id="${id}">
-   <a href="preview/${id}.html" aria-label="打开 ${id} 三维预览"><img loading="${batch<=4?'eager':'lazy'}" decoding="${batch<=4?'auto':'async'}"  width="720" height="438" src="thumbs/${id}-${mode}.webp" alt="可采矿格与闭环站位"><span>逐站预览 ↗</span></a>
+   <a href="preview/${id}.html" aria-label="打开 ${id} 三维预览">${id.startsWith('CH37_')?'<canvas class="mini37" data-view="'+mode+'" width="720" height="438" aria-label="计量矿格与闭环站位"></canvas>':`<img loading="${batch<=4?'eager':'lazy'}" decoding="${batch<=4?'auto':'async'}"  width="720" height="438" src="thumbs/${id}-${mode}.webp" alt="可采矿格与闭环站位">`}<span>逐站预览 ↗</span></a>
    <div class="miniBar"><small>起点 · 高差 ${height} 格</small><div role="group" aria-label="投影视角">${views.map((v,i)=>`<button type="button" data-view="${v}" aria-pressed="${mode===v}">${labels[i]}</button>`).join('')}</div></div></div>`;
  }
  function detailKey(v){
@@ -121,8 +121,8 @@ const RouteCards=(()=>{
   const btn=e.target.closest('[data-view]');
   if(btn){
    const box=btn.closest('.mini'),id=box.dataset.id,v=btn.dataset.view;
-   modes.set(id,v);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)box.querySelector('img').animate([{opacity:.48},{opacity:1}],{duration:200});
-   box.querySelector('img').src='thumbs/'+id+'-'+v+'.webp';
+   modes.set(id,v);const mini=box.querySelector('canvas.mini37');if(mini)Ore37.paint(mini,id&&v);else{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)box.querySelector('img').animate([{opacity:.48},{opacity:1}],{duration:200});
+   box.querySelector('img').src='thumbs/'+id+'-'+v+'.webp';}
    box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
   }
   queueMicrotask(save);

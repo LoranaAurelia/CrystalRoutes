@@ -2,7 +2,8 @@
 const $=id=>document.getElementById(id);
 const byId=new Map(routes.map(r=>[r.id,r]));
 const query=new URLSearchParams(location.search);
-const label=r=>r.gem+' · '+(r.zone==='MF'?'MF':'非 MF')+' · '+r.count+' 格 · '+r.hops+' 跳 · '+r.version;
+let take37=24,filter37='';
+const label=r=>r.gem+' · '+(r.zone==='MF'?'MF':'非 MF')+' · '+r.count+' 格 · '+r.hops+' 跳 · '+r.version+(r.uid?' · '+r.uid:'');
 const coords=box=>box.map(([lo,hi],i)=>'XYZ'[i]+' '+lo+'–'+hi).join(' · ');
 const place=r=>r.sectors.join(' / ')+(r.zone==='MF'?' 下方 MF':'');
 const pct=(n,total)=>(100*n/total).toFixed(1)+'%';
@@ -26,6 +27,10 @@ $('gem').value=query.get('gem')||'';
 $('cool').checked=query.get('cool')==='1';
 
 function compare(a,b){
+  if(a.uid||b.uid){
+   if(!Duo.conflict(a.id,b.id)&&!$('cool').checked)return {a,b,left:empty,right:empty,blocked:0,safe:true};
+   return LobbyPair37(a,b,$('cool').checked);
+  }
   const left=pairs[a.id][b.id]||empty,right=pairs[b.id][a.id]||empty;
   const extra=$('cool').checked;
   const blocked=left.blocked.length+right.blocked.length+(extra?left.cooling.length+right.cooling.length:0);
@@ -99,10 +104,10 @@ function drawMap(other){
   if(other){
     plot(other,'#71f4dc',true);
     ctx.fillStyle='#ffcc53';
-    const target=new Set(oreCodes[other.id]);
+    const target=new Set(oreCoords37(other));
     for(const r of members){
-      for(const q of oreCodes[r.id]){
-        if(target.has(q))ctx.fillRect(Math.floor(q/262144)-192,q%1024-192,1,1);
+      for(const q of oreCoords37(r)){
+        if(target.has(q))ctx.fillRect(Math.floor(q/229376)-192,q%1024-192,1,1);
       }
     }
   }
@@ -142,20 +147,29 @@ function render(){
   }
   const list=groups[tab].sort((a,b)=>b.largest-a.largest);
   if(!list.some(c=>c.r.id===focus))focus=list[0]?.r.id;
+  const fresh=[members.map(r=>r.id),filter,tab,Duo.active.keys,$('cool').checked].join('/');
+  if(fresh!==filter37){filter37=fresh;take37=24}
+  const shown37=list.slice(0,take37);
+  if(focus&&!shown37.some(t=>t.r.id===focus)){const m=list.find(t=>t.r.id===focus);if(m)shown37.unshift(m)}
+
   const other=byId.get(focus);
   drawMap(other);
   $('summary').textContent='厅内 '+members.length+' 条 · '+(other?'地图对照 '+label(other):'当前筛选没有候选，可切换分类或宝石。');
-  $('matches').innerHTML=list.map(({r,checks,safe})=>`<article class="candidate ${focus===r.id?'focused':''}">
+  $('matches').innerHTML=shown37.map(({r,checks,safe})=>`<article class="candidate ${focus===r.id?'focused':''}">
     <h3>${label(r)}</h3>${RouteCards.composition(r,true)}<small>零换站、满技能、无连锁、含 Sky Mall · ${RouteFit.limitText(r,RouteFit.referenceSkill)}</small>
     <details><summary>${place(r)} · 坐标范围</summary>${locationInfo(r)}</details>
     ${checks.map(describe).join('')}
     <div class="rowLinks"><button class="outline" data-map="${r.id}">地图对照 ↑</button>
     ${Duo.badge(r.id)}${Duo.lmt(r.id)}${links(r)}${safe?'<button class="primary" data-add="'+r.id+'">加入大厅</button>':''}</div></article>`).join('');
+  if(list.length>take37){
+   const more=document.createElement('button');more.className='outline';more.textContent='再看 24 条 · 剩余 '+(list.length-take37);
+   more.onclick=()=>{take37+=24;render()};$('matches').append(more);
+  }
   if(location.protocol!=='file:')history.replaceState(null,'',shareURL());
 }
 Duo.mount(render);
 $('findKey').onclick=()=>{
- const r=Duo.codes.get($('baseKey').value.trim().toUpperCase());
+ const v=$('baseKey').value.trim().toUpperCase();const r=Duo.codes.get(v)||Duo.ids.get(CH37.ids.get(v)?.id);
  if(!r||!byId.has(r.id)){$('keyNote').textContent='请填有效的宝石路线码。秘银请到秘银页避让。';return}
  $('keyNote').textContent=r.label;$('base').value=r.id;tab='safe';$('base').onchange();
 };
