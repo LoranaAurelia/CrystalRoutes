@@ -95,7 +95,7 @@ function compareDialog(){
  const row=(name,fn)=>'<tr><th scope="row">'+name+'</th>'+rs.map((r,i)=>'<td>'+fn(r,i)+'</td>').join('')+'</tr>';
  const diff=both?area(rs[1])-area(rs[0]):0;
  const context=both?(diff?(diff>0?'A':'B')+' 少占 '+fmt(Math.abs(diff))+' 格²':'两条水平占地相同')+' · '+(rs[0].hops===rs[1].hops?'跳数相同':(rs[0].hops<rs[1].hops?'A':'B')+' 少 '+Math.abs(rs[0].hops-rs[1].hops)+' 跳'):'可返回列表再选一条。切换矿种和筛选条件会保留已选路线。';
- const comparison=canRate?(planning?'按当前有效卖价':'按示例价（黄 2.56、红 2.5、四色 2.8M）')+'，两条中较高者为 100%。':'收益比较需要有效矿速和相同区域。收益计算中，两条都须在当前结果内。';
+ const comparison=canRate?(planning?'按当前有效卖价':'按示例价（@{ example_prices }@）')+'，两条中较高者为 100%。':'收益比较需要有效矿速和相同区域。收益计算中，两条都须在当前结果内。';
  const replacing=flow.pending&&byId.get(flow.pending);
  $('compareBody').innerHTML=`
   <p>${context}</p>

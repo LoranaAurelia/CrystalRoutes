@@ -47,7 +47,18 @@ def pages(out, rows, cfg):
     )
     env.filters["format2"] = lambda x: f"{x:.2f}"
     metal = sum(r["metal"] for r in rows)
+    rates = {
+        g: max(price, 2.5 if g in ("Topaz", "Ruby") else 2.8)
+        for g, price in cfg["npc"].items()
+    }
+    bp = ["Jade", "Amber", "Sapphire", "Amethyst"]
+    label = (
+        f"四色 {rates['Jade']}"
+        if len({rates[g] for g in bp}) == 1
+        else "、".join(f"{g} {rates[g]}" for g in bp)
+    )
     env.globals.update(
+        example_prices=f"黄 {rates['Topaz']}、红 {rates['Ruby']}、{label}M",
         **cfg,
         total=len(rows),
         metals=metal,

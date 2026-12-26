@@ -83,8 +83,12 @@ def compile_routes(rows, geo, out, cache, stamps):
         ]
         if (folder / "data").is_file():
             g = json.loads(zlib.decompress((folder / "data").read_bytes()))
+            checks = g.pop("checks")
             for name in files:
-                write(out, name, (folder / name).read_bytes())
+                data = (folder / name).read_bytes()
+                if digest(data) != checks[name]:
+                    raise ValueError(f"Cache mismatch: {folder / name}")
+                write(out, name, data)
         else:
             fresh += 1
             g, scene, payload = derive(r, padmap, geo)
@@ -120,9 +124,14 @@ def compile_routes(rows, geo, out, cache, stamps):
                 strict=True,
             ):
                 write(out, name, data)
+            g["checks"] = {}
             for name in files:
+                data = (out / name).read_bytes()
+                g["checks"][name] = digest(data)
                 if not (folder / name).exists():
-                    write(folder, name, (out / name).read_bytes())
+                    write(folder, name, data)
+                elif (folder / name).read_bytes() != data:
+                    raise ValueError(f"Incomplete cache: {folder / name}")
             write(folder, "data", zlib.compress(dump(g).encode(), 1))
         spec = g["spec"]
         r.update(spec=spec, timing=g["timing"])

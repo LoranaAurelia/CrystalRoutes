@@ -36,9 +36,7 @@ def validate_mechanics(cfg):
         "Amber",
         "Sapphire",
         "Amethyst",
-    } or not all(
-        isinstance(x, (float, int)) and 0 < x < 1e6 for x in cfg["npc"].values()
-    ):
+    } or not all(type(x) in (float, int) and 0 < x < 1e6 for x in cfg["npc"].values()):
         raise ValueError("Expected six positive NPC prices in millions")
 
 
@@ -80,8 +78,17 @@ def build():
             sys.exit(1)
     if a.zip:
         with zipfile.ZipFile(a.zip, "x", zipfile.ZIP_DEFLATED, compresslevel=5) as z:
-            for n in actual:
-                z.write(out / n, n)
+            for n in sorted(actual):
+                # Avoid embedding the host's file times, permissions and OS.
+                entry = zipfile.ZipInfo(n, (2026, 12, 26, 0, 0, 0))
+                entry.create_system = 3
+                entry.external_attr = 0o100644 << 16
+                z.writestr(
+                    entry,
+                    (out / n).read_bytes(),
+                    compress_type=zipfile.ZIP_DEFLATED,
+                    compresslevel=5,
+                )
         with zipfile.ZipFile(a.zip) as z:
             if any(digest(z.read(n)) != v for n, v in actual.items()):
                 raise ValueError("ZIP mismatch")

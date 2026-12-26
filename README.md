@@ -59,6 +59,12 @@ python tools/import_route.py /path/route.zip /path/scene.js --timing /path/timin
 
 ## 复验
 
+迁移前后可运行 `python tests/parity.py 旧站目录 新站目录`。本地需要 Playwright、Pillow 和 Chromium，使用系统 Chrome 时设置 `CHROME`。测试离线对照两种屏宽下的可见文字、视口像素及全部宝石路线在 7 组装备和 3 种换站成本下的周期与收益系数。预览样例绑定 CH48，淘汰该线后应换成两版都有的路线。
+
+`python -m unittest discover -s tests` 包含小样本增删路线、文档、示例价及缓存损坏测试。缓存校验失败时停止发布，可将报错的缓存键目录单独移出 `.cache` 后重建到新目录。
+
+外层部署 ZIP 使用固定时间和权限，同一环境下可直接比较冷、热构建 ZIP 的 SHA-256。这里的固定时间仅用于复现打包结果，不能用来判断发布时间。
+
 `python build.py --baseline --output output-check` 对比迁移时 10,289 个文件的 SHA-256。仅用于重现 CH48 版本，后续正常新增路线或改文案会出现预期差异。旧包的 ZIP 日期保存在 `fixtures/archive-times.json.gz`。不同平台的压缩库版本可能影响 ZIP 字节。
 
 浏览器测试使用 Python Playwright 和 Chrome。在安装 Playwright 后，将 `CHROME` 环境变量设为浏览器路径，执行 `python tests/ui48.py dist` 和 `python tests/interact48.py dist`。可选的 `python tools/site.py check --math` 使用 Node 执行额外的 JS 断言。
