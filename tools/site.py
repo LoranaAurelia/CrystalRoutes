@@ -1,6 +1,7 @@
 """Check the published route library or package its static files (Python 3.11+)."""
 import argparse
-import hashlib
+import base64
+import csv
 import json
 import subprocess
 from html.parser import HTMLParser
@@ -13,9 +14,8 @@ FOLDERS = {
     "assets": {".png", ".txt", ".js"},
     "downloads": {".zip", ".csv", ".json", ".txt"},
     "preview": {".html"},
-    "thumbs": {".webp"},
 }
-ARCHIVES = {"audit-kit.zip", "construction-kit.zip", "Mithril-all.zip"}
+ROOT_FILES = {".nojekyll", "catalog-info.json", "comparison.csv", "Mithril-all.zip", "math47.pdf"}
 
 
 def resources():
@@ -24,7 +24,7 @@ def resources():
             for child in sorted(path.iterdir()):
                 if child.suffix in FOLDERS[path.name]:
                     yield child
-        elif path.suffix in {".html", ".css", ".js", ".svg"} or path.name in ARCHIVES:
+        elif path.suffix in {".html", ".css", ".js", ".svg"} or path.name in ROOT_FILES:
             yield path
 
 
@@ -50,6 +50,9 @@ def check(paths, math):
     for path in files:
         if not path.is_file() or path.is_symlink() or not path.resolve().is_relative_to(ROOT):
             raise ValueError(f"Unexpected resource: {path}")
+    metal_ids = {item["id"] for item in json.loads(
+        (ROOT / "mithril.js").read_text(encoding="utf-8").split("=", 1)[1].strip().rstrip(";")
+    )}
     docs = {p: Links(p) for p in paths if p.suffix == ".html"}
     for page, doc in docs.items():
         for link in doc.links:
@@ -59,52 +62,62 @@ def check(paths, math):
             if target not in files:
                 raise ValueError(f"Missing link from {page.name}: {link.geturl()}")
             if link.fragment and target in docs and unquote(link.fragment) not in docs[target].ids:
+                if target.name == "mithril.html" and link.fragment in metal_ids:
+                    continue
                 raise ValueError(f"Missing anchor from {page.name}: {link.geturl()}")
     data = (ROOT / "duo-data.js").read_text(encoding="utf-8")
     rows = json.loads(data.split("=", 1)[1].strip().rstrip(";"))
     for col in (0, 1):
         if len({row[col] for row in rows}) != len(rows):
             raise ValueError("Duplicate route ID or code")
-    for key, *_ in rows:
-        expected = [f"preview/{key}.html"]
-        expected.extend(f"downloads/{key}{s}" for s in (".zip", ".txt", ".json", ".wp.txt"))
-        expected.extend(f"thumbs/{key}-{v}.webp" for v in ("iso", "top", "side"))
-        if key.startswith('CH37_'):
-            expected = [n for n in expected if not n.startswith('thumbs/')]
-            expected.append(f'assets/{key}.js')
-        for name in expected:
-            if ROOT / name not in files:
-                raise ValueError(f"Missing route resource: {name}")
-    if len(rows)!=2915 or len(data.encode())>=8*1024*1024:
-        raise ValueError('LMT index missing routes or too large')
-    import base64
-    for j,(key,code,label,mask) in enumerate(rows):
-        if not key.startswith('CH37_'):continue
-        if len(base64.b64decode(mask))!=(j+7)//8:raise ValueError('conflict bitset '+key)
-        with ZipFile(ROOT/'downloads'/(key+'.zip')) as arc:
-            txt=arc.read(key+'.txt')
-            pads=[[int(x)for x in p.split(':')]for p in txt.decode().strip('%').split('%')]
-            doc=json.loads(arc.read(key+'.json'))
-            assert pads==[[p[k]for k in 'xyz']for p in doc[key].values()]
-            view=(ROOT/'assets'/(key+'.js')).read_text('utf8')
-            scene=json.loads(view.removeprefix('window.CRData37(').removesuffix(');'))
-            assert list(scene['pads'].values())==pads
-            assert scene['waypoint'].encode()==arc.read(key+'.wp.txt')
-            for suffix in ['.txt','.json','.wp.txt']:
-                assert (ROOT/'downloads'/(key+suffix)).read_bytes()==arc.read(key+suffix)
+    info = json.loads((ROOT / "catalog-info.json").read_text(encoding="utf-8"))
+    if len(rows) != info["routes"] or len(data.encode()) >= 8 * 1024 * 1024:
+        raise ValueError("LMT index has missing routes or exceeds the size limit")
+    with (ROOT / "downloads/routes.csv").open(encoding="utf-8-sig", newline="") as source:
+        table = [(row["ID"], row["短码"]) for row in csv.DictReader(source)]
+    if table != [(row[0], row[1]) for row in rows]:
+        raise ValueError("Route list does not match the published short codes")
+    indexed = {key for key, *_ in rows}
+    if {p.stem for p in (ROOT / "preview").glob("*.html")} != indexed:
+        raise ValueError("Missing or obsolete route preview")
+    points = conflicts = 0
+    for j, (key, code, _, mask) in enumerate(rows):
+        edges = int.from_bytes(base64.b64decode(mask, validate=True), "little")
+        if edges >> j:
+            raise ValueError(f"Invalid conflict mask for {key}")
+        conflicts += edges.bit_count()
+        view = (ROOT / "assets" / f"{key}.js").read_text(encoding="utf-8")
+        scene = json.loads(view.removeprefix("window.CRData48(").removesuffix(");"))
+        with ZipFile(ROOT / "downloads" / f"{key}.zip") as arc:
+            for suffix in [".txt", ".json", ".wp.txt"]:
+                name = key + suffix
+                if (ROOT / "downloads" / name).read_bytes() != arc.read(name):
+                    raise ValueError(f"Route download differs from bundle: {name}")
+            pads = [[int(x) for x in p.split(":")]
+                    for p in arc.read(key + ".txt").decode().strip("%").split("%")]
+            sct = json.loads(arc.read(key + ".json"))[key]
+            native = json.loads(arc.read(code + ".lmt.json"))
+            spec = json.loads(arc.read("规格.json"))
+            if not (pads == [[p[k] for k in "xyz"] for p in sct.values()]
+                    == [s["pad"] for s in native["stations"]]
+                    == list(scene["pads"].values()) == spec["pads"]):
+                raise ValueError(f"Inconsistent station sequence for {key}")
+            if (native["id"] != key or native["code"] != code
+                    or scene["waypoint"].encode() != arc.read(key + ".wp.txt")):
+                raise ValueError(f"Inconsistent imports for {key}")
+            if spec["zone"] == "MF" and any(y + 1 > 64 for _, y, _ in pads):
+                raise ValueError(f"Stand above MF in {key}")
+            points += len(pads)
+    if points != info["points"] or conflicts != info["conflictPairs"]:
+        raise ValueError("Station or conflict totals differ from catalog-info.json")
     for path in paths:
         if path.suffix == ".zip":
             with ZipFile(path) as z:
                 bad = z.testzip()
                 if bad:
                     raise ValueError(f"Corrupt archive member: {path.name}/{bad}")
-    with ZipFile(ROOT / "audit-kit.zip") as z:
-        for line in z.read("versions.txt").decode().splitlines():
-            digest, name = line.split()
-            if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != digest:
-                raise ValueError(f"Refresh audit-kit.zip for {name}")
-        if math:
-            subprocess.run(["node", str(ROOT / "tools" / "check-capacity.cjs")], cwd=ROOT, check=True)
+    if math:
+        subprocess.run(["node", str(ROOT / "tools" / "check-capacity.cjs")], cwd=ROOT, check=True)
     print(f"OK: {len(rows)} routes, {len(paths)} static files")
 
 

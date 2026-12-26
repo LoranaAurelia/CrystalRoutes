@@ -2,10 +2,10 @@
  // Load the shared short-code index only after the scene script. This also
  // works when a downloaded preview is opened directly from the file system.
  const css=document.createElement('link');
- css.rel='stylesheet';css.href='../duo.css?v=ch37';document.head.append(css);
+ css.rel='stylesheet';css.href='../duo.css?v=ch48';document.head.append(css);
  for(const name of ['duo-data.js','duo.js']){
   const script=document.createElement('script');
-  script.async=false;script.src='../'+name+'?v=ch37';
+  script.async=false;script.src='../'+name+'?v=ch48';
   if(name==='duo.js')script.onload=()=>window.Duo?.preview();
   document.head.append(script);
  }
@@ -57,7 +57,7 @@
 // Shared by the online previews. Leave camera controls and keyboard timing intact.
 (()=>{
  const sheet=document.createElement('style');
- sheet.textContent='@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}button,a{transition:background-color .16s,color .16s,border-color .16s}dialog[open]{animation:previewEnter .18s ease-out}dialog[open]::backdrop{animation:previewFade .18s ease-out}@keyframes previewEnter{from{opacity:0;translate:0 6px}}@keyframes previewFade{from{opacity:0}}}';
+ sheet.textContent='@media(prefers-reduced-motion:no-preference){button,a{transition:background-color .16s,color .16s,border-color .16s}dialog[open]{animation:previewEnter .18s ease-out}dialog[open]::backdrop{animation:previewFade .18s ease-out}@keyframes previewEnter{from{opacity:0;translate:0 6px}}@keyframes previewFade{from{opacity:0}}}';
  document.head.append(sheet);
 })();
 

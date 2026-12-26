@@ -4,7 +4,7 @@ const strength=g=>g==='Ruby'?2500:g==='Topaz'?3500:3000;
 const ticksAt=(g,ms)=>ms>60*strength(g)?1:Math.max(4,30*strength(g)/Math.max(1,ms));
 const tickText=(g,ms)=>ticksAt(g,ms).toFixed(2);
 
-const skillDefaults={boostOn:true,core:true,blue:true,tank:'10',hunt:'10',sky:true,flow:true,professional:true,lapidary:true,gemzie:true,library:'whole',compact37:false,strict37:false};
+const skillDefaults={boostOn:true,core:true,blue:true,tank:'10',hunt:'10',sky:true,flow:true,professional:true,lapidary:true,gemzie:true,compact37:false,strict37:false};
 const referenceSkill={level:3,tank:10,hunt:10,sky:true,delay:0,boostMS:0,realCD:0,flatMS:0,spread:0};
 const legacyKeys=['delay','boostMS','realCD','flatMS','gemSpread'];
 function legacyFrom(q){
@@ -59,12 +59,12 @@ function needFor(g,ms,_d,s){
  return Math.floor((6000+Math.ceil(t-1e-10))*((1-a.u)/t+a.u/f)*(1+(s.spread||0)/100)+1e-9)+1;
 }
 function tested(r,ms,s){
- if(!r.proof||!s.strict37||s.tank!==10||s.hunt!==10||s.spread!==2.5)return null;
+ if(r.zone==='CH'||s.boostMS||s.realCD||s.delay||!r.proof||!s.strict37||s.tank!==10||s.hunt!==10||s.spread!==2.5)return null;
  const base=ms-s.flatMS-600;
  if(s.level===3&&s.flatMS===855){
   if(base===8715)return r.proof[s.sky?'high':'blue']??false;
   if(!s.sky)return null;
-  const t=window.speedChecks37?.[base];
+  const t=window.speedChecks48?.[base];
   if(t)return t[r.uid]??false;
  }
  if(s.level===2&&s.flatMS===850&&base===8715)return r.proof[s.sky?'s2mall':'base']??false;
@@ -83,7 +83,7 @@ function computeCycle(r,ms,d,s){
   u:a.u,high:a.high,cycle:a.cycle,spread:s.spread||0,minimum,mixed:Object.keys(r.amounts).length>1,peak:p.ms,proof};
 }
 function rateFactor(r,ms,d,s,period){
- if(s.library==='old')return 1/period;
+
  const fortune=ms-s.flatMS>=9315?2167:ms-s.flatMS>=7550?1650:1250;
  let v=6/period;
  for(const [speed,mf,n]of [[230,32.5,2],[425,65,1]]){

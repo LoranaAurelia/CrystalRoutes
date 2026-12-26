@@ -88,9 +88,9 @@ const selectedGem=()=>mixedMode.checked?'mix':$('gem').value;
 let configuredMix=Boolean(linked?.isMixed||requested.has('mix'));
 const mixed=catalogue.filter(r=>r.isMixed);
 const single=catalogue.filter(r=>!r.isMixed);
-const dataReady=catalogue.every(r=>Duo.ids.has(r.id))&&window.CH37?.loaded&&byId.size===2903;
+const dataReady=catalogue.every(r=>Duo.ids.has(r.id))&&window.CH48?.loaded&&byId.size===1691&&Duo.ids.size===1706;
 $('dataError').hidden=dataReady;
-if(!dataReady)$('dataError').textContent='路线库加载不完整，请核对 CH37 资源并刷新缓存。';
+if(!dataReady)$('dataError').textContent='路线库加载不完整，请核对 CH48 资源并刷新缓存。';
 if(dataReady&&requested.has('route')&&!linked){
  const note=document.createElement('p');note.className='notice';
  note.textContent='这条路线已下架或链接无效，请重新选线。';
@@ -99,7 +99,7 @@ if(dataReady&&requested.has('route')&&!linked){
 const wanted=new Set(linked?.isMixed?Object.keys(linked.amounts):
   (requested.get('mix')??'').split(',').filter(g=>Object.hasOwn(colors,g)));
 let limit=12;
-$('total').textContent='CrystalRoutes · 2,661 条 CH37 · 242 条历史宝石线';
+$('total').textContent='CrystalRoutes · CH48 扩展版 · 1,691 条宝石线 · 15 条秘银线';
 $('flexible').checked=requested.get('flex')==='1'||(!linked&&requested.get('gem')==='mix'&&!requested.has('mix'));
 const rawSpeed=()=>$('speed').value.trim().replace(/[,，\s]/g,'');
 const panelSpeed=()=>/^\d{1,10}$/.test(rawSpeed())?Number(rawSpeed()):0;
@@ -161,27 +161,16 @@ function bpInfo(r){
  if(!r.isMixed)return '';
  const n=bpCount(r);
  const info='<div class="bpInfo">BP7 '+fmt(n)+' 格 · '+(100*pctBP(r)).toFixed(1)+'% · 每跳 '+(n/r.hops).toFixed(1)+' 格<br>每千格占地含 '+(1000*n/area(r)).toFixed(1)+' 格 BP7 · 体积 '+fmt(volume(r))+' 格³</div>';
- if(!r.samples)return info+valueLabel(r);
- const pass=r.samples.every(([,c,p])=>c>=100&&p>=20);
- return info+valueLabel(r)+'<details class="m20Info"><summary>'+r.desc+' · '+(pass?'三份样本矿量达标':'有历史样本低于门槛')+'</summary>相对 Topaz 930，水平面积 '+(100*area(r)/3096).toFixed(1)+'%，体积 '+(100*volume(r)/102168).toFixed(1)+'%。<br>'+r.samples.map(([q,c,p],i)=>'样本 '+(i+1)+' · '+q+' 格 · 折算 '+c.toFixed(2)+'% · BP7 '+p.toFixed(2)+'%').join('<br>')+'<br>三种结构盒的三维接触指数为 '+r.hit.join(' / ')+'（930 为 100）。样本只核对矿量。<a href="algorithm.html#m20">计算口径</a></details>';
+ return info;
 }
-
-// Fixed comparison scenario. No network requests or price storage.
 function valueRate(r){
  const cycle=computeCycle(r,speed()||10170,hopCost(),skillOK?skillInput():referenceSkill);
  return Object.entries(r.amounts).reduce((v,[g,n])=>v+n*Math.max(npc[g],g==='Topaz'||g==='Ruby'?2.5:2.8),0)/cycle.period;
 }
-function relativeValue(r){return valueRate(r)/valueRate(byId.get('Topaz_R3_930'))}
-// Ratios of dilated mine + platform footprints to the R3 930 reference.
-function contact(r){
- if(r.uid)return CH37.reference(r); const v=window.exposure?.[r.id];
- if(!v)return [area(r)/3096,volume(r)/102168];
- return [Math.cbrt(v[0]*v[1]*v[2]),Math.cbrt(v[3]*v[4]*v[5])];
-}
+function relativeValue(r){return valueRate(r)/valueRate(CH48.ref)}
+function contact(r){return CH48.reference(r)}
 function exposureLabel(r){
- if(r.uid)return '<small class=coords>CH37 · '+r.uid+' · '+(r.whole?'整脉完整':'计量格完整')+' · H '+r.H.toFixed(3)+' · 最远 '+r.maxWarp.toFixed(2)+' 格</small>'; if(!window.exposure?.[r.id])return '<small>接触范围数据未加载，暂按外包尺寸估算。</small>';
- const [x,y]=contact(r);
- return '<small class="coords">接触指数 · 平面 '+(100*x).toFixed(1)+' / 三维 '+(100*y).toFixed(1)+' · <a href="math.html#balance">930 = 100</a></small>';
+ return '<small class="coords">CH48 · '+r.uid+' · 三图整脉完整'+(r.zone==='MF'?' · H '+r.H.toFixed(3):'')+' · 最远 '+r.maxWarp.toFixed(2)+' 格</small>';
 }
 function balance(r){
  const [x,y]=contact(r),shape=-.13*Math.log(area(r)/3096)-.04*Math.log(r.height/33)-.30*Math.log(x)-.10*Math.log(y);
@@ -189,12 +178,6 @@ function balance(r){
  const keep=Math.log(Math.max(.01,Math.min(...r.history.split('/').map(Number))/r.count));
  if(!r.isMixed)return shape+.30*hops+1.5*keep;
  return shape+.16*hops+1.5*keep+.90*Math.log(relativeValue(r));
-}
-function valueLabel(r){
- if(r.uid)return '';  const diff=x=>(x>=1?'+':'')+((x-1)*100).toFixed(1)+'%';
-  const ruby=byId.get('R4_MF_Ruby_1150');
-  const extra=r.amounts.Ruby&&ruby?' · 对纯 Ruby 1150 '+diff(valueRate(r)/valueRate(ruby)):'';
-  return '<small class="coords">示例价（黄 2.56、红 2.5、四色 2.8M）· 按技能设置 · '+fmt(speed()||10170)+' MS · 换站用时为单格采时的 '+hopCost()+' 倍<br>对 Topaz 930 '+diff(relativeValue(r))+extra+'</small>';
 }
 const sorters={
   contact:(a,b)=>contact(a)[0]-contact(b)[0]||a.hops-b.hops,
@@ -275,12 +258,12 @@ function renderSelection(){
       case 'rubyBatch':return ruby;
       case 'withRuby':return topaz&&ruby;
       case 'all':return true;
-      case 'new':return !!r.uid;
+      case 'new':return true;
       default:return minerals.every(g=>r.amounts[g])&&($('flexible').checked||n===wanted.size);
     }
   }
   const pool=gem==='mix'?mixed.filter(matches):single.filter(r=>(!gem||r.gem===gem)&&(!zone||zone===r.zone));
-  const available=pool.filter(r=>CH37.allowed(r,cfg)&&Duo.allows(r.id));
+  const available=pool.filter(r=>CH48.allowed(r,cfg)&&Duo.allows(r.id));
   const group=gem==='mix'&&$('bp20').checked?available.filter(r=>5*bpCount(r)>=r.count):available;
   const reference=group;
   const lows=dataReady&&group.length?reference.map(r=>r.uid?5000:r.powderMS):[];
@@ -347,7 +330,7 @@ function showDownloads(r){
     ${planning&&planRows.has(r.id)?"<p>相对收益 "+pct(planRows.get(r.id).rate/planBest)+"</p>":""}${routeTime(r)}
     <p>${locationText(r)}<br>${coordinates(r.bounds)}<br><a href="lobby.html?route=${r.id}">同厅对照 · 查看 ${r.overlapCount} 条共享矿格路线 ↗</a></p>
     <a class="action outline" download href="${path}.zip">↓ 完整路线包 · ZIP</a>
-    <small>${r.uid?'包含三种路点、路点表、逐矿瞄点与路线规格。原始编号 '+r.uid+'。':'包含三种路点、离线预览、逐矿瞄点、路线指标和同厅对照。'}</small>
+    <small>${r.uid?'包含四种路点、路点表、逐矿瞄点与路线规格。路线编号 '+r.uid+'。':'包含三种路点、离线预览、逐矿瞄点、路线指标和同厅对照。'}</small>
     <dl>
       <dt>起点垫脚 XYZ</dt><dd>${r.start.join(' / ')}</dd>
       <dt>主环脚底 Y</dt><dd>${feet(r)}</dd>
@@ -448,8 +431,8 @@ function parseM(raw){
 function evaluateMF(r,ms,prices,d,skill){
  const cycle=computeCycle(r,ms,d,skill);
  const value=Object.entries(r.amounts).reduce((v,[g,n])=>v+n*prices[g],0);
- const [x,y]=contact(r),keep=Math.min(...r.history.split('/').map(Number))/r.count;
- const space=.13*Math.log(area(r)/3096)+.04*Math.log(r.height/33)+.30*Math.log(x)+.10*Math.log(y)-1.5*Math.log(Math.max(.01,keep));
+ 
+ const space=Math.log(Math.max(area(r)/2806,r.H))+.001*Math.log(r.hops);
  return {r,...cycle,rate:value*RouteFit.rateFactor(r,ms,d,skill,cycle.period),space};
 }
 $('prices').innerHTML=gems.map(g=>`<div class="quote"><div><label for="p${g}">${icon(g,18)} ${g}</label><label class="omit"><input type="checkbox" id="no${g}">排除</label></div><div class="money"><input type="text" inputmode="decimal" autocomplete="off" maxlength="18" id="p${g}" placeholder="${npc[g]}" aria-describedby="note${g}"><span>M</span></div><small id="note${g}"></small></div>`).join('');
@@ -470,7 +453,6 @@ function refreshSkill(){
  showTicks(ms,s,a,ok,bonuses);
  const peak=RouteFit.pressure(ms,s);
  $('peak37').textContent=ms?'余量按 '+fmt(peak.ms)+' MS · 落石 +425 · Front Loaded +250 · '+(s.level?'冷却 '+peak.cooldown.toFixed(2)+'s':'未开技能'):'';
- $('compact37').disabled=s.library==='old';
   $('gearTravel').value=d;$('gearTravelOut').textContent=d?'单格采时 × '+d:'零换站';
  $('gearTravel').setAttribute('aria-valuetext',$('gearTravelOut').textContent);
  $('gearExamples').textContent=ms?['Ruby','Topaz','Jade'].map(g=>(g==='Jade'?'BP7':g)+' '+(ticksAt(g,ms)*d/20).toFixed(2)).join(' · ')+' 秒/次':'输入面板矿速后显示各矿种的换站秒数。';
@@ -478,20 +460,19 @@ function refreshSkill(){
  return ok;
 }
 function whyCycle(a){
- const note=(a.margin>=0?'压力余量 '+a.margin.toFixed(2):'压力缺口 '+(-a.margin).toFixed(2))+' 秒。'+(a.proof===false?'未过对应离线回放。':a.proof!=null?'回放最低 '+a.proof.toFixed(2)+' 秒。':'');
+ const note=(a.margin>=0?'压力余量 '+a.margin.toFixed(2):'压力缺口 '+(-a.margin).toFixed(2))+' 秒。'+(a.proof===false?'未达到极限回放门槛。':a.proof!=null?'回放最低 '+a.proof.toFixed(2)+' 秒。':'');
  return '峰值 '+fmt(a.peak)+' MS，按原配比至少 '+fmt(a.minimum)+' 格。'+note+' 零换站需要 '+fmt(a.zeroMinimum)+' 格。'+paceText(a)+'。';
 }
 let skillOK=true;
 function configure37(e){
  if(e.target.id==='gearTravel')$('travel').value=e.target.value;
- if($('library').value==='old')$('compact37').checked=false;
  update();
 }
 $('boostBox').oninput=configure37;
-$('library').onchange=$('compact37').onchange=configure37;
+$('compact37').onchange=configure37;
 $('find37').onsubmit=e=>{
  e.preventDefault();const raw=$('key37').value.trim(),v=raw.toUpperCase();
- const r=CH37.ids.get(v)||byId.get(Duo.codes.get(v)?.id)||byId.get(raw);
+ const r=CH48.ids.get(v)||byId.get(Duo.codes.get(v)?.id)||byId.get(raw);
  $('findNote').textContent=r?'':'未找到宝石路线，检查六位码或十位 ID。';
  if(r)showDownloads(r);
 };
@@ -521,7 +502,7 @@ function hints(){
   scenarios.push(row((blue?'有':'无')+' / '+tank+' / '+hunt+' / '+(sky?'有':'无'),variant(true,blue,tank,hunt,sky)));
  const opened=box.querySelector('details')?.open;
  box.innerHTML='<strong>计入换站后，最小可用 MF 单矿线</strong><div class="quotaGrid">'+gs.map(g=>{
-  const r=single.filter(r=>r.zone==='MF'&&CH37.allowed(r,s)&&r.gem===g&&Duo.allows(r.id)&&computeCycle(r,ms,d,s).ok).sort((a,b)=>a.count-b.count||area(a)-area(b))[0];
+  const r=single.filter(r=>r.zone==='MF'&&CH48.allowed(r,s)&&r.gem===g&&Duo.allows(r.id)&&computeCycle(r,ms,d,s).ok).sort((a,b)=>a.count-b.count||area(a)-area(b))[0];
   return `<div>${g}<strong>${r?fmt(r.count)+' 格':'暂无'}</strong>${r?'<small>'+r.hops+' 跳 · 需 '+computeCycle(r,ms,d,s).minimum+' 格</small>':''}<small>零换站需 ${needFor(g,ms,0,s)} 格</small></div>`;
  }).join('')+'</div><small>不同路线跳数不同，计入换站后逐条验算。这里只应用同厅避让。</small>'+
  '<details'+(opened?' open':'')+'><summary>满落石 · 零换站对照 · 8 种装备与不开技能</summary><small>表中是连续挖掘的保守需求。首列为蓝蛋、油箱 %、Hunting 减冷却 %、Sky Mall。对照组有 Core II，沿用选中的 Flowstate、Professional、Lapidary 和连锁，切换蓝蛋时联动专精。CSV 另列计入换站后的实际可用路线。</small><div class="gearScroll"><table><thead><tr><th>装备</th><th>有效 MS</th><th>覆盖</th><th>红</th><th>黄</th><th>BP7</th></tr></thead><tbody>'+row('当前',s)+scenarios.join('')+row('不开技能',{...s,level:0})+'</tbody></table></div><p><button class="link" id="gearCSV">下载 440 种装备对照 · CSV ↓</button></p></details>';
@@ -579,6 +560,7 @@ function restoreOldTax(q){
  $('taxLegacy').hidden=false;
 }
 function savePlan(q){
+ q.delete('library');
  if(legacyGear)for(const [k,v] of Object.entries(legacyGear))if(v)q.set(k,v);
  Duo.save(q);
  if(teamMode){if(partyCache?.active)q.set('assignment',partyCache.active);for(const x of guests())q.append('peer',x.value.trim());if($('lossCap').value!=='10')q.set('cap',$('lossCap').value)}
@@ -602,8 +584,6 @@ function loadPlan(q){
   if(typeof v==='boolean')$(k).checked=q.has(k)?q.get(k)==='1':v;
   else {$(k).value=q.get(k)??v;if($(k).tagName==='SELECT'&&!$(k).value)$(k).value=v}
  }
- if(!q.has('library')&&linked)$('library').value=linked.uid?(!linked.whole?'all37':'whole'):'old';
- if($('library').value==='old')$('compact37').checked=false;
   restoreOldTax(q);
 }
 function planMode(){
@@ -649,7 +629,7 @@ function planMode(){
  list.sort((a,b)=>b.rate-a.rate||a.space-b.space);
  planBest=list[0]?.rate||0;
  const near=a=>a.rate>=planBest*(1-+$('tradeoff').value/100);
- const pick=CH37.pick(list,+$('tradeoff').value,prices,npc);
+ const pick=CH48.pick(list,+$('tradeoff').value,prices,npc);
  flow.choice=pick;flow.listCount=list.length;flow.canRelax=all.length>eligible.length;
  planRows=new Map(list.map(a=>[a.r.id,a]));
  const leader=list[0];
@@ -710,7 +690,7 @@ function encodeTeam(p){
  put(settings===386?0:settings+1);
  put(p.exclude);put(flags);
  values.forEach((v,i)=>{if(v){if(Number.isSafeInteger(v)&&v<1e12)put(2*v+1);else {put(0);number(v)}}});
- if(!p.legacy37)put(CH37.flags(p.skill));
+ if(!p.legacy37)put(CH48.flags(p.skill));
  for(const id of p.avoid)bytes.push(...Duo.ids.get(id).key.split('').map(c=>c.charCodeAt(0)));
  const crc=crc16(bytes);bytes.push(crc>>8,crc&255);
  return (p.legacy37?'P1-':'P2-')+btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
@@ -731,7 +711,7 @@ function decodeTeam(text){
  const [maxArea,maxHops,minBP,tax]=values.slice(6);
  check(minBP<=100&&tax<=100);
  const prices=Object.fromEntries(teamFields.map((g,i)=>[g,Math.max(npc[g],values[i])]));
- const ext=text.startsWith('P2-')?CH37.unpack(get()):{library:'old',strict37:false}; const avoid=[];
+ const ext=text.startsWith('P2-')?CH48.unpack(get()):{strict37:false}; const avoid=[];
  while(pos<end){check(pos+6<=end);const k=String.fromCharCode(...bytes.slice(pos,pos+6));pos+=6;check(Duo.codes.has(k));avoid.push(Duo.codes.get(k).id)}
  const skill={...ext,level:3-values[10],tank:10-values[11],hunt:10-values[12],sky:!values[13],delay:values[14],boostMS:values[15],realCD:values[16],flatMS:values[17],spread:values[18]};
  check(validSkill(skill,ms));
@@ -744,7 +724,7 @@ function mineProfile(prices){
 }
 function optionsFor(p,avoid){
  const busy=[...new Set(avoid)];
- return catalogue.filter(r=>r.zone==='MF'&&CH37.allowed(r,p.skill)&&Object.keys(r.amounts).every(g=>!(p.exclude&(1<<teamFields.indexOf(g))))&&
+ return catalogue.filter(r=>r.zone==='MF'&&CH48.allowed(r,p.skill)&&Object.keys(r.amounts).every(g=>!(p.exclude&(1<<teamFields.indexOf(g))))&&
  (p.kind==='all'||(p.kind==='mix')===!!r.isMixed)&&(!p.maxArea||area(r)<=p.maxArea)&&(!p.maxHops||r.hops<=p.maxHops)&&
  100*bpCount(r)>=p.minBP*r.count&&busy.every(id=>!Duo.conflict(id,r.id))).map(r=>evaluateMF(r,p.ms,p.prices,p.d,p.skill));
 }
@@ -819,7 +799,7 @@ function partySearch(players,cap=10){
   function candidates(strict,base){
    return lists.map((a,k)=>{
     const p=players[ids[k]],seatIndex=seats.indexOf(ids[k]),limit=strict?Math.min(p.tol,3):p.tol;
-    return a.filter(x=>x.ratio+1e-12>=best.items[seatIndex].ratio*(1-limit/100)&&(!base||CH37.preserves(x.r,base.items[seatIndex].r,p.prices,npc)))
+    return a.filter(x=>x.ratio+1e-12>=best.items[seatIndex].ratio*(1-limit/100)&&(!base||CH48.preserves(x.r,base.items[seatIndex].r,p.prices,npc)))
     .sort((a,b)=>a.space-b.space||b.rate-a.rate);
    });
   }
@@ -958,7 +938,7 @@ function teamRender(prices,valid){
  <p>平均保留 ${pct(avg)} · 损失最大 ${seat(worst.seat)} 号，${pct(1-worst.keep)}${over(worst)?' <b class="cautionText">超过上限</b>':''}</p>
  ${xs.some(x=>!x.ok)?'<p class="cautionText">包含容量需复核的路线，实跑可能要等刷新。</p>':''}
  <div class="partyActions"><button id="copySeats">复制分配表</button><button id="copyParty" title="链接包含全员配置，01 固定为本页配置">复制全队链接</button></div>
- <small>链接包含全员配置，按编号认领。保留率相对各自单挖最高值，平均值按人等权。只检查主环，散热点另查地图。</small>
+ <small>链接包含全员配置，按编号认领。保留率相对各自单挖最高值，平均值按人等权。检查共矿、共用垫脚和互相挡路。</small>
  ${rooms.map(map).join('')}
  <div class="duoSides">${xs.map(side).join('')}</div>
  <small>全员同厅合并避让 ${joint.avoid.length} 条。分厅后各厅只合并本组避让，不同厅可重复用线。矿速越高，收益权重越高，同速等权。<a href="math.html#duo">计算方法 ↗</a></small></div>`;
@@ -1065,7 +1045,7 @@ function compactCard(r,reason){
  return `<article class="card">
   <div class="lineTitle"><span>${region(r)} / ${speedBand(r)} ${flag?'<small class="'+(a&&!a.ok?'caution':'flag')+'">'+flag+'</small>':''}</span>${pinButton(r)}</div>
   <h3 class="srOnly">${routeName(r)}</h3>
-  <div class="lineMeta">${r.uid?'<span class="stamp37">'+r.uid+' · H '+r.H.toFixed(2)+'</span>':''}${rate}${fmt(r.count)} 格 · ${r.hops} 跳 · ${a?a.period.toFixed(0)+' 秒/圈 · 换站 '+(a.transfer/r.hops).toFixed(2)+' 秒/次':fmt(area(r))+' 格²'}</div>
+  <div class="lineMeta">${r.uid?'<span class="stamp37">'+r.uid+(r.zone==='MF'?' · H '+r.H.toFixed(2):' · 非 MF')+'</span>':''}${rate}${fmt(r.count)} 格 · ${r.hops} 跳 · ${a?a.period.toFixed(0)+' 秒/圈 · 换站 '+(a.transfer/r.hops).toFixed(2)+' 秒/次':fmt(area(r))+' 格²'}</div>
   ${a?`<small class="fitStatus ${a.zeroOK?'pass':a.ok?'paced':'fail'}">${marginText(r,a)} · 需 ${fmt(a.minimum)} 格<span class="zeroNote">压力 ${a.peak.toLocaleString('en-US')} MS · ${zeroText(r,a)} · ${paceText(a)}</span></small>`:' '}
   ${composition(r)}
   ${RouteCards.thumb(r.id,r.padBounds[1][1]-r.padBounds[1][0])}
@@ -1358,7 +1338,7 @@ if(linked&&dataReady)showDownloads(linked);
 function gearCSV(){
  const ms=speed(),d=hopCost();if(!ms||!skillOK)return;
  const types=['Ruby','Topaz','Jade','Amber','Sapphire','Amethyst'];
- const pools=types.map(g=>single.filter(r=>r.zone==='MF'&&r.gem===g&&CH37.allowed(r,skillInput())&&Duo.allows(r.id)).sort((a,b)=>a.count-b.count||area(a)-area(b)));
+ const pools=types.map(g=>single.filter(r=>r.zone==='MF'&&r.gem===g&&CH48.allowed(r,skillInput())&&Duo.allows(r.id)).sort((a,b)=>a.count-b.count||area(a)-area(b)));
  const lines=[['情景','有效MS','换站用时倍数（相对常态单格采时）','Core II','蓝蛋','油箱%','Hunting%','Sky Mall','持续秒','启动间隔秒','覆盖%','技能MS','不吃倍率MS','有效宝石连锁%','Ruby零换站需求','Topaz零换站需求','BP7零换站需求',...types.flatMap(g=>[g+'当前上限MS（最低可用线）',g+'实际格数',g+'含换站需求',g+'路线码'])]];
  function add(label,s,core,blue){
   const ms=s.effective||speed();

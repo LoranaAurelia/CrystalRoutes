@@ -15,7 +15,7 @@ if(query.get('route')&&!byId.has(query.get('route'))){
  note.textContent='原路线已下架或链接无效。请核对当前选中的路线。';
  document.querySelector('.lobby').prepend(note);
 }
-if(!members.length)members=[byId.get('Topaz_R3_930')];
+if(!members.length)members=[CH48.ref];
 let tab=['safe','all','overlap'].includes(query.get('tab'))?query.get('tab'):(members[0].overlapCount?'overlap':'safe');
 let focus=query.get('compare');
 let zoom=false;
@@ -24,7 +24,7 @@ $('gem').add(new Option('仅单矿','single'));
 $('gem').add(new Option('仅混矿','mix'));
 for(const gem of new Set(sorted.flatMap(r=>Object.keys(r.amounts))))$('gem').add(new Option('含 '+gem,gem));
 $('gem').value=query.get('gem')||'';
-$('cool').checked=query.get('cool')==='1';
+$('cool').checked=false;
 
 function compare(a,b){
   if(a.uid||b.uid){
@@ -169,7 +169,7 @@ function render(){
 }
 Duo.mount(render);
 $('findKey').onclick=()=>{
- const v=$('baseKey').value.trim().toUpperCase();const r=Duo.codes.get(v)||Duo.ids.get(CH37.ids.get(v)?.id);
+ const v=$('baseKey').value.trim().toUpperCase();const r=Duo.codes.get(v)||Duo.ids.get(CH48.ids.get(v)?.id);
  if(!r||!byId.has(r.id)){$('keyNote').textContent='请填有效的宝石路线码。秘银请到秘银页避让。';return}
  $('keyNote').textContent=r.label;$('base').value=r.id;tab='safe';$('base').onchange();
 };

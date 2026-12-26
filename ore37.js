@@ -9,9 +9,9 @@
    const t=a.charCodeAt(i+4);fn(k,t>>5,(t&31)-1);
   }
  }
- window.CRData37=d=>{
+ window.CRData48=d=>{
   if(document.body.dataset.view37){
-   const vox=[],names=['','Ruby','Topaz','Jade','Amber','Sapphire','Amethyst'];
+   const vox=[],names=d.metal?['','Gray','Green','Blue']:['','Ruby','Topaz','Jade','Amber','Sapphire','Amethyst'];
    const add=(k,g,m)=>vox.push([...xyz(k),g?'ore':'other',m,names[g]]);
    unpack(d.body,add);unpack(d.near,add);
    for(const n of d.paths.M)d.access[n]=d.access[n].map(xyz);
@@ -28,7 +28,7 @@
   if(cache.has(id))return Promise.resolve(cache.get(id));
   if(pending.has(id))return pending.get(id).promise;
   const job={};job.promise=new Promise((resolve,reject)=>{job.resolve=resolve;job.reject=reject});pending.set(id,job);
-  const s=document.createElement('script');s.src='assets/'+id+'.js?v=37';s.dataset.route=id;
+  const s=document.createElement('script');s.src='assets/'+id+'.js?v=ch48';s.dataset.route=id;
   s.onload=()=>s.remove();s.onerror=()=>{pending.delete(id);job.reject(Error(id));s.remove()};document.head.append(s);
   return job.promise;
  }
@@ -46,7 +46,7 @@
   const q=Math.max(s*.95,2.2);
   for(const [x,y,z,g]of all){
    const l=X(x)-q/2,t=Y(y)-q/2;
-   ctx.globalAlpha=.72;ctx.fillStyle=tints[g];ctx.fillRect(l,t,q,q);
+   ctx.globalAlpha=.72;ctx.fillStyle=data.metal?['','#b8afc6','#53d3ad','#65aaee'][g]:tints[g];ctx.fillRect(l,t,q,q);
    ctx.fillStyle='#fff3';ctx.fillRect(l,t,q,q*.24);ctx.fillStyle='#03041455';ctx.fillRect(l,t+q*.74,q,q*.26);
   }
   ctx.globalAlpha=1;ctx.beginPath();for(const [x,y]of p)ctx.lineTo(X(x),Y(y));ctx.closePath();

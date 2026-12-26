@@ -260,7 +260,7 @@ input[type=checkbox]:focus-visible{outline:2px solid #f5acce;outline-offset:3px}
 .marketLine{display:flex;justify-content:space-between;gap:12px;width:100%;padding:11px 0;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink)}
 .marketLine b{color:var(--green)}.marketLine:hover{color:var(--pink)}
 #planner .quote input[type=text]:focus,.limits input:focus{outline:2px solid var(--accent)}
-@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}}
+@media(prefers-reduced-motion:no-preference){}
 
 #planner .quote .omit{white-space:nowrap;flex:none;width:auto;gap:5px}
 #planner .quote label:first-child{width:auto;white-space:nowrap}

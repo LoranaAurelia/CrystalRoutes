@@ -7,7 +7,7 @@ const center=n=>new V(...data.pads[n]).addScalar(.5), middle=new V(...stats.lo).
 let index=0,mode='wide',yaw=.4,pitch=.95,zoom=1,group,drag
 const cube=new THREE.BoxGeometry(.975,.975,.975)
 
-$('stats').textContent=path.length+' 跳 · '+stats.full+' 整块 · '+(stats.count-stats.full)+' 板 · '+stats.span[0]+' × '+stats.span[2]
+$('stats').textContent=path.length+' 跳 · '+(data.metal?stats.count+' 秘银 · ':stats.full+' 整块 · '+(stats.count-stats.full)+' 板 · ')+stats.span[0]+' × '+stats.span[2]
 $('cool').textContent=''+Object.entries(data.cool).map(([n,p])=>n+' → '+p.join(' ')).join(' ／ ')
 path.forEach(n=>$('station').add(new Option(n+'　'+data.pads[n].join('   '),n)))
 function rebuild(reset=true){

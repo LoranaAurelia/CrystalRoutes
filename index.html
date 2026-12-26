@@ -7,19 +7,19 @@
 <meta name="description" content="按矿速选择 Hypixel SkyBlock 水晶矿洞单矿或全 MF 混矿路线。比较矿物密度、每跳矿量，逐站预览并下载路点。">
 <title>桃枝矿路台 · CrystalRoutes</title>
 <link rel="icon" href="favicon.svg">
-<link rel="stylesheet" href="style.css?v=bars1">
+<link rel="stylesheet" href="style.css?v=ch48">
 <style>
 .fields .gemHead{display:flex;align-items:center;justify-content:flex-start;gap:14px;white-space:nowrap}
 .fields .mixToggle{display:inline-flex;align-items:center;gap:5px;font-size:14px;cursor:pointer}
 
 </style>
 
-<script defer src="exposure.js?v=mfprice2"></script>
-<script defer src="routes.js?v=fit1"></script>
-<script defer src="routes37.js?v=37"></script><script defer src="ch37.js?v=37"></script>
-<script defer src="speed37.js?v=37"></script><script src="ore37.js?v=37"></script><link rel="stylesheet" href="ch37.css?v=37"><link rel="stylesheet" href="settings37.css?v=37">
-<script defer src="capacity.js?v=ch37"></script><script defer src="app.js?v=ch37"></script>
-<script src="cards.js?v=ch37"></script><link rel="stylesheet" href="waypointer.css?v=ch37"><script src="waypointer.js?v=ch37"></script><script defer src="wp-routes.js?v=fit1"></script><link rel="stylesheet" href="duo.css?v=ch37"><script src="duo-data.js?v=ch37"></script><script src="duo.js?v=ch37"></script></head>
+<script defer src="exposure.js?v=ch48"></script>
+<script defer src="routes.js?v=ch48"></script>
+<script defer src="routes48.js?v=ch48"></script><script defer src="ch48.js?v=mf64"></script>
+<script defer src="speed48.js?v=ch48"></script><script src="ore37.js?v=ch48"></script><link rel="stylesheet" href="ch48.css?v=mf64"><link rel="stylesheet" href="settings37.css?v=ch48">
+<script defer src="capacity.js?v=mf64"></script><script defer src="app.js?v=mf64"></script>
+<script src="cards.js?v=ch48"></script><link rel="stylesheet" href="waypointer.css?v=ch48"><script src="waypointer.js?v=ch48"></script><script defer src="wp-routes.js?v=ch48"></script><link rel="stylesheet" href="duo.css?v=ch48"><script src="duo-data.js?v=ch48"></script><script src="duo.js?v=ch48"></script></head>
 <body class="terminal">
 <header class="shell top">
  <a class="brand" href="index.html"><span>✳</span>桃枝矿路台</a>
@@ -62,7 +62,7 @@
 
  <section id="mix" hidden>
     <label class="mixPreset">组合<select id="preset">
-<option value="">自选矿种</option><option value="double">Topaz + 一种 BP7</option><option value="triple">Topaz + 两种 BP7（不含 Ruby）</option><option value="noRuby">全部不含 Ruby 的混矿</option><option value="rubyOne">Ruby + 一种 BP7（无 Topaz）</option><option value="rubyTwo">Ruby + 两种 BP7（无 Topaz）</option><option value="bothOne">Topaz + Ruby + 一种 BP7</option><option value="bothTwo">Topaz + Ruby + 两种 BP7</option><option value="withRuby">同时含 Topaz 和 Ruby</option><option value="all">全部混矿</option><option value="new">CH37 新路线</option><option value="rubyBatch">含 Ruby 的混矿</option></select></label>
+<option value="">自选矿种</option><option value="double">Topaz + 一种 BP7</option><option value="triple">Topaz + 两种 BP7（不含 Ruby）</option><option value="noRuby">全部不含 Ruby 的混矿</option><option value="rubyOne">Ruby + 一种 BP7（无 Topaz）</option><option value="rubyTwo">Ruby + 两种 BP7（无 Topaz）</option><option value="bothOne">Topaz + Ruby + 一种 BP7</option><option value="bothTwo">Topaz + Ruby + 两种 BP7</option><option value="withRuby">同时含 Topaz 和 Ruby</option><option value="all">全部混矿</option><option value="rubyBatch">含 Ruby 的混矿</option></select></label>
     <div id="manualMix">
     <label><input type="checkbox" id="flexible"> 允许含其他宝石</label>
     <p class="tip">勾选时，只要包含所选宝石就会列出。取消后只匹配完全相同的组合。</p></div>
@@ -105,9 +105,8 @@
  </section>
  
    <div class="lib37">
- <label for="library"><b>路线库</b></label><select id="library" aria-label="MF 路线库"><option value="whole">CH37 · 整脉完整</option><option value="all37">CH37 · 计量完整</option><option value="old">历史 MF 路线</option></select>
  <label class="compact37"><input type="checkbox" id="compact37">只看紧凑 <small>≤ 2,806 格² · H ≤ 1</small></label>
- <details class="search37"><summary>查路线码</summary><form id="find37"><input id="key37" placeholder="六位路线码或十位 ID" autocomplete="off" maxlength="96"><button class="outline" type="submit">打开</button></form><small id="findNote" role="status"></small></details></div>
+ <details class="search48"><summary>查路线码</summary><form id="find37"><input id="key37" placeholder="六位路线码或十位 ID" autocomplete="off" maxlength="96"><button class="outline" type="submit">打开</button></form><small id="findNote" role="status"></small></details></div>
  <div id="dataError" class="notice" role="alert">路线数据尚未加载。若此提示持续显示，请检查部署包及站点缓存。</div>
    <div id="powder" class="notice" role="status" hidden></div>
 
@@ -155,7 +154,14 @@
 </div></div><div class="srOnly" role="status" id="flowNotice"></div>
 <dialog id="compareDialog" aria-labelledby="compareTitle"><div class="compareHead"><button class="close" aria-label="关闭对比">×</button><h2 id="compareTitle">路线对比</h2></div><div id="compareBody"></div></dialog>
 <dialog id="download"><button class="close" aria-label="关闭">×</button><div id="details"></div></dialog>
-<dialog id="bulk"><button class="close" aria-label="关闭">×</button><h2>批量下载</h2><a class="primary action" download href="downloads/CH37-Picks.zip">↓ CH37 精选 · 150 条</a><a class="outline action" download href="downloads/CH37-Full.zip">↓ CH37 全库 · 2,661 条</a><small>精选与全库含 Melody、SCT、计算资料。按十位 ID 对应本站。Waypointer 和 LMT 请在路线卡上取用。</small><h3>历史路线</h3><a class="primary action" download href="downloads/RubyMix.zip">↓ 历史 · 19 条 Ruby 混矿</a><a class="outline action" download href="downloads/M20.zip">↓ 全部 40 条 M20 混矿</a><a class="primary action" download href="downloads/All-Waypointer.zip">↓ Waypointer · 宝石、混矿与秘银</a><a class="outline action" download href="downloads/Mixed-Waypointer.zip">↓ Waypointer · 仅混矿</a><a class="outline action" download href="downloads/Mithril-Waypointer.zip">↓ Waypointer · 仅秘银</a><a class="primary action" download href="downloads/All-Melody.zip">↓ 全部 Melody 路点 · ZIP</a><a class="outline action" download href="downloads/All-SCT.zip">↓ 全部 SCT 数据 · ZIP</a><a class="outline action" download href="downloads/Mixed-Melody.zip">↓ 仅混矿 · Melody</a><a class="outline action" download href="downloads/Mixed-SCT.zip">↓ 仅混矿 · SCT</a><a class="outline action" download href="downloads/routes.csv">↓ 全库矿量与密度对照表 · CSV</a><p>SCT 在水晶矿洞显示自定义路线需要扩展。</p></dialog>
+<dialog id="bulk"><button class="close" aria-label="关闭">×</button><h2>批量下载 · CH48 扩展版</h2>
+<a class="primary action" download href="downloads/CH48-Full.zip">全部路线 · 四种格式 ↓</a>
+<a class="outline action" download href="downloads/routes.csv">矿量、面积与回放对照表 ↓</a>
+<small>整包包含路点文件和对照表。逐站瞄点与完整规格在各条路线的单独下载包中。</small>
+<h3>按格式下载</h3><a class="outline action" download href="downloads/All-LMT.zip">LMT · 全部 ↓</a><a class="outline action" download href="downloads/All-Melody.zip">Melody · 全部 ↓</a><a class="outline action" download href="downloads/All-SCT.zip">SCT · 全部 ↓</a><a class="outline action" download href="downloads/All-Waypointer.zip">Waypointer · 全部 ↓</a><a class="outline action" download href="downloads/CH48-Additions.zip">仅本次新增 · 四种格式 ↓</a><a class="outline action" download href="comparison.csv">新旧求解结果对照 ↓</a><h3>专用包</h3>
+<a class="outline action" download href="downloads/Mixed.zip">全 MF 混矿 ↓</a>
+<a class="outline action" download href="Mithril-all.zip">非 MF 纯秘银 ↓</a>
+<small>仅收录本次重新求解的闭环。旧版短码已停用。</small></dialog>
 <dialog id="help"><button class="close" aria-label="关闭">×</button><h2>从选线到开挖</h2>
  <p>点宝石直接选线，矿速留空可看全部路线。满落石下核对余量。已解锁 Sky Mall 一律按冷却缩短 20% 计算。勾选混矿后可多选，默认允许额外矿种。卡片上点「对比」可暂存两条路线，底栏可随时返回筛选。</p><p>在「收益计算」里可改卖价、排除矿种或限制占地。「多人配线」使用同一套个人条件，可给 2–4 人分配路线，超出损失上限时会建议分厅。Waypointer、Melody 和 SCT 的导入说明会在复制或下载时显示。</p><h3>给每格矿留足 5 分钟</h3>
  <p>水晶矿洞的宝石从挖掉时起固定 300 秒刷新。若经常提前回来，选容量更大的路线。想同时挖几种宝石，勾选「混矿」再点选矿种。输入矿速后，点「MS / tick ＋」可看每格秒数和加成。BP7 四色共用一列。下载面板会结合装备表估算圈时和回访余量。</p>
@@ -169,7 +175,7 @@
  <p>点「下载路线」选择 Melody TXT，放进游戏实例的 <code>MelodySky/ARWayPoints/</code>。复制弹窗里的 <code>.ar load</code> 命令，在游戏中执行。</p>
  <h3>使用 SCT 或查看逐矿数据</h3>
  <p>SCT JSON 供兼容扩展读取。原版 SCT 2.8.1 的自定义路线在 CH 需要额外支持。<a href="https://modrinth.com/mod/sct">查看 SCT ↗</a></p>
- <p>完整路线包包含两种路点、离线预览、逐矿瞄点、规格和同厅对照。可选散热台按需往返。每条路线独立使用，避免多套平台互相遮挡。</p>
+ <p>完整包有 Melody、SCT、Waypointer、LMT 四种路点和逐矿瞄点。三维预览和同厅对照在网页中打开。只保留闭环站点，没有额外散热跳。</p>
  <div class="split"><a href="algorithm.html">普通说明 →</a><a href="math.html">数学推导与证明 →</a></div>
 </dialog>
 <dialog id="settings37" aria-labelledby="heading37">
@@ -178,4 +184,4 @@
  <div id="phoneGear"></div>
  <footer><div id="live37" role="status"></div><button type="button" class="primary" id="finish37">完成</button></footer>
 </dialog>
-<script defer src="settings37.js?v=37"></script></body></html>
+<script defer src="settings37.js?v=ch48"></script></body></html>

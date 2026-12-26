@@ -7,7 +7,7 @@ window.LobbyPair37=(()=>{
  const key=([x,y,z])=>(x*224+y)*1024+z;
  function blocks(r){
   if(!cells.has(r.id)){
-    const s=atob(Lobby37[order.get(r.id)][0]),data=new Uint32Array(s.length/4);
+    const s=atob(Lobby48[order.get(r.id)][0]),data=new Uint32Array(s.length/4);
     for(let i=0;i<data.length;i++){const j=i*4;data[i]=(s.charCodeAt(j)|s.charCodeAt(j+1)<<8|s.charCodeAt(j+2)<<16|s.charCodeAt(j+3)<<24)>>>0}
     cells.set(r.id,data);
   }
@@ -26,7 +26,7 @@ window.LobbyPair37=(()=>{
  }
  const set37=x=>[...x].sort((a,b)=>a-b).map(text);
  function interferes(r,other,main){
-   const map=Lobby37[order.get(r.id)][main?1:2],h=new Set(),pts=main||!r.uid?other.points:Object.values(other.cool||{});
+   const map=Lobby48[order.get(r.id)][main?1:2],h=new Set(),pts=main||!r.uid?other.points:Object.values(other.cool||{});
    for(const pt of pts){const i=map[key(pt)];if(Number.isInteger(i))h.add(i)}
    return set37(h);
  }
