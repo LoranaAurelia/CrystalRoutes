@@ -1,0 +1,1 @@
+<nav id="chapters" class="shortcuts">{% for a,t,p in chapters %}<a href="#@{ a }@">@{ t }@</a>{% endfor %}</nav>{% for a,t,p in chapters %}<h2 id="@{ a }@"><a class="jump" href="#chapters">目录 ↑</a>@{ "%02d"|format(loop.index) }@　@{ t }@</h2>@{ p|safe }@{% endfor %}

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100e17">
+<meta name="description" content="按矿速选择 Hypixel SkyBlock 水晶矿洞单矿或全 MF 混矿路线。比较矿物密度、每跳矿量，逐站预览并下载路点。">
+<title>桃枝矿路台 · CrystalRoutes</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css?v=ch48">
+<style>
+.fields .gemHead{display:flex;align-items:center;justify-content:flex-start;gap:14px;white-space:nowrap}
+.fields .mixToggle{display:inline-flex;align-items:center;gap:5px;font-size:14px;cursor:pointer}
+
+</style>
+
+<script defer src="exposure.js?v=ch48"></script>
+<script defer src="routes.js?v=ch48"></script>
+<script defer src="routes48.js?v=ch48"></script><script defer src="ch48.js?v=mf64"></script>
+<script defer src="speed48.js?v=ch48"></script><script src="ore37.js?v=ch48"></script><link rel="stylesheet" href="ch48.css?v=mf64"><link rel="stylesheet" href="settings37.css?v=ch48">
+<script defer src="capacity.js?v=mf64"></script><script defer src="app.js?v=mf64"></script>
+<script src="cards.js?v=ch48"></script><link rel="stylesheet" href="waypointer.css?v=ch48"><script src="waypointer.js?v=ch48"></script><script defer src="wp-routes.js?v=ch48"></script><link rel="stylesheet" href="duo.css?v=ch48"><script src="duo-data.js?v=ch48"></script><script src="duo.js?v=ch48"></script></head>
+<body class="terminal">
+<header class="shell top">
+ <a class="brand" href="index.html"><span>✳</span>桃枝矿路台</a>
+ <nav><a href="mithril.html">纯秘银</a><a href="lobby.html">同厅选线</a><a href="algorithm.html">算法说明</a><button id="guide">使用说明</button><a class="repoLink" href="https://github.com/LoranaAurelia/CrystalRoutes" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看 CrystalRoutes 仓库" title="查看 GitHub 仓库"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="4" cy="3" r="1.75"/><circle cx="4" cy="13" r="1.75"/><circle cx="12" cy="3" r="1.75"/><path d="M4 5v6m8-6v1c0 4-8 1-8 5"/></svg>GitHub <span aria-hidden="true">↗</span></a></nav>
+</header>
+
+<main class="shell console">
+<section class="finder">
+ <div class="terminalBar"><i aria-hidden="true"></i><b>guest@crystal</b><span>~/routes</span><em>SKYBLOCK / CH</em></div>
+ <div class="hero"><div class="eyebrow">XUETAO　 /　 CRYSTAL HOLLOWS</div>
+ <h1><canvas id="wordmark" aria-label="CrystalRoutes">CrystalRoutes</canvas></h1><p>水晶矿洞选线台</p></div>
+ <div class="intro">
+ <div class="planModes" role="group" aria-label="选线方式"><button id="normalMode" aria-pressed="true">按矿种选线</button><button id="bestMode" aria-pressed="false">收益计算</button><button id="teamMode" aria-pressed="false">多人配线</button></div>
+ <div class="fields">
+    <div class="speedField"><div class="speedLabel37"><label for="speed">面板矿速 <small>不含临时加成</small></label><button class="openGear37" type="button" data-gear37 aria-haspopup="dialog">配置属性 ↗</button></div>
+     <input id="speed" aria-describedby="promptLine" type="text" inputmode="numeric" autocomplete="off" maxlength="10" enterkeyhint="go" placeholder="例如 8715">
+    <div id="tickReadout" hidden>
+     <table aria-label="按矿种查看单格挖掘时间">
+      <colgroup><col class="tickSpeed"><col><col><col></colgroup>
+      <thead><tr>
+       <th scope="col"><button type="button" id="tickToggle" aria-expanded="false" aria-controls="tickNotes" aria-label="显示每格秒数与矿速明细" title="每格秒数与矿速明细">MS / tick <span aria-hidden="true">+</span></button></th>
+       <th scope="col" class="rubyTick">Ruby</th>
+       <th scope="col" class="bpTick" title="Amber、Jade、Sapphire、Amethyst">BP7</th>
+       <th scope="col" class="topazTick">Topaz</th>
+      </tr></thead>
+      <tbody id="tickRows"></tbody>
+     </table>
+     <div id="tickNotes" hidden></div>
+     <div id="peak37" class="peak37"></div><span id="tickSpoken" class="srOnly" role="status" aria-atomic="true"></span>
+    </div>
+    </div>
+    <div class="gemField">
+     <div class="gemHead"><strong id="gemLabel">目标宝石</strong><button class="link" id="gemClear" hidden>全部混矿</button>
+      <label class="mixToggle"><input type="checkbox" id="mixedMode" aria-controls="minerals mix">混矿</label>
+     </div>
+     <div id="minerals" role="group" aria-labelledby="gemLabel"></div><select hidden id="gem" aria-label="目标宝石"><option value="">选择一种宝石</option><option>Topaz</option><option>Ruby</option><option>Jade</option><option>Amber</option><option>Sapphire</option><option>Amethyst</option></select>
+     <div id="mixSummary" hidden>全程 MF · 在下方选择多种宝石</div>
+    </div>
+   </div>
+
+ <section id="mix" hidden>
+    <label class="mixPreset">组合<select id="preset">
+<option value="">自选矿种</option><option value="double">Topaz + 一种 BP7</option><option value="triple">Topaz + 两种 BP7（不含 Ruby）</option><option value="noRuby">全部不含 Ruby 的混矿</option><option value="rubyOne">Ruby + 一种 BP7（无 Topaz）</option><option value="rubyTwo">Ruby + 两种 BP7（无 Topaz）</option><option value="bothOne">Topaz + Ruby + 一种 BP7</option><option value="bothTwo">Topaz + Ruby + 两种 BP7</option><option value="withRuby">同时含 Topaz 和 Ruby</option><option value="all">全部混矿</option><option value="rubyBatch">含 Ruby 的混矿</option></select></label>
+    <div id="manualMix">
+    <label><input type="checkbox" id="flexible"> 允许含其他宝石</label>
+    <p class="tip">勾选时，只要包含所选宝石就会列出。取消后只匹配完全相同的组合。</p></div>
+    <label class="bpToggle"><input id="bp20" type="checkbox">只看 BP7 合计至少 20% 的路线</label>
+    <p class="tip">示例价为黄 2.56、红 2.5、四色 2.8M。按市价比较请切到「收益计算」。<a href="math.html#balance">怎么算？</a> · <a href="algorithm.html#m20">查看本轮取舍 ↗</a></p>
+   </section>
+
+ <section id="planner" hidden>
+ <div class="tools" role="group" aria-label="收益条件"><button aria-controls="marketPanel" data-panel="marketPanel" aria-expanded="false">卖价与排除 <span id="marketTag"></span></button><button aria-controls="pacePanel" data-panel="pacePanel" aria-expanded="false">换站与占地 <span id="paceTag"></span></button><button aria-controls="limitPanel" data-panel="limitPanel" aria-expanded="false">更多限制 <span id="limitTag"></span></button></div>
+ <button id="quickChoice" hidden></button><div id="marketPanel" class="toolPane" hidden><div class="taxControls">
+ <label>结算模式<select id="taxMode"><option value="normal">常规</option><option value="derpy">Derpy · 四倍税</option></select></label>
+ <label>Bazaar Flipper<select id="flipper"><option value="0">未升级</option><option value="1">I 级</option><option value="2">II 级</option></select></label>
+ <output id="taxRate" aria-live="polite"></output></div>
+ <p id="taxHelp">填每颗 Flawless 的税前卖价，2.65 即 265 万。按领取时生效的税率选择模式。留空或税后不如卖店时，自动用 NPC 价。</p>
+ <p id="taxLegacy" hidden></p>
+ <div id="prices"></div>
+ <small>可手填，或用 <a href="https://github.com/LoranaAurelia/LoranaMiningTweaks/releases/latest" target="_blank" rel="noopener noreferrer">LMT</a> 的 <code>/lmt profit</code> 带入一次行情。价格随链接保存，计算在本地完成。<a href="https://api.hypixel.net/v2/resources/skyblock/items">NPC 价格来源 ↗</a> · <a href="https://hypixelskyblock.minecraft.wiki/w/Bazaar">税率来源 ↗</a></small></div>
+ <div id="pacePanel" class="toolPane" hidden><div class="sliders">
+  <div><label for="travel">换站用时 <output id="travelOut"></output></label><input id="travel" type="range" min="0" max="8" value="4" step="1"><small id="travelExamples"></small><small>从停挖到下一站开挖用多久？按常态挖一格的时间估算，混矿按矿量加权。容量和收益都计入换站。设为 0 可按最快连续挖掘筛选。</small></div>
+  <div><label for="tradeoff">为缩小占地可让出的收益 <output id="tradeOut"></output></label><input id="tradeoff" type="range" min="0" max="15" value="5" step="0.5"><small>默认 5%。超过 3% 时，保留原推荐中的溢价 BP7，平面和首次触碰指标都不增加。0% 只看收益。</small></div>
+ </div>
+</div>
+ <div id="limitPanel" class="toolPane" hidden><div class="limits">
+ <label>路线类型<select id="kind"><option value="all">纯矿和混矿</option><option value="pure">仅纯矿</option><option value="mix">仅混矿</option></select></label>
+ 
+ <label>水平面积上限 (格²)<input data-name="水平面积" id="maxArea" type="number" min="1" placeholder="不限"></label>
+ <label>每圈跳数上限<input data-name="跳数" id="maxHops" type="number" min="1" placeholder="不限"></label>
+ <label>BP7 最低占比 (%)<input data-name="占比" id="minBP" type="number" min="0" max="100" step="any" placeholder="不限"></label>
+ </div><label class="omit"><input type="checkbox" id="relax">也比较容量不足或需要等刷的路线</label>
+</div>
+ <div class="subline"><small id="planLine"></small><button id="resetPlan" class="link">重置收益条件</button><button id="undoPlan" class="link" hidden>撤销重置</button></div>
+ <section class="teamBox">
+ <div class="partyHead"><h3>同厅配线 <small id="partySize">1 / 4</small></h3><a href="algorithm.html#lobby">怎么组队 ↗</a></div>
+ <div class="partySelf"><b>01</b><span><strong id="selfSpeed">本页配置</strong><code id="myCode"></code></span><button id="copyProfile" type="button">复制我的码</button></div>
+ <div id="guests"></div>
+ <div class="partyTools"><button type="button" id="addGuest">＋ 添加玩家</button><small id="partyHint" role="status">队友复制各自的配置码，由一人汇总。最多 4 人。</small></div>
+ <div id="partyPolicy" hidden><label for="lossCap">每人最多接受的同厅损失</label><select id="lossCap" aria-describedby="capHelp"><option value="0">0%</option><option value="3">3%</option><option value="5">5%</option><option value="10" selected>10%</option><option value="15">15%</option><option value="20">20%</option><option value="30">30%</option></select><small id="capHelp">与各自单挖最高收益比较。任何一人超限，就尝试换线或分厅。</small></div>
+ <div id="teamResult"></div></section>
+
+ </section>
+ 
+   

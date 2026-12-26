@@ -1,4 +1,5 @@
 """Check the published route library or package its static files (Python 3.11+)."""
+
 import argparse
 import base64
 import csv
@@ -7,15 +8,21 @@ import subprocess
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZIP_DEFLATED, ZipFile
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / "dist"
 FOLDERS = {
     "assets": {".png", ".txt", ".js"},
     "downloads": {".zip", ".csv", ".json", ".txt"},
     "preview": {".html"},
 }
-ROOT_FILES = {".nojekyll", "catalog-info.json", "comparison.csv", "Mithril-all.zip", "math47.pdf"}
+ROOT_FILES = {
+    ".nojekyll",
+    "catalog-info.json",
+    "comparison.csv",
+    "Mithril-all.zip",
+    "math47.pdf",
+}
 
 
 def resources():
@@ -48,11 +55,22 @@ class Links(HTMLParser):
 def check(paths, math):
     files = set(paths)
     for path in files:
-        if not path.is_file() or path.is_symlink() or not path.resolve().is_relative_to(ROOT):
+        if (
+            not path.is_file()
+            or path.is_symlink()
+            or not path.resolve().is_relative_to(ROOT)
+        ):
             raise ValueError(f"Unexpected resource: {path}")
-    metal_ids = {item["id"] for item in json.loads(
-        (ROOT / "mithril.js").read_text(encoding="utf-8").split("=", 1)[1].strip().rstrip(";")
-    )}
+    metal_ids = {
+        item["id"]
+        for item in json.loads(
+            (ROOT / "mithril.js")
+            .read_text(encoding="utf-8")
+            .split("=", 1)[1]
+            .strip()
+            .rstrip(";")
+        )
+    }
     docs = {p: Links(p) for p in paths if p.suffix == ".html"}
     for page, doc in docs.items():
         for link in doc.links:
@@ -61,7 +79,11 @@ def check(paths, math):
             target = (page.parent / unquote(link.path)).resolve() if link.path else page
             if target not in files:
                 raise ValueError(f"Missing link from {page.name}: {link.geturl()}")
-            if link.fragment and target in docs and unquote(link.fragment) not in docs[target].ids:
+            if (
+                link.fragment
+                and target in docs
+                and unquote(link.fragment) not in docs[target].ids
+            ):
                 if target.name == "mithril.html" and link.fragment in metal_ids:
                     continue
                 raise ValueError(f"Missing anchor from {page.name}: {link.geturl()}")
@@ -73,7 +95,9 @@ def check(paths, math):
     info = json.loads((ROOT / "catalog-info.json").read_text(encoding="utf-8"))
     if len(rows) != info["routes"] or len(data.encode()) >= 8 * 1024 * 1024:
         raise ValueError("LMT index has missing routes or exceeds the size limit")
-    with (ROOT / "downloads/routes.csv").open(encoding="utf-8-sig", newline="") as source:
+    with (ROOT / "downloads/routes.csv").open(
+        encoding="utf-8-sig", newline=""
+    ) as source:
         table = [(row["ID"], row["短码"]) for row in csv.DictReader(source)]
     if table != [(row[0], row[1]) for row in rows]:
         raise ValueError("Route list does not match the published short codes")
@@ -93,17 +117,26 @@ def check(paths, math):
                 name = key + suffix
                 if (ROOT / "downloads" / name).read_bytes() != arc.read(name):
                     raise ValueError(f"Route download differs from bundle: {name}")
-            pads = [[int(x) for x in p.split(":")]
-                    for p in arc.read(key + ".txt").decode().strip("%").split("%")]
+            pads = [
+                [int(x) for x in p.split(":")]
+                for p in arc.read(key + ".txt").decode().strip("%").split("%")
+            ]
             sct = json.loads(arc.read(key + ".json"))[key]
             native = json.loads(arc.read(code + ".lmt.json"))
             spec = json.loads(arc.read("规格.json"))
-            if not (pads == [[p[k] for k in "xyz"] for p in sct.values()]
-                    == [s["pad"] for s in native["stations"]]
-                    == list(scene["pads"].values()) == spec["pads"]):
+            if not (
+                pads
+                == [[p[k] for k in "xyz"] for p in sct.values()]
+                == [s["pad"] for s in native["stations"]]
+                == list(scene["pads"].values())
+                == spec["pads"]
+            ):
                 raise ValueError(f"Inconsistent station sequence for {key}")
-            if (native["id"] != key or native["code"] != code
-                    or scene["waypoint"].encode() != arc.read(key + ".wp.txt")):
+            if (
+                native["id"] != key
+                or native["code"] != code
+                or scene["waypoint"].encode() != arc.read(key + ".wp.txt")
+            ):
                 raise ValueError(f"Inconsistent imports for {key}")
             if spec["zone"] == "MF" and any(y + 1 > 64 for _, y, _ in pads):
                 raise ValueError(f"Stand above MF in {key}")
@@ -117,16 +150,23 @@ def check(paths, math):
                 if bad:
                     raise ValueError(f"Corrupt archive member: {path.name}/{bad}")
     if math:
-        subprocess.run(["node", str(ROOT / "tools" / "check-capacity.cjs")], cwd=ROOT, check=True)
+        subprocess.run(
+            ["node", str(Path(__file__).with_name("check-capacity.cjs"))],
+            cwd=ROOT,
+            check=True,
+        )
     print(f"OK: {len(rows)} routes, {len(paths)} static files")
 
 
 def main():
+    global ROOT
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=ROOT)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("check").add_argument("--math", action="store_true")
     commands.add_parser("pack").add_argument("output", type=Path)
     args = parser.parse_args()
+    ROOT = args.root.resolve()
     paths = list(resources())
     check(paths, getattr(args, "math", False))
     if args.command == "pack":
@@ -140,4 +180,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

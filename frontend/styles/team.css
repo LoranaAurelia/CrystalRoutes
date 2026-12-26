@@ -1,0 +1,78 @@
+/* Multiplayer roster and assignments */
+.terminal .teamBox [hidden]{display:none!important}
+.terminal .partyHead,.terminal .partyTools,.terminal .partyActions,.terminal .hallLinks,.terminal .partySwitch,.terminal #partyPolicy{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:14px 0}
+.terminal .partyHead,.terminal .hallLinks{justify-content:space-between}
+.terminal .partyHead h3{margin:0}
+.terminal .partyHead a,.terminal .hallLinks a{font-size:13px}
+.terminal .partySelf,.terminal .partyGuest{display:grid;grid-template-columns:24px minmax(0,1fr) auto auto;align-items:center;gap:5px 9px;border-bottom:1px dashed var(--line);padding:10px 0;font-size:14px}
+.terminal .partySelf>b,.terminal .partyGuest>b{color:var(--pink,#f2b0d4)}
+.terminal .partySelf #copyProfile{grid-column:3/-1}
+.terminal .partySelf #myCode{margin:2px 0 0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.terminal .partyGuest input{min-width:0;width:100%;font-size:16px;padding:8px}
+.terminal .partyGuest input[aria-invalid=true]{border-color:#ffbb80}
+.terminal .partyGuest small{grid-column:2/-1}
+.terminal .partyTools small{flex:1 1 210px}
+.terminal .teamBox button:not(.routeKey,.link,.formats button),.terminal .teamBox select{padding:8px 10px;font-size:14px}
+.terminal .teamBox #addGuest{border:1px dashed #cf97c1;color:#fac2dd}
+.terminal #partyPolicy label,.terminal .partySwitch label{font-size:14px}
+.terminal #partyPolicy small{flex-basis:100%}
+.terminal .partyNotice{padding:12px 14px;background:#122324;border-left:3px solid #74e4bb;color:#acf4d7;font-size:14px}
+.terminal .partyNotice.caution{background:#291f20;border-color:#ffc687;color:#ffd39e}
+.terminal .teamBox .cautionText,.terminal .partyGuest .warn{color:#ffc687}
+.terminal .partySwitch select{max-width:100%;flex:1 1 185px}
+.terminal .duoPair{padding-top:0}
+.terminal .partyTable{display:grid;grid-template-columns:auto auto auto auto;gap:0 5px;font-variant-numeric:tabular-nums;font-size:14px;text-align:right}
+.terminal .partyTable>*{padding:5px 0;border-bottom:1px solid var(--line)}
+.terminal .partyTable>b{font-size:12px;color:var(--muted);font-weight:500}
+.terminal .partyTable>:nth-child(4n+1),.terminal .partyTable>:nth-child(4n+2){text-align:left}
+.terminal .duoPair .duoSides section{gap:4px}
+.terminal .duoSides section details{width:100%;font-size:13px;color:var(--muted)}
+.terminal .duoSides section .formats{margin-top:auto}
+.terminal #travelExamples{display:block;color:#84e4c4;font-variant-numeric:tabular-nums}
+@media(max-width:460px){
+ .terminal .partySelf,.terminal .partyGuest{gap:4px 6px;grid-template-columns:18px minmax(0,1fr) auto auto}
+ .terminal .teamBox .partyGuest button{padding:8px 5px;font-size:13px}
+ .terminal .partyTable{font-size:13px}
+ .terminal .partyActions button{flex:1;padding-inline:4px!important}
+}
+
+
+.terminal .partyHead #partySize{display:inline;margin-left:8px;color:#85e7c7}
+.terminal .partyGuest input{background:#100e17;color:var(--ink);border:1px solid var(--line);border-radius:0}
+.terminal .partyGuest input[aria-invalid=true]{border-color:#ffbb80}
+.terminal .partyGuest input:not(:placeholder-shown){font-size:14px;padding-block:6px}
+.terminal .partyGuest{padding-block:7px}
+.terminal .partyGuest:has([data-clone][hidden]) [data-remove]{grid-column:3/-1}
+.terminal .partyTable a{text-decoration:underline;text-underline-offset:3px}
+.terminal .teamBox .partyGuest button,.terminal #partyPolicy select{border-radius:0}
+
+.top nav a.repoLink,body .top nav a.repoLink{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:35px;padding:0 10px;border:1px solid #69536f;border-radius:0;background:#1b1624;color:#f4bddc;font:600 14px/1.2 ui-monospace,monospace;white-space:nowrap;text-decoration:none}
+body .top nav a.repoLink:hover,body .top nav a.repoLink:focus-visible{background:#f4bddc;color:#1b1421;border-color:#f4bddc}
+@media(max-width:570px){
+ body .top nav a.repoLink{padding:0 7px;font-size:12px;gap:3px;min-height:32px}
+ body .top nav a.repoLink svg{display:none}
+ body header.shell.top{height:auto;min-height:59px;flex-wrap:wrap;padding-block:9px;row-gap:6px}
+ body header.shell.top nav{margin-left:auto;gap:10px}
+}
+
+.terminal .card>.fitStatus{display:block;font-size:13px;line-height:1.5;margin:4px 0 0}.terminal .fitStatus.pass{color:#87e6c4}.terminal .fitStatus.fail{color:#ffc680}
+
+.terminal #boostBox .gearHelp,.terminal #boostBox .gearTravel small,.terminal #legacyInfo{display:block;color:var(--muted);line-height:1.65;font-size:13px}
+.terminal #boostBox .gearTravel{border-top:1px dashed var(--line);margin-top:12px;padding-top:12px}
+.terminal #boostBox .gearTravel label{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:14px}
+.terminal #boostBox #gearTravel{width:100%;margin:12px 0;accent-color:#edb2d7;cursor:pointer}
+.terminal #boostBox #gearExamples,.terminal #gearTravelOut{color:#91e9ce}
+.terminal #legacyGear{padding:9px;border-left:2px solid #ffca88;margin-top:12px}
+.terminal .card>.fitStatus.paced{color:#ffd58a}
+.terminal .fitStatus .zeroNote{display:block;color:var(--muted);font-size:12px;line-height:1.6}
+.terminal #boostBox label{cursor:pointer}
+
+.terminal #boostBox table{width:100%;table-layout:fixed}
+.terminal #boostBox th{width:auto;overflow-wrap:anywhere}
+.terminal #boostBox td{width:76px;text-align:right}
+.terminal #boostBox td select{box-sizing:border-box;width:72px;min-width:72px;padding:5px 4px;font-size:14px}
+.terminal #gearPanel>summary>span,.terminal #gearTag{white-space:nowrap}
+.terminal #boostBox #gearTravel{appearance:none;height:5px;border:none;border-radius:0;padding:0;background:linear-gradient(to right,#edb2d7 0 var(--fill),#463951 var(--fill) 100%)}
+.terminal #gearTravel::-webkit-slider-thumb{appearance:none;width:16px;height:20px;border:1px solid #15111d;border-radius:0;background:#edb2d7;outline:1px solid #edb2d7}
+.terminal #gearTravel::-moz-range-thumb{width:16px;height:20px;border:1px solid #15111d;border-radius:0;background:#edb2d7;outline:1px solid #edb2d7}
+

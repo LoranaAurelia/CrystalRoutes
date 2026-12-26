@@ -1,0 +1,269 @@
+/* Shared terminal surfaces */
+:root{--mono:Consolas,"SFMono-Regular","Liberation Mono","Microsoft YaHei UI",monospace}
+body{font-family:var(--mono);font-size:15px}
+.finder,.paper,dialog,.card,.mini,.primary,.outline,.routeKey,.reading,.reading a,body .duoPair section,body .duoPair .formats button{}
+.top{height:76px}.top .brand{font-size:18px}.top nav{gap:22px}
+body .primary{background:linear-gradient(106deg,#f3b4d4,#cdb9f7)}
+body .primary,body .outline,button,summary,a{touch-action:manipulation}
+body dialog{border-color:#645071}
+body dialog::backdrop{background:#08060fc9}
+.terminal .shell{width:min(1176px,95%)}
+.console{display:grid;grid-template-columns:minmax(0,1fr) 310px;grid-template-rows:auto 1fr;gap:18px 20px;align-items:start}
+.console>*{min-width:0}
+.console .finder{grid-column:1;grid-row:1}
+.rail{grid-column:2;grid-row:1/3;display:grid;gap:14px;min-width:0}
+.terminalBar,.terminalFoot{display:flex;align-items:center;gap:11px;background:var(--bar);padding:0 19px;font:12px var(--mono);min-height:41px}
+.terminalBar{border-bottom:1px solid var(--line)}
+.terminalBar i{width:8px;height:8px;border-radius:50%;background:#e49ec8;box-shadow:15px 0 #edc88c,30px 0 #8cd3b3;margin-right:35px}
+.terminalBar b{font-weight:600}.terminalBar span{color:#dbc5ef}
+.terminalBar em{margin-left:auto;font-style:normal;letter-spacing:.06em}
+.terminalFoot{justify-content:space-between;color:var(--muted);border-top:1px solid var(--line);line-height:1.5}
+.terminalFoot span:before{content:'› ';color:var(--green)}
+.terminalFoot button{white-space:nowrap}
+.terminal .finder .hero,.terminal main:has(#results:not([hidden])) .hero{padding:32px 26px 28px;background-position:center 49%;border-bottom:1px solid var(--line)}
+.terminal .finder .hero .eyebrow,.terminal .finder .hero p{display:block!important}
+.terminal .finder .hero h1{margin:14px 0 11px}
+.terminal .finder .hero #wordmark{width:min(62%,405px)}
+.terminal .finder .hero p{font-size:16px;letter-spacing:.1em}
+.terminal .finder .intro{padding:0 20px 17px}
+.terminal .planModes{max-width:none;margin:0 0 16px;padding:0;gap:25px;border:0;border-bottom:1px solid var(--line);background:none}
+.terminal .planModes button{flex:none;padding:14px 1px 11px;border:0;border-bottom:2px solid transparent;font-size:15px;box-shadow:none;background:none}
+.terminal .planModes button[aria-pressed=true]{color:var(--pink);border-bottom-color:var(--pink);background:none;box-shadow:none}
+.terminal .planModes button:hover{color:var(--ink)}
+.terminal .finder .fields{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0;align-items:end}
+.terminal .finder .fields.planning{grid-template-columns:1fr}
+.terminal .fields label,.terminal .gemHead{font-size:14px}
+.terminal .gemHead{height:23px;justify-content:space-between!important}
+.terminal .finder .mixToggle{min-height:22px;font-size:13px}
+.terminal .fields #speed,.terminal .fields select,.terminal #mixSummary,.terminal #mix select,.terminal .limits input,.terminal .limits select,.terminal #planner .money input{height:40px;padding:7px 11px;line-height:1.4}
+.terminal #planner .money input{padding-right:28px}
+.terminal #mixSummary{min-height:0}
+.terminal #mix{margin-top:13px}.terminal #minerals button{}
+.terminal #planner{margin:14px 0 0;padding:0;border:0}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools button{border:1px solid var(--line);padding:7px 10px;font-size:13px;color:var(--ink)}
+.tools button:after{content:' +';color:var(--muted)}
+.tools button[aria-expanded=true]{border-color:var(--pink);color:var(--pink)}
+.tools button[aria-expanded=true]:after{content:' −'}
+.tools span{color:var(--green)}
+.toolPane{padding:16px 0 8px;margin-top:12px;border-block:1px dashed var(--line)}
+.toolPane .sliders,.toolPane .limits{margin:0 0 10px}
+.taxRow{display:flex;align-items:center;gap:14px;margin:12px 0}
+.taxRow input{width:95px;background:var(--bg);border:1px solid var(--line);padding:5px 9px;}
+.subline{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:12px}
+.subline button{flex:none}
+.terminal #planner .teamBox{background:none;border:0;border-top:1px dashed var(--line);padding:13px 0 0;margin:13px 0 0}
+.terminal .teamBox h3{font-size:15px}
+.terminal .teamBox #copyProfile{padding:7px 10px;font-size:13px;}
+.terminal #planner p{font-size:13px;line-height:1.65;margin:7px 0 12px}
+.terminal .rack{background:var(--panel);border:1px solid var(--line);padding:0 17px;min-width:0}
+.rack>summary,.rack.notes>div{font-size:13px;line-height:1.5;color:var(--ink)}
+.rack>summary{display:flex;align-items:center;gap:7px;min-height:51px;cursor:pointer;list-style:none}
+.rack>summary::-webkit-details-marker{display:none}
+.rack>summary:after{content:'+';color:var(--pink);font-size:17px}
+.rack[open]>summary:after{content:'−'}
+.rack>summary small{margin-left:auto;font-size:11px;text-align:right}
+.rack b{color:#e1c6f7;font-weight:500;letter-spacing:.055em}
+.rack.notes{padding:17px;font-size:13px}
+.rack.notes p{margin:10px 0;color:var(--muted);line-height:1.8}
+.terminal #boostBox,.terminal #avoidBox{border:0;border-top:1px dashed var(--line);background:none;margin:0;padding:10px 0;}
+.terminal #boostBox th,.terminal #boostBox details,.terminal #avoidBox label{font-size:13px}
+.terminal #boostBox td{width:66px}
+.terminal #boostBox th small{font-size:11px}
+.terminal #boostBox select{padding:4px;font-size:14px}
+.terminal #boostBox th label{padding:6px 0}
+.terminal .gearHead{font-size:12px;color:var(--muted)}
+.terminal #boostStats{padding:0 0 15px}.terminal #boostStats strong{font-size:15px}
+.terminal #boostStats small,.terminal #avoidBox small,.terminal #capacityHints small{font-size:12px}
+.terminal #quotaPanel .quotaGrid{grid-template-columns:1fr;gap:0}
+.terminal #quotaPanel .quotaGrid>div{background:none;border-bottom:1px dashed var(--line);padding:8px 0}
+.terminal #quotaPanel .quotaGrid strong{float:right;font-size:14px}
+.terminal .gearScroll{max-width:100%}
+.terminal #results:not([hidden]){display:block;grid-column:1;grid-row:2;margin:0;scroll-margin-top:12px}
+.barHead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.terminal .resultHead{gap:10px;flex-wrap:wrap}
+.terminal .resultHead h2{font-size:19px}
+.terminal #summary,.terminal #advice{font-size:13px}
+.terminal #filters{margin:0;gap:7px}
+.terminal #filters select{padding:6px 8px}
+.terminal .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.terminal .card{min-width:0;padding:15px;}
+.lineTitle{display:flex;align-items:baseline;justify-content:space-between;gap:9px;font-size:12px;color:var(--muted)}
+.lineTitle .flag{color:var(--green)}.lineTitle .caution{color:var(--amber)}
+.terminal .card h3{font-size:17px;line-height:1.4;margin:6px 0 4px;overflow-wrap:anywhere}
+.terminal .card h3 canvas{vertical-align:-2px;margin-right:5px}
+.terminal .card .mini{margin:10px 0 8px;}
+.terminal .card .mini img{height:clamp(155px,17vw,204px);object-fit:contain;background:#15111f}
+.terminal .miniBar{padding:4px 7px;flex-wrap:nowrap}
+.terminal .miniBar small{font-size:11px}
+.terminal .miniBar button{font-size:12px;padding:5px 8px;}
+.terminal .miniBar [role=group]{background:none;padding:0}
+.terminal .miniBar button[aria-pressed=true]{background:#473450;color:#ffcfeb}
+.terminal .metrics{gap:6px;text-align:left;margin:6px 0}
+.terminal .metrics b{font-size:16px;line-height:1.55}
+.terminal .metrics small{font-size:12px}
+.lineMeta{font-size:13px;color:var(--muted)}
+.lineMeta em{font-style:normal;color:var(--green)}
+.terminal .card .routeKey{background:none;border:0;color:var(--pink);margin:0;padding:5px 0;font-size:12px}
+.lineTools{display:flex;align-items:center;justify-content:space-between;gap:6px;border-top:1px dashed var(--line);padding:6px 0;font-size:13px}
+.terminal .card details{margin:0 0 11px}
+.terminal .card summary,.terminal .verdict summary{font-size:13px;cursor:pointer;color:var(--accent)}
+.terminal .card .estimate{font-size:13px;padding:9px;}
+.terminal .card .actions>*{font-size:14px;padding:8px}
+.terminal .card .actions{gap:8px}
+.terminal .verdict{background:var(--panel);padding:14px 16px}
+.terminal .verdict h3{font-size:16px}
+.terminal .verdict .winners{display:block;margin:8px 0}
+.terminal .winners button{width:100%;display:grid;grid-template-columns:90px 1fr auto;align-items:center;border:0;border-bottom:1px dashed var(--line);background:none;padding:8px 0}
+.terminal .winners button:hover{background:var(--soft)}
+.terminal .winners button strong{font-size:14px}
+.terminal .winners button span{grid-column:2;font-size:12px}
+.terminal .winners button b{grid-area:1/3/3/4}
+.terminal .winners button small{grid-row:1/3}
+.terminal .winners button:first-child small{color:var(--green)}
+.terminal .verdict p{font-size:13px;margin:5px 0}
+.terminal .marketLine{font-size:13px}
+.terminal #comparison .verdict{margin:0 0 14px}
+.terminal .intro .tip{font-size:12px}
+.terminal footer{font-size:13px}
+@media(max-width:1050px){.console{grid-template-columns:minmax(0,1fr) 276px;gap:14px}.terminal .card{padding:12px}.terminal .miniBar small{font-size:0}.terminal .miniBar small:before{margin:0}}
+@media(max-width:900px){.console{display:flex;flex-direction:column;gap:10px}.console>*{width:100%}.rail{gap:6px}.rack.notes{display:none}.rack>summary{min-height:41px}.terminal #results:not([hidden]){margin-top:10px}.terminal .miniBar small{font-size:11px}.terminal .miniBar small:before{margin-right:6px}}
+@media(max-width:630px){
+ .terminal .shell{width:94%}.terminal .top{height:auto;min-height:60px;gap:6px;flex-wrap:wrap;padding:10px 0}
+ .terminal .top .brand{font-size:15px;gap:6px}.terminal .top .brand span{font-size:21px}
+ .terminal .top nav{gap:12px;font-size:12px;width:auto;margin-left:auto}
+ .terminal .top nav a[href="algorithm.html"]{display:none}
+ .terminal .terminalBar,.terminal .terminalFoot{padding:0 12px;font-size:11px;min-height:33px}
+ .terminalBar em{font-size:10px}.terminalBar span{display:none}
+ .terminal .finder .hero,.terminal main:has(#results:not([hidden])) .hero{padding:19px 16px}
+ .terminal .finder .hero .eyebrow{font-size:9px}.terminal .finder .hero #wordmark{width:69%}
+ .terminal .finder .hero h1{margin:10px 0 8px}.terminal .finder .hero p{font-size:13px}
+ .terminal .finder .intro{padding:0 14px 12px}
+ .terminal .planModes{gap:0;justify-content:space-between;margin-bottom:12px}
+ .terminal .planModes button{font-size:14px;padding:11px 4px}
+ .terminal .finder .fields{gap:10px;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+ .terminal .fields label,.terminal .gemHead{font-size:13px}
+ .terminal .fields label[for=speed] small{display:none}
+ .terminal .finder .fields #speed,.terminal .finder .fields select{padding:7px;font-size:16px}
+ .terminal .grid{grid-template-columns:1fr}.terminal .card{padding:15px}
+ .terminal .card .mini img{height:192px}
+ .terminal .tools{gap:6px}.terminal .tools button{font-size:12px;padding:7px}
+ .terminal .subline{align-items:start}.terminal #planner .subline small{font-size:12px}
+ .terminal .winners button{grid-template-columns:70px 1fr auto}
+ .terminal .winners button strong,.terminal .winners button b{font-size:13px}
+ .terminal .winners button span{grid-column:2/-1}
+ .terminal .winners button b{grid-area:1/3}
+ .terminal .rack{padding:0 13px}.terminal .resultHead h2{font-size:17px}
+ .terminal .gearHead{margin-top:4px}
+}
+@media(max-width:360px){.terminal .finder .fields{grid-template-columns:1fr}.terminal .top nav{gap:7px}}
+
+
+.terminal details.rack,.terminal summary,.terminal .lineTools .compare{margin:0}
+.terminal details.rack>summary{padding:0}
+.terminal .lineTools .compare{align-self:center;font-size:12px}
+.terminal .card .where{font-size:12px;color:var(--muted)}
+.terminal .card .metrics{margin-bottom:4px}
+.terminal .card details[open] summary{margin-bottom:8px}
+.terminal .card .lineTools{margin-top:5px}
+.terminal .finder .intro,.terminal main:has(#results:not([hidden])) .finder .intro{padding-top:0}
+.terminal .gearHead{justify-content:space-between}
+.terminal #boostBox details{margin:5px 0 0}
+.terminal .tools button{min-height:35px}
+.terminal .tools button:focus-visible,.terminal .planModes button:focus-visible{outline-offset:-2px}
+.terminal .teamBox .planHead h3{margin:0}
+.terminal #planner .teamBox{}
+.terminal .quote input[type=text]{min-width:0}
+.terminal .card .actions .primary,.terminal .card .actions .outline{min-height:40px}
+.terminal .card .actions .outline{display:grid;place-items:center}
+.terminal #others>summary{padding:11px 0}
+.terminal .rack .gearScroll table{font-size:12px}
+.terminal .rack .gearScroll{overscroll-behavior-inline:contain}
+.terminal #capacityHints{padding-bottom:12px}
+.terminal .rack .quotaGrid small{clear:both}
+.terminal .rack #avoidBox>label{display:none}
+.terminal .tools button span:empty{display:none}
+.terminal .intro:has(#planner:not([hidden])) .fields label[for=speed] small{display:inline}
+.terminal .card .actions{margin-top:auto}
+.terminal .winners button span{line-height:1.4}
+.terminal .rack .gearHead button,.terminal .lineTools button{min-height:32px}
+@media(min-width:901px){
+ .terminal main:has(#results:not([hidden])) .finder .hero h1{margin:12px 0 10px}
+ .terminal main:has(#results:not([hidden])) .finder .hero #wordmark{width:min(58%,375px)}
+}
+@media(max-width:900px){
+ .terminal .rail .rack>summary{min-height:41px}
+ .terminal .rail .rack{margin:0}
+ .terminal .rack[open]>summary{border-bottom:1px dashed var(--line)}
+ .terminal .rack[open] #boostBox,.terminal .rack[open] #avoidBox{border-top:0}
+ .terminal .notes{display:none}
+}
+@media(max-width:630px){
+ .terminal .planModes button{min-height:44px}
+ .terminal main:has(#results:not([hidden])) .finder .hero{padding:13px 16px}
+ .terminal main:has(#results:not([hidden])) .finder .hero h1{margin:6px 0}
+ .terminal main:has(#results:not([hidden])) .finder .hero #wordmark{width:64%}
+ .terminal main:has(#results:not([hidden])) .finder .hero p{display:none!important}
+ .terminal .rack>summary small{font-size:12px}
+ .terminal .terminalFoot button{min-height:36px}
+ .terminal .miniBar button{min-height:32px}
+ .terminal .card .routeKey{min-height:35px}
+ .terminal .tools button{min-height:38px}
+ .terminal .winners button span{grid-column:2/-1}
+}
+.lobby .terminalBar,.paper .terminalBar{border:1px solid var(--line);margin-bottom:17px}
+body .lobby .candidate,body .lobby .member,body #list article{}
+body .lobby .candidate .routeKey{width:fit-content}
+
+/* Terminal surfaces have square corners. Only window lights and the map legend are circular. */
+body *,body *::before,body *::after{border-radius:0!important}
+body .terminalBar i,body .miniBar small::before{border-radius:50%!important}
+body :is(.card,.finder,.paper,.rack,.teamBox,.verdict,.mini,.member,dialog,button,a,input,select){box-shadow:none!important}
+body .primary,body #copyProfile{background:#edb9dd;color:#241526}
+body .primary:hover,body #copyProfile:hover{background:#ffcee8;color:#20121e}
+body input[type=checkbox]:checked{background:#f4b8dc}
+body :is(.card,.candidate):focus-within{border-color:#966b93}
+body .reading a[aria-current=page],body .tabs button[aria-pressed=true]{background:#38283d;color:#ffcae5}
+body .routeKey{font-family:var(--mono,monospace)}
+body .terminalBar{letter-spacing:.02em}
+body .terminalBar em{color:#e4d3ee}
+body .terminalBar b{font-weight:700}
+body .rack>summary:after{font:14px/1 var(--mono);content:'[+]'}
+body .rack[open]>summary:after{content:'[−]'}
+body .tools button:after{content:' ▸'}
+body .tools button[aria-expanded=true]:after{content:' ▾'}
+body .tools button[aria-expanded=true]{background:#2a2032}
+body .tools button:hover,body .routeKey:hover{color:#ffcee8;border-color:#c68dab}
+body .terminalFoot{font-variant-numeric:tabular-nums}
+body .terminalFoot span:before{content:'> '}
+body .lineTitle{font-variant-numeric:tabular-nums}
+body .card .miniBar button[aria-pressed=true]{background:#3a2b43;border-bottom:1px solid #ecadd8}
+body .card .miniBar button{border-bottom:1px solid transparent}
+body .rack>summary,body .card summary{list-style:none}
+body .card summary::-webkit-details-marker{display:none}
+body .card summary:before{content:'[+] ';color:var(--pink)}
+body .card details[open]>summary:before{content:'[−] '}
+body .card .mini span{background:#110e19e8}
+body .card details{overflow-wrap:anywhere}
+body .card .where{line-height:1.55}
+body .card .actions a,body .card .actions button{font-size:14px}
+body .card .mixBar{height:4px}
+body .gearScroll table{font-variant-numeric:tabular-nums}
+body .terminalBar+div.hero{border-top:0}
+body .rack .gearHead span{color:var(--muted)}
+body .rack .gearHead button{color:var(--pink)}
+body .card .estimate,body .notice{border-left:2px solid #cba3dd}
+body .verdict,body .teamBox,body .duoPair{background-image:none}
+body .verdict .winners button{border-bottom:1px dashed var(--line)}
+body .winners button:hover{background-color:#302338}
+body #planner input[type=range]{appearance:none;background:transparent;cursor:pointer}
+body #planner input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,var(--pink) var(--fill,0%),#58465f var(--fill,0%))}
+body #planner input[type=range]::-webkit-slider-thumb{appearance:none;width:15px;height:18px;background:#efb8df;border:2px solid #2a1c2f;outline:1px solid #efb8df;border-radius:0;margin-top:-7px}
+body #planner input[type=range]::-moz-range-track{height:4px;background:#58465f;border-radius:0}
+body #planner input[type=range]::-moz-range-progress{height:4px;background:var(--pink);border-radius:0}
+body #planner input[type=range]::-moz-range-thumb{width:12px;height:15px;background:#efb8df;border:2px solid #2a1c2f;outline:1px solid #efb8df;border-radius:0}
+@media(forced-colors:active){body #planner input[type=range]{appearance:auto}}
+@media(prefers-reduced-motion:no-preference){.toolPane:not([hidden]){animation:crIn .14s ease-out}}
+@media(max-width:630px){.terminal .rack>summary:after{font-size:12px}.terminal .terminalFoot{font-size:12px}.terminal .card summary{padding-block:5px}}
+
+

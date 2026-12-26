@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const root = path.resolve(__dirname, '..');
+const root = process.cwd();
 const context = vm.createContext({});
 context.window = context;
 for (const file of ['capacity.js', 'routes.js', 'routes48.js', 'ch48.js', 'speed48.js']) {

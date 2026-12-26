@@ -1,0 +1,233 @@
+/* Direct selection, visible constraints and an in-page comparison tray. */
+.terminal .finder .fields{grid-template-columns:minmax(150px,.72fr) minmax(320px,1.55fr);align-items:start;gap:20px}
+.terminal .finder .fields.planning{grid-template-columns:1fr}
+.terminal .fields label[for=speed]{display:block;line-height:24px}
+.terminal .fields .gemHead{height:24px;gap:9px}
+.terminal .gemHead #gemClear{margin-left:auto;font-size:12px}
+.terminal .gemHead label.mixToggle{min-height:34px;padding:0 4px}
+.terminal #minerals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:7px 0 0}
+.terminal #minerals button{justify-content:flex-start;gap:7px;padding:7px 9px;min-height:40px;font-size:14px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.terminal #minerals button:hover{border-color:var(--pink)}
+.terminal #minerals button[aria-pressed=true]{color:var(--pink);background:#302234;border-color:var(--pink)}
+.terminal #minerals button[aria-pressed=true]::after{content:'✓';margin-left:auto;font-weight:bold}
+.terminal .finder #speed{font-variant-numeric:tabular-nums}
+.terminal #mix{padding-top:11px;border-top:1px dashed var(--line)}
+.terminal #mix .mixPreset{margin:0 0 9px}
+.terminal #mix .tip{margin:4px 0 6px}
+.terminal #activeFilters,.terminal #flowFix{display:flex;flex-wrap:wrap;gap:7px}
+.terminal #activeFilters:not(:empty){padding:0 20px 14px}
+.terminal #flowFix:not(:empty){margin:8px 0 18px}
+.terminal #activeFilters button,.terminal #flowFix button,.pin,#compareDialog [data-remove-pin],.replacePrompt button{min-height:34px;padding:6px 10px;border:1px solid var(--line);background:#1e1927;color:var(--accent);font-size:13px}
+.terminal #activeFilters button:hover,.terminal #flowFix button:hover,.pin:hover,#compareDialog [data-remove-pin]:hover,.replacePrompt button:hover{border-color:var(--pink)}
+.terminal .lineTitle{align-items:center;min-height:34px}
+.terminal .card .flag{color:var(--green)}
+.terminal .card .caution,.terminal .pairStatus.warn{color:var(--amber)}
+.terminal .card .pin[aria-pressed=true]{color:var(--green);border-color:var(--green)}
+.terminal .card h3{margin-top:4px}
+.terminal .card .actions>*{min-height:42px}
+.terminal .card .lineTools{min-height:42px}
+.terminal .card summary{padding:8px 0}
+.terminal .card .miniBar button{min-width:42px;min-height:32px}
+.terminal .card .miniBar small{white-space:normal}
+.terminal .tools button,.terminal .terminalFoot button,.terminal #copyProfile{min-height:38px}
+.terminal .terminalFoot{gap:8px}
+.terminal #promptLine{overflow-wrap:anywhere}
+.terminal .terminalFoot #jumpList{font-weight:650}
+.terminal .close{min-width:38px;min-height:38px;line-height:1;border:1px solid var(--line);margin-left:8px}
+.terminal .close:hover{border-color:var(--pink)}
+.terminal .rack>summary:focus-visible,.terminal .card summary:focus-visible{outline-offset:-2px}
+.terminal :is(#results,#teamResult,.planModes,#others,.rack){scroll-margin-top:12px}
+.terminal.hasTray{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+html:has(.hasTray){scroll-padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+#actionTray{position:fixed;inset:auto 0 0;z-index:12;background:#191521fa;border-top:1px solid #63496a;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+#actionTray>div{display:flex;align-items:center;gap:10px;width:min(1176px,95%);margin:auto}
+#actionTray button{min-height:40px;padding:6px 13px;border:1px solid var(--line);font-size:14px;white-space:nowrap}
+#actionTray button:hover{border-color:var(--pink)}
+#trayContext{flex:1;min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:13px;color:var(--muted)}
+#trayClear{color:var(--muted)}
+.srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#compareDialog{width:min(650px,95vw);padding:20px;max-height:90dvh}
+#compareDialog h2{font-size:20px;margin-bottom:15px}
+#compareDialog .sideTable{width:100%;table-layout:fixed;border-collapse:collapse;margin:12px 0;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+.sideTable :is(td,th){text-align:left;vertical-align:top;padding:9px;border:1px solid var(--line);overflow-wrap:anywhere}
+.sideTable tr>:first-child{width:95px;font-weight:400;color:var(--muted);background:#16131c}
+.sideTable th small{display:block;color:var(--green);letter-spacing:.05em}
+.sideTable img{width:100%;max-height:140px;object-fit:contain;background:var(--bg);display:block;margin:6px 0}
+.sideTable button{display:block;width:100%;min-height:38px;padding:6px;margin:4px 0}
+.sideTable a{display:block;font-weight:400}
+.pairStatus,.replacePrompt{padding:12px;border-left:2px solid currentColor;background:var(--bg)}
+#compareDialog .pairStatus{color:var(--green)}
+#compareDialog .pairStatus.warn{color:var(--amber)}
+.replacePrompt div{display:flex;gap:7px;margin-top:10px}
+@media(max-width:1060px){.terminal .finder .fields{grid-template-columns:1fr;gap:14px}}
+@media(max-width:900px){
+ .terminal .finder .fields{grid-template-columns:1fr;gap:12px}
+ .terminal .finder .fields label[for=speed] small{display:inline}
+ .terminal .tools button,.terminal .rack>summary,.terminal .card .miniBar button,.terminal .card .pin,.terminal .lineTools button,.terminal .lineTools a{min-height:40px}
+ .terminal .lineTools a{display:inline-flex;align-items:center}
+ .terminal #minerals button{min-height:42px}
+ .terminal .card summary{min-height:40px}
+}
+@media(max-width:630px){
+ .terminal #minerals button{padding:6px;gap:4px;font-size:13px;justify-content:center;position:relative}
+ .terminal #minerals button[aria-pressed=true]::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--pink)}
+ .terminal #activeFilters:not(:empty){padding:0 14px 12px}
+ .terminal #activeFilters button,.terminal #flowFix button{min-height:38px}
+ .terminal .finder .fields label[for=speed]{display:flex;align-items:center;gap:5px;flex-wrap:wrap;line-height:1.35}
+ .terminal .finder .fields #speed{flex-basis:100%;margin:0}
+ .terminal .finder .intro .planModes{margin-bottom:10px}
+ .terminal .card .miniBar button{min-width:42px}
+ .terminal .miniBar small{font-size:11px}
+ #actionTray>div{gap:5px}
+ #actionTray button{font-size:13px;padding:7px 9px}
+ #actionTray #trayContext{font-size:11px}
+ #actionTray:has(#trayCompare:not([hidden])) #trayContext{font-size:0}
+ #compareDialog{padding:14px}
+ #compareDialog .sideTable{font-size:13px}
+ .sideTable :is(td,th){padding:7px 5px}
+ .sideTable tr>:first-child{width:68px}
+ .sideTable button{font-size:13px;padding:6px 2px}
+ .terminal .subline{align-items:center}
+ .terminal .subline button{min-height:36px}
+}
+@media(max-width:355px){.terminal #minerals{grid-template-columns:repeat(2,minmax(0,1fr))}#actionTray button{padding:7px 5px;font-size:12px}}
+@media(prefers-reduced-motion:no-preference){#actionTray:not([hidden]){animation:crIn .15s ease-out}}
+@media print{#actionTray{display:none!important}}
+
+
+#quickSettings{display:none}
+.terminal .speedField{min-width:0}
+.terminal #quickChoice{display:block;text-align:left;width:100%;color:var(--green);padding:9px 0;border-bottom:1px dashed var(--line)}
+.terminal .card .lineTitle>span{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.terminal .card .lineTitle .flag,.terminal .card .lineTitle .caution{font-size:12px}
+.terminal .card .lineTitle .flag{color:var(--green)}
+.terminal #compareDialog{padding-top:0}
+.terminal #compareDialog .compareHead{position:sticky;top:0;background:var(--panel);display:flex;justify-content:space-between;align-items:center;padding:10px 0;z-index:1;border-bottom:1px solid var(--line)}
+.terminal #compareDialog .compareHead h2{margin:0;order:-1}
+.terminal #compareDialog .pairStatus{padding:6px 9px;font-size:13px}
+.terminal #compareDialog .sideTable tr:last-child td{vertical-align:bottom}
+.terminal .rack>summary small{font-size:12px}
+.terminal #minerals button[aria-pressed=true]{border-left:3px solid var(--pink)}
+.terminal .tools button[aria-expanded=true]{border-bottom:2px solid var(--pink)}
+.terminal .barHead .resultHead{min-width:0}
+.terminal #advice:empty{display:none}
+.terminal .terminalFoot{min-height:40px}
+@media(max-width:900px){
+ #quickSettings{display:flex;gap:6px}
+ #quickSettings button{display:flex;flex:1;min-width:0;align-items:center;justify-content:center;gap:5px;min-height:45px;background:var(--panel);border:1px solid var(--line);font-size:14px}
+ #quickSettings button small{color:var(--muted);font-size:11px}
+ #quickSettings button[aria-expanded=true]{border-color:var(--pink);color:var(--pink);background:#2c2034}
+ .terminal .rack>summary,.terminal .rack:not([open]){display:none}
+ .terminal .rail .rack[open]{padding:10px 14px}
+ .terminal .rail #capacityHints{margin:0}
+ .terminal .finder .fields #speed{margin:0}
+}
+@media(max-width:630px){
+ .terminal .finder .speedField{display:block}
+ .terminal .finder .speedField label[for=speed]{display:grid;grid-template-columns:auto 1fr;gap:5px;align-items:center}
+ .terminal .finder .speedField #speed{grid-column:1/-1}
+ .terminal .barHead{gap:7px;margin-bottom:7px}
+ .terminal .resultHead{flex:1;gap:3px 7px}
+ .terminal .resultHead h2{font-size:16px}
+ .terminal #summary{font-size:12px}
+ .terminal #filters select{font-size:13px;max-width:132px;min-height:38px}
+ .terminal #filters{flex-wrap:wrap;gap:5px}
+ .terminal .terminalFoot{min-height:38px}
+ .terminal #advice{margin:0 0 10px}
+ .terminal .card .pin{min-height:36px}
+ .terminal #minerals button[aria-pressed=true]::after{content:'✓';position:static;width:auto;height:auto;margin:0 0 0 1px;background:none;font-size:11px}
+ .terminal #minerals button[aria-pressed=true]{padding-inline:1px;gap:2px}
+ .terminal #planner .tools button{padding-inline:7px}
+ .terminal #planner .subline{flex-wrap:wrap}
+ #actionTray #trayContext{overflow:hidden}
+ #actionTray #trayCompare{max-width:50%;overflow:hidden;text-overflow:ellipsis}
+ .terminal #compareDialog .sideTable :is(th,td){padding:6px 5px}
+ .terminal #compareDialog .compareHead{padding:7px 0}
+ .terminal #compareDialog .sideTable img{margin:4px 0;max-height:86px}
+ .terminal #compareDialog .sideTable button{min-height:42px}
+}
+@media(max-width:375px){#quickSettings button{flex-direction:column;gap:0;padding:4px 0}}
+
+
+.terminal #planner #quickChoice{position:sticky;top:0;z-index:2;min-height:42px;background:var(--panel);border-block:1px solid var(--line);margin-top:10px;font-size:14px}
+.terminal .finder:has(#quickChoice:not([hidden])){overflow:clip}
+.terminal .toolPane input{scroll-margin-top:72px}
+.routeShortcuts{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;border-block:1px dashed var(--line);padding:5px 0}
+.routeShortcuts :is(a,button){min-height:39px;display:inline-flex;align-items:center;color:var(--pink);font-size:14px}
+.routeShortcuts .routeKey{margin:0;padding:0;border:0;background:none}
+.routeShortcuts #avoidThis{margin-left:auto}
+.terminal #actionTray button:focus-visible{outline-offset:-2px}
+.terminal .rack #avoidList{overflow-wrap:anywhere}
+.terminal #activeFilters button{overflow-wrap:anywhere;max-width:100%}
+.terminal .card .lineTitle{flex-wrap:wrap}
+.terminal .terminalFoot #jumpList{min-height:42px}
+@media(max-width:420px){.routeShortcuts{gap:4px 10px}.routeShortcuts :is(a,button){font-size:13px}.terminal #planner #quickChoice{font-size:13px}}
+
+.terminal #planner #quickChoice{display:flex;align-items:center;justify-content:space-between;gap:3px 12px;flex-wrap:wrap;padding:8px 0}
+.terminal #planner #quickChoice small{color:var(--green);white-space:nowrap}
+.terminal .winners button strong:after{content:' ↗';color:var(--pink);font-weight:400}
+.terminal .terminalFoot #promptLine{line-height:1.6;padding-block:6px}
+.terminal #planner input,.terminal #speed{scroll-margin-bottom:96px}
+.terminal .rack .gearHead button,.terminal .routeShortcuts button{touch-action:manipulation}
+
+/* Counts and proportions stay above the map at every viewport width. */
+.oreMix{display:block;width:100%;min-width:0;margin:9px 0 4px;line-height:1.4;font-variant-numeric:tabular-nums;text-align:left}
+.oreMix .oreBand{display:flex;height:9px;width:100%;background:var(--bg);overflow:hidden;margin-bottom:7px}
+.oreBand i{min-width:0}
+.oreBand i+i{box-shadow:inset 1px 0 #15111e}
+.oreMix .oreRows{display:grid;gap:4px}
+.oreMix .oreItem{display:grid;grid-template-columns:minmax(0,1fr) auto 5.5ch;align-items:center;gap:10px;font-size:14px;color:var(--ink)}
+.oreMix .oreName{display:inline-flex;align-items:center;gap:7px;color:var(--ore);font-weight:600}
+.oreMix .oreKey{display:inline-block;width:8px;height:8px;background:var(--ore);flex:none}
+.oreMix .oreQty{color:var(--muted);font-size:13px;text-align:right}
+.oreMix .orePct{color:var(--ore);text-align:right;font-weight:700}
+.oreMix.pureOre .oreBand{height:4px}
+.oreMix.condensed .oreBand{height:6px}
+.oreMix.condensed .oreItem{font-size:13px;gap:5px}
+.terminal .card>.oreMix{margin-top:10px}
+.terminal .card>.oreMix+.mini{margin-top:8px}
+.terminal .card>.lineMeta{margin-top:6px}
+.terminal .winners button>.oreMix{grid-column:2;grid-row:3;margin:1px 0 4px}
+.terminal .winners button .oreMix span{grid-column:auto;line-height:1.4}
+.terminal .winners button .oreMix .orePct{font-size:13px}
+.terminal .winners button>.oreMix.pureOre{display:none}
+/* Reserve the widest return/status label once for the whole comparison. */
+@media(min-width:631px){
+ .terminal .verdict .winners{display:grid;grid-template-columns:90px minmax(0,1fr) max-content;gap:0 12px}
+ .terminal .verdict .winners button{grid-column:1/-1;grid-template-columns:90px minmax(0,1fr) 11em;grid-template-columns:subgrid;column-gap:12px}
+ .terminal .verdict .winners button>b{text-align:right}
+}
+.terminal .winners button:has(.oreMix:not(.pureOre))>strong{font-weight:500;font-size:13px;color:var(--muted)}
+.terminal .duoSides section .oreMix .oreName,.terminal .duoSides section .oreMix .orePct{color:var(--ore)}
+.sideTable .oreMix .oreItem{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1px 3px}
+.sideTable .oreMix .oreName{width:100%}
+.sideTable .oreMix .oreQty{font-size:12px}
+#marketPanel .taxControls{display:flex;gap:14px;align-items:end;flex-wrap:wrap;padding:0 0 10px}
+.taxControls label{display:grid;gap:5px;flex:1;min-width:140px;font-size:13px;color:var(--muted)}
+.taxControls select{width:100%;min-height:41px;padding:7px 9px;background:var(--bg);color:var(--ink);font-size:16px}
+#taxRate{font-size:16px;color:var(--green);padding:7px 0;font-weight:700;white-space:nowrap}
+#marketPanel #taxHelp{margin:0 0 14px;color:var(--muted)}
+#taxLegacy{color:var(--amber)}
+@media(max-width:630px){
+ .terminal .winners button>.oreMix{grid-column:1/-1}
+ .terminal .winners button>.oreMix .oreItem{grid-template-columns:minmax(0,1fr) auto 6ch}
+ #marketPanel .taxControls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .taxControls label{min-width:0}
+ #taxRate{grid-column:1/-1;padding:3px 0 0;font-size:14px}
+}
+
+.terminal .card>.oreMix .oreName,.terminal .card>.oreMix .orePct{font-size:15px}
+.terminal .card>.oreMix.pureOre .oreName{font-size:17px}
+.terminal .card>.oreMix .oreRows{gap:5px}
+.terminal .card>.lineMeta{color:var(--ink);font-size:14px}
+/* Align maps within each desktop pair without reserving unused rows on mobile. */
+@media(min-width:631px){
+ .terminal .grid>.card>.oreMix .oreRows{min-height:calc(var(--pairRows,1)*26px - 5px);align-content:start}
+ .terminal .grid>.card:nth-child(odd):has(+.card>.oreMix .oreItem:nth-child(2)),
+ .terminal .grid>.card:nth-child(odd):has(>.oreMix .oreItem:nth-child(2))+.card{--pairRows:2}
+ .terminal .grid>.card:nth-child(odd):has(+.card>.oreMix .oreItem:nth-child(3)),
+ .terminal .grid>.card:nth-child(odd):has(>.oreMix .oreItem:nth-child(3))+.card{--pairRows:3}
+ .terminal .grid>.card:nth-child(odd):has(+.card>.oreMix .oreItem:nth-child(4)),
+ .terminal .grid>.card:nth-child(odd):has(>.oreMix .oreItem:nth-child(4))+.card{--pairRows:4}
+}
+

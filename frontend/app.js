@@ -1,0 +1,1 @@
+{% include "frontend/app/selector.js" %}{% include "frontend/app/downloads.js" %}{% include "frontend/app/controls.js" %}{% include "frontend/app/revenue.js" %}{% include "frontend/app/profiles.js" %}{% include "frontend/app/assignment.js" %}{% include "frontend/app/team.js" %}{% include "frontend/app/cards.js" %}

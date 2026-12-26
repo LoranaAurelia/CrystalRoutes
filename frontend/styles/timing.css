@@ -1,0 +1,72 @@
+/* Per-block timing, shared by all three modes. */
+.terminal .rubyTick{--ore:#ff889e}
+.terminal .bpTick{--ore:#82e1c2}
+.terminal .topazTick{--ore:#ffd074}
+.terminal #promptLine .promptShare{display:inline-block;font-weight:inherit}
+.terminal #planner .subline{flex-wrap:nowrap;align-items:center}
+.terminal #planner .subline small{min-width:0;line-height:1.6;text-wrap:pretty}
+.terminal #tickReadout{
+ min-width:0;margin:9px 0 0;border:1px solid var(--line);background:#121019;
+ font-size:13px;line-height:1.35;font-variant-numeric:tabular-nums
+}
+.terminal #tickReadout[hidden],.terminal #tickNotes[hidden]{display:none}
+#tickReadout table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0;font-size:inherit}
+#tickReadout .tickSpeed{width:36%}
+#tickReadout :is(th,td){padding:2px 4px;border:0;text-align:center;vertical-align:middle;overflow-wrap:anywhere}
+#tickReadout th:first-child{text-align:left;padding-left:9px;padding-right:8px;border-right:1px solid var(--line)}
+#tickReadout thead th{background:#211b2a;color:var(--ore,var(--muted));font-size:12px;font-weight:600;padding-block:1px;white-space:nowrap}
+#tickReadout thead th:first-child{padding:0}
+.terminal #tickToggle{
+ display:flex;align-items:center;justify-content:space-between;width:100%;min-height:29px;
+ padding:2px 9px;border:0;background:transparent;color:var(--muted);font:inherit;text-align:left
+}
+.terminal #tickToggle span{color:var(--pink);font-size:15px}
+.terminal #tickToggle:is(:hover,:focus-visible){background:#34253c;color:var(--ink)}
+.terminal #tickToggle:focus-visible{outline:2px solid var(--pink);outline-offset:-2px}
+#tickReadout tbody th{font-size:12px;font-weight:400;color:var(--muted)}
+#tickReadout tbody th b{float:right;font-size:13px;color:var(--ink)}
+#tickReadout tbody tr+tr th b{color:#edb9de}
+#tickReadout td{color:var(--ore);font-size:12px}
+#tickReadout td b{font-size:15px}
+#tickReadout tbody tr:first-child>*{padding-top:3px}
+#tickReadout tbody tr:last-child>*{padding-bottom:3px}
+#tickReadout .tickGems{display:inline-grid;width:14px;height:14px;place-items:center;vertical-align:middle;margin-right:5px;overflow:hidden}
+#tickReadout .bpTick .tickGems{grid-template-columns:7px 7px}
+#tickReadout .tickGems canvas{display:block;margin:0;image-rendering:pixelated}
+#tickReadout .tickSeconds{display:none;color:var(--muted);font-size:11px}
+#tickReadout:has(#tickToggle[aria-expanded=true]) .tickSeconds{display:block}
+#tickNotes{padding:7px 9px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.65}
+@media(min-width:1061px){
+ .terminal .finder .fields:not(.planning){grid-template-columns:minmax(292px,1fr) minmax(0,1.55fr)}
+}
+@media(min-width:631px){
+ .terminal .finder .planning .speedField:has(#tickReadout:not([hidden])){
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(265px,1.2fr);gap:16px;align-items:start
+ }
+ .terminal .planning #tickReadout{margin:0}
+}
+@media(min-width:631px) and (max-width:1060px){
+ .terminal .finder .fields .speedField:has(#tickReadout:not([hidden])){
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(265px,1.2fr);gap:16px;align-items:start
+ }
+ .terminal .finder #tickReadout{margin:0}
+}
+@media(max-width:380px){
+ #tickReadout .tickGems{display:none}
+ #tickReadout th:first-child{padding-inline:6px}
+ .terminal #tickToggle{padding-inline:6px}
+}
+#actionTray #trayContext.showTicks{
+ display:flex;justify-content:space-evenly;gap:3px;line-height:1.35;text-align:center
+}
+#trayContext.showTicks span{color:var(--ore);font-size:11px;min-width:0}
+#trayContext.showTicks b{display:block;font-size:12px}
+
+/* Keep the download next to the selector without widening the mobile navbar. */
+.terminal .lmtDownload{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid #493952;background:#191521;color:#efe3f6}
+.terminal .lmtDownload strong{font:600 15px/1.45 ui-monospace,monospace}
+.terminal .lmtDownload small{display:block;margin:3px 0 0;color:#c6bad3;font-size:13px;line-height:1.6}
+.terminal .lmtDownload code{color:#95e3cd;white-space:nowrap}
+.terminal .lmtDownload a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 12px;border:1px solid #996982;color:#ffc5df;text-decoration:none;font-weight:600;white-space:nowrap}
+.terminal .lmtDownload a:hover,.terminal .lmtDownload a:focus-visible{background:#ffc5df;color:#17121d}
+@media(max-width:480px){.terminal .lmtDownload{padding:10px;gap:8px;flex-wrap:wrap}.terminal .lmtDownload div{flex:1 1 190px}.terminal .lmtDownload a{flex:1 0 auto;padding:0 9px;font-size:14px}}

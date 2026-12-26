@@ -1,0 +1,87 @@
+name: CrystalRoutes
+on:
+  push:
+    branches: [source]
+    tags: ['site-v*']
+  pull_request:
+    branches: [source]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NUMBA_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - uses: actions/cache@v4
+        with:
+          path: .cache
+          key: routes-${{ runner.os }}-${{ hashFiles('compiler/*.py', 'mechanics/*.toml', 'requirements.txt') }}-${{ github.sha }}
+          restore-keys: |
+            routes-${{ runner.os }}-${{ hashFiles('compiler/*.py', 'mechanics/*.toml', 'requirements.txt') }}-
+      - run: python -m pip install -r requirements.txt
+      - run: python build.py --zip CrystalRoutes.zip
+      - run: python tools/site.py check
+      - run: python -m unittest discover -s tests
+      - name: Browser regression
+        run: |
+          python -m pip install 'playwright>=1.47,<2'
+          export CHROME="$(command -v google-chrome)"
+          python tests/ui48.py dist
+          python tests/interact48.py dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CrystalRoutes
+          path: CrystalRoutes.zip
+          if-no-files-found: error
+          compression-level: 0
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/source' && vars.CRYSTAL_PAGES == 'true'
+        with:
+          path: dist
+
+  pages:
+    if: github.ref == 'refs/heads/source' && vars.CRYSTAL_PAGES == 'true'
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deploy
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/site-v')
+    needs: build
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: CrystalRoutes
+      - name: Publish versioned deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" CrystalRoutes.zip --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
